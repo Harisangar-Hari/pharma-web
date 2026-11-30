@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { OrderStatusBadge } from "@/components/account/order-status-badge";
 import { ChevronRight } from "lucide-react";
+import { formatLKR } from "@/lib/currency";
 
 
 
@@ -62,34 +63,44 @@ export default async function OrderDetailPage({
               <span>
                 {item.name} × {item.quantity}
               </span>
-              <span>{(Number(item.price) * item.quantity).toFixed(0)}</span>
+              <span>{formatLKR(Number(item.price) * item.quantity)}</span>
             </li>
           ))}
         </ul>
         <dl className="mt-3 space-y-1 border-t border-[color:var(--color-border)] pt-3 text-sm">
           <div className="flex justify-between">
             <dt className="text-[color:var(--color-muted)]">Subtotal</dt>
-            <dd>{Number(order.subtotal).toFixed(0)}</dd>
+            <dd>{formatLKR(Number(order.subtotal))}</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-[color:var(--color-muted)]">Shipping</dt>
-            <dd>{Number(order.shipping).toFixed(0)}</dd>
+            <dd>{formatLKR(Number(order.shipping))}</dd>
           </div>
           <div className="flex justify-between border-t border-[color:var(--color-border)] pt-2 text-base font-bold">
             <dt>Total</dt>
-            <dd>{Number(order.total).toFixed(0)}</dd>
+            <dd>{formatLKR(Number(order.total))}</dd>
           </div>
         </dl>
       </section>
 
       <section className="rounded-lg border border-[color:var(--color-border)] p-4 text-sm">
         <h3 className="mb-2 text-sm font-semibold">Delivery address</h3>
-        <p>{order.address.line1}</p>
-        {order.address.line2 && <p>{order.address.line2}</p>}
-        <p>
-          {order.address.city}, {order.address.state} {order.address.pincode}
-        </p>
-        <p className="mt-1 text-[color:var(--color-muted)]">Phone: {order.address.phone}</p>
+        {order.address ? (
+          <>
+            <p>{order.address.line1}</p>
+            {order.address.line2 && <p>{order.address.line2}</p>}
+            <p>
+              {order.address.city}, {order.address.state} {order.address.pincode}
+            </p>
+            <p className="mt-1 text-[color:var(--color-muted)]">
+              Phone: {order.address.phone}
+            </p>
+          </>
+        ) : (
+          <p className="text-[color:var(--color-muted)]">
+            No delivery address on this order.
+          </p>
+        )}
       </section>
 
       {order.prescription && (

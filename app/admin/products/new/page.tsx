@@ -1,9 +1,9 @@
-import { requireAdmin } from "@/lib/auth-admin";
+import { requirePage } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { ProductForm } from "@/components/admin/product-form";
 
 export default async function NewProductPage() {
-  await requireAdmin();
+  await requirePage("products.manage");
 
   const [categories, brands] = await Promise.all([
     prisma.category.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),

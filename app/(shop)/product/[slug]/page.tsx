@@ -10,6 +10,7 @@ import { ReviewForm } from "@/components/shop/review-form";
 import { getProductBySlug, getRelatedProducts } from "@/lib/product-detail";
 import { canReviewProduct } from "@/lib/actions/review";
 import { getSavedProductIds } from "@/lib/wishlist";
+import { formatLKR } from "@/lib/currency";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -78,7 +79,7 @@ export default async function ProductPage({
     offers: {
       "@type": "Offer",
       url: `${SITE_URL}/product/${product.slug}`,
-      priceCurrency: "INR",
+      priceCurrency: "LKR",
       price: price,
       availability:
         product.stock > 0
@@ -164,11 +165,11 @@ export default async function ProductPage({
           </div>
 
           <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">(Rs){price.toFixed(0)}</span>
+            <span className="text-3xl font-bold">{formatLKR(price)}</span>
             {discount > 0 && (
               <>
                 <span className="text-lg text-[color:var(--color-muted)] line-through">
-                  (Rs){mrp.toFixed(0)}
+                  {formatLKR(mrp)}
                 </span>
                 <span className="text-sm font-medium text-[color:var(--color-danger)]">
                   {discount}% OFF

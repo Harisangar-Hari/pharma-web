@@ -15,10 +15,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { useCartStore } from "@/stores/cart-store";
 import { logoutAction } from "@/lib/actions/auth";
 import { useHydrated } from "@/lib/use-hydrated";
 import type { SessionUser } from "@/lib/auth";
+import type { Dict, Locale } from "@/lib/i18n";
 
 const CATEGORIES = [
   { name: "Baby Care", slug: "baby-care" },
@@ -30,22 +32,34 @@ const CATEGORIES = [
   { name: "Mother Care", slug: "mother-care" },
 ];
 
-export function Navbar({ user }: { user: SessionUser | null }) {
+export function Navbar({
+  user,
+  locale,
+  dict,
+}: {
+  user: SessionUser | null;
+  locale: Locale;
+  dict: Dict;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const hydrated = useHydrated();
   const itemCount = useCartStore((s) =>
     s.items.reduce((sum, i) => sum + i.quantity, 0)
   );
+  const t = (key: string, fallback: string) => dict[key] ?? fallback;
 
   return (
     <header className="sticky top-0 z-40 border-b border-[color:var(--color-border)] bg-white/95 backdrop-blur">
       {/* Top strip */}
       <div className="bg-[color:var(--color-primary)] text-xs text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
-          <p>Free delivery on orders above (Rs)499</p>
-          <Link href="/contact" className="hover:underline">
-            Need help? Contact us
-          </Link>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5">
+          <p>{t("nav.freeDelivery", "Free delivery on orders above LKR 499")}</p>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher locale={locale} />
+            <Link href="/contact" className="hover:underline">
+              {t("nav.needHelp", "Need help? Contact us")}
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -64,19 +78,19 @@ export function Navbar({ user }: { user: SessionUser | null }) {
               href="/shop"
               className="hover:text-[color:var(--color-primary)]"
             >
-              Shop
+              {t("nav.shop", "Shop")}
             </Link>
             <Link
               href="/about"
               className="hover:text-[color:var(--color-primary)]"
             >
-              About
+              {t("nav.about", "About")}
             </Link>
             <Link
               href="/contact"
               className="hover:text-[color:var(--color-primary)]"
             >
-              Contact
+              {t("nav.contact", "Contact")}
             </Link>
           </nav>
         </div>
@@ -87,7 +101,10 @@ export function Navbar({ user }: { user: SessionUser | null }) {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--color-muted)]" />
             <Input
               name="q"
-              placeholder="Search medicines, vitamins, brands..."
+              placeholder={t(
+                "nav.search",
+                "Search medicines, vitamins, brands..."
+              )}
               className="pl-9"
             />
           </div>
@@ -100,14 +117,18 @@ export function Navbar({ user }: { user: SessionUser | null }) {
               <Link
                 href="/account/orders"
                 className="hidden md:block"
-                aria-label="My orders"
+                aria-label={t("nav.myOrders", "My orders")}
               >
                 <Button variant="ghost" size="sm">
                   <Package className="mr-1 h-4 w-4" />
-                  Orders
+                  {t("nav.orders", "Orders")}
                 </Button>
               </Link>
-              <Link href="/wishlist" aria-label="Wishlist" className="hidden md:block">
+              <Link
+                href="/wishlist"
+                aria-label={t("nav.wishlist", "Wishlist")}
+                className="hidden md:block"
+              >
                 <Button variant="ghost" size="icon">
                   <Heart className="h-5 w-5" />
                 </Button>
@@ -115,11 +136,11 @@ export function Navbar({ user }: { user: SessionUser | null }) {
               <Link
                 href="/account/prescriptions"
                 className="hidden md:block"
-                aria-label="My prescriptions"
+                aria-label={t("nav.prescriptions", "My prescriptions")}
               >
                 <Button variant="ghost" size="sm">
                   <FileText className="mr-1 h-4 w-4" />
-                  Rx
+                  {t("nav.rx", "Rx")}
                 </Button>
               </Link>
               <Link
@@ -138,7 +159,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                   variant="ghost"
                   size="icon"
                   type="submit"
-                  aria-label="Log out"
+                  aria-label={t("nav.logout", "Log out")}
                   className="text-[color:var(--color-muted)] hover:text-[color:var(--color-danger)]"
                 >
                   <LogOut className="h-5 w-5" />
@@ -146,15 +167,15 @@ export function Navbar({ user }: { user: SessionUser | null }) {
               </form>
             </div>
           ) : (
-            <Link href="/login" aria-label="Account">
+            <Link href="/login" aria-label={t("nav.account", "Account")}>
               <Button variant="ghost" size="sm">
                 <User className="mr-1 h-4 w-4" />
-                Login
+                {t("nav.login", "Login")}
               </Button>
             </Link>
           )}
 
-          <Link href="/cart" aria-label="Cart" className="relative">
+          <Link href="/cart" aria-label={t("nav.cart", "Cart")} className="relative">
             <Button variant="ghost" size="icon">
               <ShoppingCart className="h-5 w-5" />
             </Button>
@@ -170,7 +191,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
             size="icon"
             className="md:hidden"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={t("nav.toggleMenu", "Toggle menu")}
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -188,7 +209,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
             href="/shop"
             className="font-medium hover:text-[color:var(--color-primary)]"
           >
-            All Products
+            {t("nav.allProducts", "All Products")}
           </Link>
           {CATEGORIES.map((c) => (
             <Link
@@ -206,7 +227,10 @@ export function Navbar({ user }: { user: SessionUser | null }) {
       {mobileOpen && (
         <div className="border-t border-[color:var(--color-border)] bg-white md:hidden">
           <form action="/search" className="p-3">
-            <Input name="q" placeholder="Search products..." />
+            <Input
+              name="q"
+              placeholder={t("nav.search", "Search products...")}
+            />
           </form>
 
           {/* Mobile account block */}
@@ -229,35 +253,35 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                   className="rounded-md px-2 py-2 text-sm hover:bg-[color:var(--color-surface)]"
                   onClick={() => setMobileOpen(false)}
                 >
-                  My Account
+                  {t("nav.myAccount", "My Account")}
                 </Link>
                 <Link
                   href="/account/orders"
                   className="rounded-md px-2 py-2 text-sm hover:bg-[color:var(--color-surface)]"
                   onClick={() => setMobileOpen(false)}
                 >
-                  My Orders
+                  {t("nav.myOrders", "My Orders")}
                 </Link>
                 <Link
                   href="/wishlist"
                   className="rounded-md px-2 py-2 text-sm hover:bg-[color:var(--color-surface)]"
                   onClick={() => setMobileOpen(false)}
                 >
-                  My Wishlist
+                  {t("nav.wishlist", "My Wishlist")}
                 </Link>
                 <Link
                   href="/account/prescriptions"
                   className="rounded-md px-2 py-2 text-sm hover:bg-[color:var(--color-surface)]"
                   onClick={() => setMobileOpen(false)}
                 >
-                  My Prescriptions
+                  {t("nav.prescriptions", "My Prescriptions")}
                 </Link>
                 <form action={logoutAction}>
                   <button
                     type="submit"
                     className="w-full rounded-md px-2 py-2 text-left text-sm text-[color:var(--color-danger)] hover:bg-red-50"
                   >
-                    Log out
+                    {t("nav.logout", "Log out")}
                   </button>
                 </form>
               </div>
@@ -267,7 +291,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                 className="block rounded-md bg-[color:var(--color-primary)] px-3 py-2 text-center text-sm font-medium text-white"
                 onClick={() => setMobileOpen(false)}
               >
-                Log in / Sign up
+                {t("nav.loginSignup", "Log in / Sign up")}
               </Link>
             )}
           </div>
@@ -278,7 +302,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
               className="px-4 py-2 text-sm font-medium"
               onClick={() => setMobileOpen(false)}
             >
-              Shop All Products
+              {t("nav.shopAll", "Shop All Products")}
             </Link>
             {CATEGORIES.map((c) => (
               <Link
@@ -295,14 +319,14 @@ export function Navbar({ user }: { user: SessionUser | null }) {
               className="px-4 py-2 text-sm text-[color:var(--color-muted)]"
               onClick={() => setMobileOpen(false)}
             >
-              About
+              {t("nav.about", "About")}
             </Link>
             <Link
               href="/contact"
               className="px-4 py-2 text-sm text-[color:var(--color-muted)]"
               onClick={() => setMobileOpen(false)}
             >
-              Contact
+              {t("nav.contact", "Contact")}
             </Link>
           </div>
         </div>

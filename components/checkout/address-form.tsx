@@ -44,7 +44,7 @@ export function AddressForm({
         </div>
         <div>
           <label className="mb-1 block text-xs font-medium">Phone</label>
-          <Input name="phone" required placeholder="+91 98765 43210" />
+          <Input name="phone" required placeholder="+94 77 123 4567" />
         </div>
       </div>
       <div>

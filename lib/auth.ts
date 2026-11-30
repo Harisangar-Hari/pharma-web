@@ -15,11 +15,18 @@ const SECRET = new TextEncoder().encode(rawSecret);
 const COOKIE_NAME = "auth_token";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
+export type UserRole =
+  | "CUSTOMER"
+  | "DISPENSER"
+  | "CASHIER"
+  | "PHARMACIST"
+  | "ADMIN";
+
 export type SessionUser = {
   id: string;
   email: string;
   name: string;
-  role: "CUSTOMER" | "PHARMACIST" | "ADMIN";
+  role: UserRole;
 };
 
 export async function createSession(user: SessionUser) {

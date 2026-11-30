@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { OrderStatusBadge } from "@/components/account/order-status-badge";
+import { formatLKR } from "@/lib/currency";
 
 
 
@@ -59,7 +60,7 @@ export default async function OrdersPage() {
             <span className="text-[color:var(--color-muted)]">
               {order.items.length} {order.items.length === 1 ? "item" : "items"}
             </span>
-            <span className="font-bold">{Number(order.total).toFixed(0)}</span>
+            <span className="font-bold">{formatLKR(Number(order.total))}</span>
           </div>
         </Link>
       ))}

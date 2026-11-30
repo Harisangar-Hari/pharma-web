@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth-admin";
+import { requirePage, can } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { ProductRowActions } from "@/components/admin/product-row-actions";
 import { daysUntil } from "@/lib/expiry";
+import { formatLKR } from "@/lib/currency";
 
 export default async function AdminProductsPage({
   searchParams,
 }: {
   searchParams: Promise<{ lowstock?: string }>;
 }) {
-  await requireAdmin();
+  const session = await requirePage("products.view");
+  const canManage = can(session.role, "products.manage");
   const sp = await searchParams;
   const lowOnly = sp.lowstock === "1";
 
@@ -34,11 +36,27 @@ export default async function AdminProductsPage({
           >
             {lowOnly ? "Show all" : "Low stock only"}
           </Link>
-          <Link href="/admin/products/new">
-            <span className="rounded-md bg-[color:var(--color-primary)] px-3 py-1.5 text-xs font-medium text-white">
-              + New product
-            </span>
+          <Link
+            href="/admin/products/labels"
+            className="rounded-md border border-[color:var(--color-border)] bg-white px-3 py-1.5 text-xs hover:bg-[color:var(--color-surface)]"
+          >
+            Barcode labels
           </Link>
+          {canManage && (
+            <>
+              <Link
+                href="/admin/products/import"
+                className="rounded-md border border-[color:var(--color-border)] bg-white px-3 py-1.5 text-xs hover:bg-[color:var(--color-surface)]"
+              >
+                Import CSV
+              </Link>
+              <Link href="/admin/products/new">
+                <span className="rounded-md bg-[color:var(--color-primary)] px-3 py-1.5 text-xs font-medium text-white">
+                  + New product
+                </span>
+              </Link>
+            </>
+          )}
         </div>
       </div>
 
@@ -84,11 +102,11 @@ export default async function AdminProductsPage({
                   </td>
                   <td className="px-4 py-2 text-xs">{p.category.name}</td>
                   <td className="px-4 py-2 text-[color:var(--color-muted)]">
-                    (Rs){cost.toFixed(0)}
+                    {formatLKR(cost)}
                   </td>
-                  <td className="px-4 py-2">(Rs){price.toFixed(0)}</td>
+                  <td className="px-4 py-2">{formatLKR(price)}</td>
                   <td className="px-4 py-2 text-[color:var(--color-muted)]">
-                    (Rs){Number(p.mrp).toFixed(0)}
+                    {formatLKR(Number(p.mrp))}
                   </td>
                   <td
                     className={`px-4 py-2 ${
@@ -126,6 +144,7 @@ export default async function AdminProductsPage({
                       <ProductRowActions
                         productId={p.id}
                         isActive={p.isActive}
+                        canManage={canManage}
                       />
                       <span className="text-[10px] text-[color:var(--color-muted)]">
                         Margin {margin.toFixed(0)}%

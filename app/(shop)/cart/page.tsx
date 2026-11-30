@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { QuantitySelector } from "@/components/shop/quantity-selector";
 import { useCartStore } from "@/stores/cart-store";
 import { useHydrated } from "@/lib/use-hydrated";
+import { formatLKR } from "@/lib/currency";
 
 export default function CartPage() {
   const hydrated = useHydrated();
@@ -105,10 +106,10 @@ export default function CartPage() {
                   />
                   <div className="text-right">
                     <p className="text-sm font-bold">
-                      (Rs){(item.price * item.quantity).toFixed(0)}
+                      {formatLKR(item.price * item.quantity)}
                     </p>
                     <p className="text-xs text-[color:var(--color-muted)]">
-                      {item.price.toFixed(0)} each
+                      {formatLKR(item.price)} each
                     </p>
                   </div>
                 </div>
@@ -124,17 +125,17 @@ export default function CartPage() {
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between">
               <dt className="text-[color:var(--color-muted)]">Subtotal</dt>
-              <dd>(Rs){subtotal.toFixed(0)}</dd>
+              <dd>{formatLKR(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-[color:var(--color-muted)]">Shipping</dt>
               <dd className="text-[color:var(--color-primary)]">
-                {subtotal >= 499 ? "Free" : "(Rs)49"}
+                {subtotal >= 499 ? "Free" : formatLKR(49, 0)}
               </dd>
             </div>
             <div className="flex justify-between border-t border-[color:var(--color-border)] pt-2 text-base font-bold">
               <dt>Total</dt>
-              <dd>(Rs){(subtotal + (subtotal >= 499 ? 0 : 49)).toFixed(0)}</dd>
+              <dd>{formatLKR(subtotal + (subtotal >= 499 ? 0 : 49))}</dd>
             </div>
           </dl>
 
@@ -153,7 +154,7 @@ export default function CartPage() {
 
           {subtotal < 499 && (
             <p className="mt-3 text-xs text-[color:var(--color-muted)]">
-              Add (Rs){(499 - subtotal).toFixed(0)} more for free delivery.
+              Add {formatLKR(499 - subtotal, 0)} more for free delivery.
             </p>
           )}
         </aside>

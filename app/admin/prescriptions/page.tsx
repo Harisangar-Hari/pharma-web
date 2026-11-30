@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireStaff } from "@/lib/auth-admin";
+import { requirePage } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { PrescriptionReviewCard } from "@/components/admin/prescription-review-card";
 import type { PrescriptionStatus } from "@/prisma/generated/prisma/client";
@@ -12,7 +12,7 @@ export default async function AdminPrescriptionsPage({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
-  await requireStaff();
+  await requirePage("prescriptions.review");
   const sp = await searchParams;
 
   const requested = sp.status as StatusFilter | undefined;
@@ -68,9 +68,9 @@ export default async function AdminPrescriptionsPage({
                 status: rx.status,
                 createdAt: rx.createdAt.toISOString(),
                 pharmacistNote: rx.pharmacistNote,
-                userName: rx.user.name,
-                userEmail: rx.user.email,
-                userPhone: rx.user.phone,
+                userName: rx.user?.name ?? rx.customerName ?? "Walk-in customer",
+                userEmail: rx.user?.email ?? "Counter upload",
+                userPhone: rx.user?.phone ?? rx.customerPhone,
                 orderNumber: rx.orders[0]?.orderNumber ?? null,
               }}
             />

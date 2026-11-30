@@ -60,7 +60,7 @@ export default function SignupPage() {
 
         <div>
           <label className="mb-1 block text-sm font-medium">Phone (optional)</label>
-          <Input {...register("phone")} placeholder="+91 98765 43210" />
+          <Input {...register("phone")} placeholder="+94 77 123 4567" />
           {errors.phone && (
             <p className="mt-1 text-xs text-[color:var(--color-danger)]">{errors.phone.message}</p>
           )}

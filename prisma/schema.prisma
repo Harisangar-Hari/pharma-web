@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client-js"
-   output   = "../prisma/generated/prisma"  // path can be customized
+  output   = "../prisma/generated/prisma"  // path can be customized
 }
 
 datasource db {
@@ -29,11 +29,23 @@ model User {
   reviews       Review[]
   wishlist      Wishlist[]
   cart          Cart?
+  vouchers      Voucher[]
+  returns       Return[]
+  creditBalance Decimal @default(0) @db.Decimal(10, 2)
+  creditTransactions CreditTransaction[] @relation("CreditOwner")
+  creditAdjustments  CreditTransaction[] @relation("CreditCreatedBy")
+  shiftsOpened       Shift[] @relation("ShiftOpenedBy")
+  shiftsClosed       Shift[] @relation("ShiftClosedBy")
+  stockMovements     StockMovement[]
+  uploadedPrescriptions Prescription[] @relation("PrescriptionUploader")
+  couponRedemptions  CouponRedemption[]
 }
 
 enum Role {
   CUSTOMER
-  PHARMACIST
+  DISPENSER   // POS: can create vouchers only
+  CASHIER     // POS: can convert vouchers to bills only
+  PHARMACIST  // prescription approval + can create vouchers
   ADMIN
 }
 
@@ -66,6 +78,8 @@ model Category {
   slug        String  @unique
   description String?
   image       String?
+  // Medicines are sold as final sale; other categories can be returned.
+  returnable  Boolean @default(true)
   parentId    String?
   sortOrder   Int     @default(0)
 
@@ -87,6 +101,7 @@ model Product {
   name                 String
   slug                 String   @unique
   sku                  String   @unique
+  barcode              String?  @unique
   description          String?  @db.Text
   shortDescription     String?
   price                Decimal  @db.Decimal(10, 2)
@@ -120,6 +135,14 @@ batchNumber          String?                  // for POS/stock traceability
   cartItems  CartItem[]
   orderItems OrderItem[]
   wishlisted Wishlist[]
+
+  inventoryItems InventoryItem[]
+  voucherItems   VoucherItem[]
+  purchaseItems  PurchaseItem[]
+  returnItems    ReturnItem[]
+  stockMovements StockMovement[]
+  batches        ProductBatch[]
+  exchangeItems  ExchangeItem[]
 
   @@index([categoryId])
   @@index([brandId])
@@ -173,7 +196,12 @@ model Wishlist {
 
 model Prescription {
   id             String   @id @default(cuid())
-  userId         String
+  userId         String?
+  // Walk-in counter prescriptions have no account; the staff member records
+  // the customer's name and phone instead.
+  customerName   String?
+  customerPhone  String?
+  uploadedById   String?
   fileUrl        String
   notes          String?
   status         PrescriptionStatus @default(PENDING)
@@ -182,8 +210,11 @@ model Prescription {
   reviewedAt     DateTime?
   createdAt      DateTime @default(now())
 
-  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  uploadedBy User? @relation("PrescriptionUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
   orders Order[]
+
+  vouchers Voucher[]
 
   @@index([userId])
   @@index([status])
@@ -202,12 +233,14 @@ enum PrescriptionStatus {
 model Order {
   id             String   @id @default(cuid())
   orderNumber    String   @unique
-  userId         String
-  addressId      String
+  // Web orders belong to a user; POS walk-in bills do not.
+  userId         String?
+  // Web orders deliver to an address; POS walk-in bills have none.
+  addressId      String?
   prescriptionId String?
   status         OrderStatus @default(PENDING)
   paymentStatus  PaymentStatus @default(UNPAID)
-  paymentMethod  String?
+  paymentMethod  PaymentMethod?
   subtotal       Decimal  @db.Decimal(10, 2)
   discount       Decimal  @db.Decimal(10, 2) @default(0)
   tax            Decimal  @db.Decimal(10, 2) @default(0)
@@ -215,17 +248,31 @@ model Order {
   total          Decimal  @db.Decimal(10, 2)
   couponCode     String?
   notes          String?
+  cancelReason   String?
+  creditUsed     Decimal  @db.Decimal(10, 2) @default(0)
+  shiftId        String?
+  // POS walk-in customer details
+  customerName   String?
+  customerPhone  String?
+  locationId     String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  user         User          @relation(fields: [userId], references: [id])
-  address      Address       @relation(fields: [addressId], references: [id])
+  user         User?         @relation(fields: [userId], references: [id])
+  address      Address?      @relation(fields: [addressId], references: [id])
   prescription Prescription? @relation(fields: [prescriptionId], references: [id])
+  location     Location?     @relation(fields: [locationId], references: [id])
+  shift        Shift?        @relation(fields: [shiftId], references: [id], onDelete: SetNull)
   items        OrderItem[]
+  voucher      Voucher?
+  returns      Return[]
+  couponRedemptions CouponRedemption[]
 
   @@index([userId])
   @@index([status])
   @@index([createdAt])
+  @@index([locationId])
+  @@index([shiftId])
 }
 
 model OrderItem {
@@ -234,10 +281,13 @@ model OrderItem {
   productId String
   name      String
   price     Decimal @db.Decimal(10, 2)
+  costPrice Decimal @db.Decimal(10, 2) @default(0)
+  instructions String?
   quantity  Int
 
-  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product Product @relation(fields: [productId], references: [id])
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product      @relation(fields: [productId], references: [id])
+  returnItems ReturnItem[]
 
   @@index([orderId])
   @@index([productId])
@@ -261,6 +311,15 @@ enum PaymentStatus {
   FAILED
 }
 
+enum PaymentMethod {
+  CASH
+  CARD
+  NET_BANKING
+  WALLET
+  COD // online storefront: cash collected on delivery
+  STORE_CREDIT // paid from the customer's credit balance
+}
+
 // ─────────────────────────────────────────
 // Reviews
 // ─────────────────────────────────────────
@@ -280,4 +339,395 @@ model Review {
 
   @@unique([productId, userId])
   @@index([productId])
+}
+
+// ─────────────────────────────────────────
+// Multi-location stock
+// ─────────────────────────────────────────
+
+model Location {
+  id        String       @id @default(cuid())
+  name      String
+  // Multiple branches are allowed; type distinguishes the online warehouse
+  // from physical counters, and isDefault marks the counter used by default.
+  type      LocationType
+  code      String?      @unique
+  address   String?
+  phone     String?
+  isDefault Boolean      @default(false)
+  isActive  Boolean      @default(true)
+  createdAt DateTime     @default(now())
+
+  inventory      InventoryItem[]
+  orders         Order[]
+  vouchers       Voucher[]
+  purchases      Purchase[]
+  stockMovements StockMovement[]
+  batches        ProductBatch[]
+  shifts         Shift[]
+  returns        Return[]
+}
+
+enum LocationType {
+  ONLINE
+  STORE
+}
+
+model InventoryItem {
+  id         String @id @default(cuid())
+  productId  String
+  locationId String
+  quantity   Int    @default(0)
+
+  updatedAt  DateTime @updatedAt
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, locationId])
+  @@index([locationId])
+}
+
+model Supplier {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  email     String?
+  address   String?
+  createdAt DateTime @default(now())
+
+  purchases Purchase[]
+}
+
+model Purchase {
+  id         String   @id @default(cuid())
+  supplierId String
+  locationId String
+  invoiceNo  String?
+  total      Decimal  @db.Decimal(10, 2)
+  status     PurchaseStatus @default(ORDERED)
+  createdAt  DateTime @default(now())
+
+  supplier Supplier       @relation(fields: [supplierId], references: [id])
+  location Location       @relation(fields: [locationId], references: [id])
+  items    PurchaseItem[]
+}
+
+enum PurchaseStatus {
+  ORDERED
+  RECEIVED
+  CANCELLED
+}
+
+model PurchaseItem {
+  id          String   @id @default(cuid())
+  purchaseId  String
+  productId   String
+  quantity    Int
+  unitCost    Decimal  @db.Decimal(10, 2)
+  batchNumber String?
+  expiryDate  DateTime?
+
+  purchase Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// POS vouchers (dispenser → cashier)
+// ─────────────────────────────────────────
+
+model Voucher {
+  id             String        @id @default(cuid())
+  voucherNumber  String        @unique     // e.g. "V-20251127-0001"
+  barcode        String        @unique     // barcode payload, same as voucherNumber by default
+  status         VoucherStatus @default(DRAFT)
+  createdById    String
+  locationId     String
+  prescriptionId String?
+  notes          String?
+  expiresAt      DateTime?
+  convertedOrderId String?     @unique
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  createdBy       User          @relation(fields: [createdById], references: [id])
+  location        Location      @relation(fields: [locationId], references: [id])
+  prescription    Prescription? @relation(fields: [prescriptionId], references: [id])
+  convertedOrder  Order?        @relation(fields: [convertedOrderId], references: [id])
+  items           VoucherItem[]
+
+  @@index([status])
+  @@index([createdById])
+  @@index([locationId])
+}
+
+model VoucherItem {
+  id        String  @id @default(cuid())
+  voucherId String
+  productId String
+  name      String  // snapshot
+  price     Decimal @db.Decimal(10, 2)  // snapshot at voucher time
+  quantity  Int
+
+  voucher Voucher @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([voucherId])
+}
+
+enum VoucherStatus {
+  DRAFT
+  CONVERTED
+  CANCELLED
+  EXPIRED
+}
+
+// ─────────────────────────────────────────
+// Returns (admin-processed, category gated)
+// ─────────────────────────────────────────
+
+model Return {
+  id           String   @id @default(cuid())
+  returnNumber String   @unique // e.g. "RT-20251127-0001"
+  orderId      String
+  locationId   String?
+  reason       String
+  refundAmount Decimal  @db.Decimal(10, 2)
+  refundMethod String // CASH | CARD | ORIGINAL
+  exchangeTotal Decimal @db.Decimal(10, 2) @default(0)
+  amountDue     Decimal @db.Decimal(10, 2) @default(0)
+  restocked    Boolean  @default(true)
+  createdById  String?
+  createdAt    DateTime @default(now())
+
+  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  location  Location?    @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  createdBy User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  items     ReturnItem[]
+  exchangeItems ExchangeItem[]
+
+  @@index([orderId])
+  @@index([createdAt])
+}
+
+model ReturnItem {
+  id          String  @id @default(cuid())
+  returnId    String
+  orderItemId String
+  productId   String
+  name        String // snapshot at return time
+  price       Decimal @db.Decimal(10, 2)
+  quantity    Int
+
+  return    Return    @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  product   Product   @relation(fields: [productId], references: [id])
+
+  @@index([returnId])
+  @@index([orderItemId])
+}
+
+// ─────────────────────────────────────────
+// Stock ledger, batches & expiry
+// ─────────────────────────────────────────
+
+enum StockMovementType {
+  PURCHASE
+  SALE
+  RETURN
+  EXCHANGE_OUT
+  ADJUSTMENT
+  WRITE_OFF
+  TRANSFER_IN
+  TRANSFER_OUT
+  CANCELLATION
+}
+
+model StockMovement {
+  id          String            @id @default(cuid())
+  productId   String
+  locationId  String
+  type        StockMovementType
+  // Signed delta: + received/returned, - sold/written off.
+  quantity    Int
+  balanceAfter Int?
+  reference   String?
+  note        String?
+  createdById String?
+  createdAt   DateTime          @default(now())
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  location  Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  createdBy User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([productId, createdAt])
+  @@index([locationId, createdAt])
+  @@index([type])
+}
+
+model ProductBatch {
+  id          String   @id @default(cuid())
+  productId   String
+  locationId  String
+  batchNumber String
+  expiryDate  DateTime?
+  quantity    Int      @default(0)
+  costPrice   Decimal  @db.Decimal(10, 2) @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, locationId, batchNumber])
+  @@index([expiryDate])
+  @@index([locationId])
+}
+
+// ─────────────────────────────────────────
+// Counter shifts & cash reconciliation
+// ─────────────────────────────────────────
+
+enum ShiftStatus {
+  OPEN
+  CLOSED
+}
+
+model Shift {
+  id            String      @id @default(cuid())
+  shiftNumber   String      @unique
+  locationId    String
+  openedById    String
+  openedAt      DateTime    @default(now())
+  openingFloat  Decimal     @db.Decimal(10, 2) @default(0)
+  closedById    String?
+  closedAt      DateTime?
+  countedCash   Decimal?    @db.Decimal(10, 2)
+  expectedCash  Decimal?    @db.Decimal(10, 2)
+  difference    Decimal?    @db.Decimal(10, 2)
+  notes         String?
+  status        ShiftStatus @default(OPEN)
+
+  location Location @relation(fields: [locationId], references: [id])
+  openedBy User     @relation("ShiftOpenedBy", fields: [openedById], references: [id])
+  closedBy User?    @relation("ShiftClosedBy", fields: [closedById], references: [id], onDelete: SetNull)
+  orders   Order[]
+
+  @@index([locationId, status])
+  @@index([openedAt])
+}
+
+// ─────────────────────────────────────────
+// Store settings (pharmacy details, tax, policy)
+// ─────────────────────────────────────────
+
+model StoreSetting {
+  key       String   @id
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+// ─────────────────────────────────────────
+// Coupons & store credit
+// ─────────────────────────────────────────
+
+enum CouponType {
+  PERCENT
+  FIXED
+}
+
+model Coupon {
+  id           String     @id @default(cuid())
+  code         String     @unique
+  description  String?
+  type         CouponType
+  value        Decimal    @db.Decimal(10, 2)
+  minSubtotal  Decimal    @db.Decimal(10, 2) @default(0)
+  maxDiscount  Decimal?   @db.Decimal(10, 2)
+  startsAt     DateTime?
+  endsAt       DateTime?
+  usageLimit   Int?
+  usedCount    Int        @default(0)
+  perUserLimit Int        @default(1)
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+
+  redemptions CouponRedemption[]
+}
+
+model CouponRedemption {
+  id        String   @id @default(cuid())
+  couponId  String
+  orderId   String
+  userId    String?
+  amount    Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+
+  coupon Coupon @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  order  Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@unique([couponId, orderId])
+  @@index([orderId])
+  @@index([userId])
+}
+
+enum CreditTransactionType {
+  REFUND
+  ADJUSTMENT
+  PAYMENT
+  TOPUP
+}
+
+model CreditTransaction {
+  id          String                @id @default(cuid())
+  userId      String
+  type        CreditTransactionType
+  // Signed: positive adds credit, negative spends it.
+  amount      Decimal               @db.Decimal(10, 2)
+  balanceAfter Decimal              @db.Decimal(10, 2)
+  reference   String?
+  note        String?
+  createdById String?
+  createdAt   DateTime              @default(now())
+
+  user      User  @relation("CreditOwner", fields: [userId], references: [id], onDelete: Cascade)
+  createdBy User? @relation("CreditCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+// ─────────────────────────────────────────
+// Exchanges (return + replacement in one record)
+// ─────────────────────────────────────────
+
+model ExchangeItem {
+  id        String  @id @default(cuid())
+  returnId  String
+  productId String
+  name      String
+  price     Decimal @db.Decimal(10, 2)
+  quantity  Int
+
+  return  Return  @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([returnId])
+  @@index([productId])
+}
+
+// ─────────────────────────────────────────
+// Operational error log (shown in admin → System)
+// ─────────────────────────────────────────
+
+model ErrorLog {
+  id        String   @id @default(cuid())
+  level     String   @default("ERROR")
+  message   String   @db.Text
+  digest    String?
+  path      String?
+  context   String?  @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }

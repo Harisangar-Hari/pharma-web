@@ -175,7 +175,7 @@ export function ProductForm({
             ))}
           </select>
         </Field>
-        <Field label="Cost price ((Rs)) — internal only">
+        <Field label="Cost price (LKR) — internal only">
           <Input
             type="number"
             value={form.costPrice}
@@ -187,7 +187,7 @@ export function ProductForm({
             </p>
           )}
         </Field>
-        <Field label="Selling price ((Rs))">
+        <Field label="Selling price (LKR)">
           <Input
             type="number"
             value={form.price}
@@ -200,7 +200,7 @@ export function ProductForm({
             </p>
           )}
         </Field>
-        <Field label="MRP ((Rs))">
+        <Field label="MRP (LKR)">
           <Input
             type="number"
             value={form.mrp}

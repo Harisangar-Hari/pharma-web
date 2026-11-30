@@ -9,9 +9,11 @@ import { toggleProductActiveAction } from "@/lib/actions/admin";
 export function ProductRowActions({
   productId,
   isActive,
+  canManage = true,
 }: {
   productId: string;
   isActive: boolean;
+  canManage?: boolean;
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -25,6 +27,12 @@ export function ProductRowActions({
       router.refresh();
     } else toast.error(r.error);
   };
+
+  if (!canManage) {
+    return (
+      <span className="text-[10px] text-[color:var(--color-muted)]">View only</span>
+    );
+  }
 
   return (
     <div className="flex justify-end gap-2 text-xs">

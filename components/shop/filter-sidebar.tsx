@@ -79,7 +79,7 @@ export function FilterSidebar({
         ))}
       </FilterGroup>
 
-      <FilterGroup title="Price ((Rs))">
+      <FilterGroup title="Price (LKR)">
         <div className="flex items-center gap-2">
           <Input
             type="number"

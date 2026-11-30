@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Search, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { suggestProducts } from "@/lib/actions/search";
+import { formatLKR } from "@/lib/currency";
 
 type Suggestion = {
   id: string;
@@ -120,7 +121,7 @@ export function SearchBox({
               <div className="min-w-0 flex-1">
                 <p className="truncate">{s.name}</p>
                 <p className="text-xs text-[color:var(--color-muted)]">
-                  (Rs){s.price.toFixed(0)}
+                  {formatLKR(s.price)}
                 </p>
               </div>
             </Link>

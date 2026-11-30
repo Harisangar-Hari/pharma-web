@@ -12,6 +12,7 @@ import {
 import { getSavedProductIds } from "@/lib/wishlist";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { connection } from "next/server";
+import { getLocaleDict } from "@/lib/i18n-server";
 
 function SectionSkeleton() {
   return (
@@ -29,11 +30,12 @@ function SectionSkeleton() {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { dict } = await getLocaleDict();
   return (
     <>
       <OrganizationJsonLd />
-      <Hero />
+      <Hero dict={dict} />
       <Suspense fallback={<SectionSkeleton />}>
         <CategoriesSection />
       </Suspense>
@@ -59,13 +61,14 @@ async function CategoriesSection() {
 
 async function NewArrivalsSection() {
   await connection();
-  const [products, savedIds] = await Promise.all([
+  const [{ t }, products, savedIds] = await Promise.all([
+    getLocaleDict(),
     getNewArrivals(8),
     getSavedProductIds(),
   ]);
   return (
     <ProductSection
-      title="New Arrivals"
+      title={t("home.new", "New Arrivals")}
       subtitle="Just landed in our store"
       products={products}
       viewAllHref="/shop?sort=newest"
@@ -76,13 +79,14 @@ async function NewArrivalsSection() {
 
 async function BestSellingSection() {
   await connection();
-  const [products, savedIds] = await Promise.all([
+  const [{ t }, products, savedIds] = await Promise.all([
+    getLocaleDict(),
     getBestSelling(8),
     getSavedProductIds(),
   ]);
   return (
     <ProductSection
-      title="Best Selling"
+      title={t("home.best", "Best Selling")}
       subtitle="What our customers love most"
       products={products}
       viewAllHref="/shop?sort=best-selling"
@@ -93,13 +97,14 @@ async function BestSellingSection() {
 
 async function TopRatedSection() {
   await connection();
-  const [products, savedIds] = await Promise.all([
+  const [{ t }, products, savedIds] = await Promise.all([
+    getLocaleDict(),
     getTopRated(8),
     getSavedProductIds(),
   ]);
   return (
     <ProductSection
-      title="Top Rated"
+      title={t("home.top", "Top Rated")}
       subtitle="Highest rated by verified buyers"
       products={products}
       viewAllHref="/shop?sort=rating"

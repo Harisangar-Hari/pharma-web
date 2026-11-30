@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { getSession } from "@/lib/auth";
+import { getLocaleDict } from "@/lib/i18n-server";
 
 function NavbarSkeleton() {
   return (
@@ -9,10 +10,12 @@ function NavbarSkeleton() {
   );
 }
 
-
 async function NavbarWithSession() {
-  const session = await getSession();
-  return <Navbar user={session} />;
+  const [session, { locale, dict }] = await Promise.all([
+    getSession(),
+    getLocaleDict(),
+  ]);
+  return <Navbar user={session} locale={locale} dict={dict} />;
 }
 
 export default function ShopLayout({

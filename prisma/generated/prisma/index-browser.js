@@ -129,7 +129,8 @@ exports.Prisma.UserScalarFieldEnum = {
   role: 'role',
   emailVerified: 'emailVerified',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  creditBalance: 'creditBalance'
 };
 
 exports.Prisma.AddressScalarFieldEnum = {
@@ -152,6 +153,7 @@ exports.Prisma.CategoryScalarFieldEnum = {
   slug: 'slug',
   description: 'description',
   image: 'image',
+  returnable: 'returnable',
   parentId: 'parentId',
   sortOrder: 'sortOrder'
 };
@@ -168,6 +170,7 @@ exports.Prisma.ProductScalarFieldEnum = {
   name: 'name',
   slug: 'slug',
   sku: 'sku',
+  barcode: 'barcode',
   description: 'description',
   shortDescription: 'shortDescription',
   price: 'price',
@@ -215,6 +218,9 @@ exports.Prisma.WishlistScalarFieldEnum = {
 exports.Prisma.PrescriptionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  uploadedById: 'uploadedById',
   fileUrl: 'fileUrl',
   notes: 'notes',
   status: 'status',
@@ -240,6 +246,12 @@ exports.Prisma.OrderScalarFieldEnum = {
   total: 'total',
   couponCode: 'couponCode',
   notes: 'notes',
+  cancelReason: 'cancelReason',
+  creditUsed: 'creditUsed',
+  shiftId: 'shiftId',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  locationId: 'locationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -250,6 +262,8 @@ exports.Prisma.OrderItemScalarFieldEnum = {
   productId: 'productId',
   name: 'name',
   price: 'price',
+  costPrice: 'costPrice',
+  instructions: 'instructions',
   quantity: 'quantity'
 };
 
@@ -261,6 +275,208 @@ exports.Prisma.ReviewScalarFieldEnum = {
   title: 'title',
   body: 'body',
   isVerified: 'isVerified',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.LocationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  code: 'code',
+  address: 'address',
+  phone: 'phone',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.InventoryItemScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  locationId: 'locationId',
+  quantity: 'quantity',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SupplierScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  phone: 'phone',
+  email: 'email',
+  address: 'address',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PurchaseScalarFieldEnum = {
+  id: 'id',
+  supplierId: 'supplierId',
+  locationId: 'locationId',
+  invoiceNo: 'invoiceNo',
+  total: 'total',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PurchaseItemScalarFieldEnum = {
+  id: 'id',
+  purchaseId: 'purchaseId',
+  productId: 'productId',
+  quantity: 'quantity',
+  unitCost: 'unitCost',
+  batchNumber: 'batchNumber',
+  expiryDate: 'expiryDate'
+};
+
+exports.Prisma.VoucherScalarFieldEnum = {
+  id: 'id',
+  voucherNumber: 'voucherNumber',
+  barcode: 'barcode',
+  status: 'status',
+  createdById: 'createdById',
+  locationId: 'locationId',
+  prescriptionId: 'prescriptionId',
+  notes: 'notes',
+  expiresAt: 'expiresAt',
+  convertedOrderId: 'convertedOrderId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.VoucherItemScalarFieldEnum = {
+  id: 'id',
+  voucherId: 'voucherId',
+  productId: 'productId',
+  name: 'name',
+  price: 'price',
+  quantity: 'quantity'
+};
+
+exports.Prisma.ReturnScalarFieldEnum = {
+  id: 'id',
+  returnNumber: 'returnNumber',
+  orderId: 'orderId',
+  locationId: 'locationId',
+  reason: 'reason',
+  refundAmount: 'refundAmount',
+  refundMethod: 'refundMethod',
+  exchangeTotal: 'exchangeTotal',
+  amountDue: 'amountDue',
+  restocked: 'restocked',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ReturnItemScalarFieldEnum = {
+  id: 'id',
+  returnId: 'returnId',
+  orderItemId: 'orderItemId',
+  productId: 'productId',
+  name: 'name',
+  price: 'price',
+  quantity: 'quantity'
+};
+
+exports.Prisma.StockMovementScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  locationId: 'locationId',
+  type: 'type',
+  quantity: 'quantity',
+  balanceAfter: 'balanceAfter',
+  reference: 'reference',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ProductBatchScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  locationId: 'locationId',
+  batchNumber: 'batchNumber',
+  expiryDate: 'expiryDate',
+  quantity: 'quantity',
+  costPrice: 'costPrice',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ShiftScalarFieldEnum = {
+  id: 'id',
+  shiftNumber: 'shiftNumber',
+  locationId: 'locationId',
+  openedById: 'openedById',
+  openedAt: 'openedAt',
+  openingFloat: 'openingFloat',
+  closedById: 'closedById',
+  closedAt: 'closedAt',
+  countedCash: 'countedCash',
+  expectedCash: 'expectedCash',
+  difference: 'difference',
+  notes: 'notes',
+  status: 'status'
+};
+
+exports.Prisma.StoreSettingScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CouponScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  description: 'description',
+  type: 'type',
+  value: 'value',
+  minSubtotal: 'minSubtotal',
+  maxDiscount: 'maxDiscount',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  usageLimit: 'usageLimit',
+  usedCount: 'usedCount',
+  perUserLimit: 'perUserLimit',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CouponRedemptionScalarFieldEnum = {
+  id: 'id',
+  couponId: 'couponId',
+  orderId: 'orderId',
+  userId: 'userId',
+  amount: 'amount',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CreditTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  amount: 'amount',
+  balanceAfter: 'balanceAfter',
+  reference: 'reference',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ExchangeItemScalarFieldEnum = {
+  id: 'id',
+  returnId: 'returnId',
+  productId: 'productId',
+  name: 'name',
+  price: 'price',
+  quantity: 'quantity'
+};
+
+exports.Prisma.ErrorLogScalarFieldEnum = {
+  id: 'id',
+  level: 'level',
+  message: 'message',
+  digest: 'digest',
+  path: 'path',
+  context: 'context',
   createdAt: 'createdAt'
 };
 
@@ -280,6 +496,8 @@ exports.Prisma.NullsOrder = {
 };
 exports.Role = exports.$Enums.Role = {
   CUSTOMER: 'CUSTOMER',
+  DISPENSER: 'DISPENSER',
+  CASHIER: 'CASHIER',
   PHARMACIST: 'PHARMACIST',
   ADMIN: 'ADMIN'
 };
@@ -308,6 +526,62 @@ exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   FAILED: 'FAILED'
 };
 
+exports.PaymentMethod = exports.$Enums.PaymentMethod = {
+  CASH: 'CASH',
+  CARD: 'CARD',
+  NET_BANKING: 'NET_BANKING',
+  WALLET: 'WALLET',
+  COD: 'COD',
+  STORE_CREDIT: 'STORE_CREDIT'
+};
+
+exports.LocationType = exports.$Enums.LocationType = {
+  ONLINE: 'ONLINE',
+  STORE: 'STORE'
+};
+
+exports.PurchaseStatus = exports.$Enums.PurchaseStatus = {
+  ORDERED: 'ORDERED',
+  RECEIVED: 'RECEIVED',
+  CANCELLED: 'CANCELLED'
+};
+
+exports.VoucherStatus = exports.$Enums.VoucherStatus = {
+  DRAFT: 'DRAFT',
+  CONVERTED: 'CONVERTED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+};
+
+exports.StockMovementType = exports.$Enums.StockMovementType = {
+  PURCHASE: 'PURCHASE',
+  SALE: 'SALE',
+  RETURN: 'RETURN',
+  EXCHANGE_OUT: 'EXCHANGE_OUT',
+  ADJUSTMENT: 'ADJUSTMENT',
+  WRITE_OFF: 'WRITE_OFF',
+  TRANSFER_IN: 'TRANSFER_IN',
+  TRANSFER_OUT: 'TRANSFER_OUT',
+  CANCELLATION: 'CANCELLATION'
+};
+
+exports.ShiftStatus = exports.$Enums.ShiftStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+};
+
+exports.CouponType = exports.$Enums.CouponType = {
+  PERCENT: 'PERCENT',
+  FIXED: 'FIXED'
+};
+
+exports.CreditTransactionType = exports.$Enums.CreditTransactionType = {
+  REFUND: 'REFUND',
+  ADJUSTMENT: 'ADJUSTMENT',
+  PAYMENT: 'PAYMENT',
+  TOPUP: 'TOPUP'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Address: 'Address',
@@ -320,7 +594,25 @@ exports.Prisma.ModelName = {
   Prescription: 'Prescription',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  Review: 'Review'
+  Review: 'Review',
+  Location: 'Location',
+  InventoryItem: 'InventoryItem',
+  Supplier: 'Supplier',
+  Purchase: 'Purchase',
+  PurchaseItem: 'PurchaseItem',
+  Voucher: 'Voucher',
+  VoucherItem: 'VoucherItem',
+  Return: 'Return',
+  ReturnItem: 'ReturnItem',
+  StockMovement: 'StockMovement',
+  ProductBatch: 'ProductBatch',
+  Shift: 'Shift',
+  StoreSetting: 'StoreSetting',
+  Coupon: 'Coupon',
+  CouponRedemption: 'CouponRedemption',
+  CreditTransaction: 'CreditTransaction',
+  ExchangeItem: 'ExchangeItem',
+  ErrorLog: 'ErrorLog'
 };
 
 /**

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { CheckoutClient } from "@/components/checkout/checkout-client";
+import { getStoreSettings } from "@/lib/settings";
+import { getLocaleDict } from "@/lib/i18n-server";
 
 
 
@@ -28,15 +30,28 @@ export default async function CheckoutPage() {
     select: { id: true },
   });
 
+  const [settings, user, { dict }] = await Promise.all([
+    getStoreSettings(),
+    prisma.user.findUnique({
+      where: { id: session.id },
+      select: { creditBalance: true },
+    }),
+    getLocaleDict(),
+  ]);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <nav className="mb-4 text-sm text-[color:var(--color-muted)]">
         <Link href="/cart" className="hover:text-[color:var(--color-primary)]">
-          Cart
+          {dict["checkout.cart"] ?? "Cart"}
         </Link>{" "}
-        / <span className="text-[color:var(--color-foreground)]">Checkout</span>
+        / <span className="text-[color:var(--color-foreground)]">
+          {dict["checkout.title"] ?? "Checkout"}
+        </span>
       </nav>
-      <h1 className="mb-6 text-2xl font-bold">Checkout</h1>
+      <h1 className="mb-6 text-2xl font-bold">
+        {dict["checkout.title"] ?? "Checkout"}
+      </h1>
 
       <CheckoutClient
         addresses={addresses.map((a) => ({
@@ -56,6 +71,11 @@ export default async function CheckoutPage() {
           status: p.status,
         }))}
         rxProductIds={rxProducts.map((p) => p.id)}
+        creditBalance={Number(user?.creditBalance ?? 0)}
+        taxRate={settings.taxRate}
+        taxInclusive={settings.taxInclusive}
+        taxLabel={settings.taxLabel}
+        dict={dict}
       />
     </div>
   );

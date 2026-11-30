@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Star } from "lucide-react";
 import { AddToCartButton } from "./add-to-cart-button";
 import { WishlistButton } from "./wishlist-button";
+import { formatLKR } from "@/lib/currency";
 import type { SerializedProduct } from "@/lib/serialize";
 
 export function ProductCard({
@@ -61,11 +62,11 @@ export function ProductCard({
         <div className="mt-auto pt-2">
           <div className="flex items-baseline gap-1.5">
             <span className="text-base font-bold text-[color:var(--color-foreground)]">
-              (Rs){price.toFixed(0)}
+              {formatLKR(price)}
             </span>
             {discount > 0 && (
               <span className="text-xs text-[color:var(--color-muted)] line-through">
-                (Rs){mrp.toFixed(0)}
+                {formatLKR(mrp)}
               </span>
             )}
           </div>

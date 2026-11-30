@@ -13,7 +13,7 @@ export function OrganizationJsonLd() {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: "support@pharmacare.example",
-      telephone: "+91-98765-43210",
+      telephone: "+94-11-234-5678",
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],
     },

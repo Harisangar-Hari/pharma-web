@@ -5,6 +5,11 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { addressSchema, type AddressInput } from "@/lib/validators/checkout";
 import { generateOrderNumber } from "@/lib/order-number";
+import { getOnlineLocation } from "@/lib/locations";
+import { validateCoupon, redeemCoupon } from "@/lib/coupons";
+import { computeTax, getStoreSettings, round2 } from "@/lib/settings";
+import { consumeBatches, moveStock } from "@/lib/stock";
+import { findInteractions, type InteractionWarning } from "@/lib/interactions";
 
 type CartLine = { productId: string; quantity: number };
 
@@ -13,6 +18,8 @@ type PlaceOrderInput = {
   items: CartLine[];
   prescriptionId?: string | null;
   notes?: string;
+  couponCode?: string;
+  useCredit?: boolean;
 };
 
 type PlaceOrderResult =
@@ -59,6 +66,34 @@ export async function saveAddressAction(
   return { success: true, addressId: address.id };
 }
 
+/** Safety screen for the current cart (called by the checkout page). */
+export async function checkInteractionsAction(
+  productIds: string[]
+): Promise<InteractionWarning[]> {
+  if (!Array.isArray(productIds) || productIds.length < 2) return [];
+  const products = await prisma.product.findMany({
+    where: { id: { in: productIds.slice(0, 50) } },
+    select: { name: true },
+  });
+  return findInteractions(products.map((product) => product.name));
+}
+
+/** Validate a coupon for the signed-in customer's cart, for display at checkout. */
+export async function checkCouponAction(
+  code: string,
+  subtotal: number
+): Promise<
+  | { success: true; code: string; discount: number }
+  | { success: false; error: string }
+> {
+  const session = await getSession();
+  if (!session) return { success: false, error: "Not authenticated" };
+
+  const result = await validateCoupon(code, subtotal, session.id);
+  if (!result.ok) return { success: false, error: result.error };
+  return { success: true, code: result.code, discount: result.discount };
+}
+
 export async function placeOrderAction(
   input: PlaceOrderInput
 ): Promise<PlaceOrderResult> {
@@ -69,7 +104,6 @@ export async function placeOrderAction(
     return { success: false, error: "Your cart is empty" };
   }
 
-  // 1. Validate address belongs to user
   const address = await prisma.address.findFirst({
     where: { id: input.addressId, userId: session.id },
   });
@@ -77,25 +111,43 @@ export async function placeOrderAction(
     return { success: false, error: "Invalid address" };
   }
 
-  // 2. Fetch products from DB (never trust client prices)
   const productIds = input.items.map((i) => i.productId);
   const products = await prisma.product.findMany({
     where: { id: { in: productIds }, isActive: true },
   });
 
-  if (products.length !== productIds.length) {
+  if (products.length !== new Set(productIds).size) {
     return { success: false, error: "Some items are no longer available" };
   }
 
   const productMap = new Map(products.map((p) => [p.id, p]));
+  const onlineLocation = await getOnlineLocation();
+  const settings = await getStoreSettings();
 
-  // 3. Validate stock, expiry and compute totals from DB
+  await prisma.inventoryItem.createMany({
+    data: products.map((p) => ({
+      productId: p.id,
+      locationId: onlineLocation.id,
+      quantity: p.stock,
+    })),
+    skipDuplicates: true,
+  });
+
+  const onlineInventory = await prisma.inventoryItem.findMany({
+    where: { locationId: onlineLocation.id, productId: { in: productIds } },
+    select: { productId: true, quantity: true },
+  });
+  const availableByProduct = new Map(
+    onlineInventory.map((i) => [i.productId, i.quantity])
+  );
+
   let subtotal = 0;
   let hasRx = false;
   const orderItemsData: {
     productId: string;
     name: string;
     price: number;
+    costPrice: number;
     quantity: number;
   }[] = [];
 
@@ -105,10 +157,11 @@ export async function placeOrderAction(
       return { success: false, error: "Product not found" };
     }
 
-    if (product.stock < line.quantity) {
+    const available = availableByProduct.get(product.id) ?? 0;
+    if (available < line.quantity) {
       return {
         success: false,
-        error: `Not enough stock for ${product.name}. Only ${product.stock} left.`,
+        error: `Not enough stock for ${product.name}. Only ${available} left.`,
       };
     }
 
@@ -122,8 +175,7 @@ export async function placeOrderAction(
           error: `${product.name} has expired and cannot be ordered.`,
         };
       }
-      // Per-product warning window (defaults to 90 days in the schema).
-      const alertDays = product.expiryAlertDays || 90;
+      const alertDays = product.expiryAlertDays || settings.expiryAlertDays;
       if (daysLeft < alertDays) {
         return {
           success: false,
@@ -140,11 +192,12 @@ export async function placeOrderAction(
       productId: product.id,
       name: product.name,
       price,
+      costPrice: Number(product.costPrice),
       quantity: line.quantity,
     });
   }
+  subtotal = round2(subtotal);
 
-  // 4. Require prescription if any item needs one
   if (hasRx) {
     if (!input.prescriptionId) {
       return {
@@ -160,13 +213,28 @@ export async function placeOrderAction(
     }
   }
 
-  // 5. Calculate tax, shipping, total
-  const shipping = subtotal >= 499 ? 0 : 49;
-  const tax = 0; // pharmacy GST handled at invoice stage; leave 0 for now
-  const total = subtotal + shipping + tax;
+  const coupon = input.couponCode?.trim()
+    ? await validateCoupon(input.couponCode, subtotal, session.id)
+    : null;
+  if (coupon && !coupon.ok) return { success: false, error: coupon.error };
+  const discount = coupon?.ok ? coupon.discount : 0;
 
-  // 6. Create the order, decrement stock atomically and bump totalSold.
-  //    Retries when the random order number collides with an existing one.
+  const shipping = subtotal >= 499 ? 0 : 49;
+  const discounted = round2(subtotal - discount);
+  const tax = computeTax(discounted, settings);
+  const total = round2(
+    (settings.taxInclusive ? discounted : discounted + tax) + shipping
+  );
+
+  const user = await prisma.user.findUnique({
+    where: { id: session.id },
+    select: { creditBalance: true },
+  });
+  const creditApplied = input.useCredit
+    ? round2(Math.min(Number(user?.creditBalance ?? 0), total))
+    : 0;
+  const amountDue = round2(total - creditApplied);
+
   let orderId: string | null = null;
 
   for (let attempt = 0; attempt < 3 && !orderId; attempt++) {
@@ -174,40 +242,88 @@ export async function placeOrderAction(
       const created = await prisma.$transaction(async (tx) => {
         for (const line of input.items) {
           const product = productMap.get(line.productId)!;
-          const result = await tx.product.updateMany({
-            where: { id: line.productId, stock: { gte: line.quantity } },
-            data: {
-              stock: { decrement: line.quantity },
-              totalSold: { increment: line.quantity },
-            },
+
+          await moveStock(tx, {
+            productId: line.productId,
+            locationId: onlineLocation.id,
+            delta: -line.quantity,
+            type: "SALE",
+            reference: "ONLINE",
+            note: "Online order",
+            createdById: session.id,
+            mirrorOnline: true,
           });
-          if (result.count === 0) {
-            throw new OutOfStockError(
-              `Not enough stock for ${product.name}. Please update your cart.`
-            );
-          }
+          await consumeBatches(tx, {
+            productId: line.productId,
+            locationId: onlineLocation.id,
+            quantity: line.quantity,
+            reference: "ONLINE",
+          });
+
+          await tx.product.update({
+            where: { id: line.productId },
+            data: { totalSold: { increment: line.quantity } },
+          });
         }
 
-        return tx.order.create({
+        const order = await tx.order.create({
           data: {
             orderNumber: generateOrderNumber(),
             userId: session.id,
             addressId: address.id,
+            locationId: onlineLocation.id,
             prescriptionId: hasRx ? input.prescriptionId : null,
             status: hasRx ? "PENDING_APPROVAL" : "PENDING",
-            paymentStatus: "UNPAID",
-            paymentMethod: "COD",
+            paymentStatus: amountDue <= 0 ? "PAID" : "UNPAID",
+            paymentMethod: amountDue <= 0 ? "STORE_CREDIT" : "COD",
             subtotal,
-            discount: 0,
+            discount,
             tax,
             shipping,
             total,
+            creditUsed: creditApplied,
+            couponCode: coupon?.ok ? coupon.code : null,
             notes: input.notes || null,
             items: {
               create: orderItemsData,
             },
           },
         });
+
+        if (coupon?.ok) {
+          await redeemCoupon(tx, {
+            couponId: coupon.couponId,
+            orderId: order.id,
+            userId: session.id,
+            amount: coupon.discount,
+          });
+        }
+
+        if (creditApplied > 0) {
+          const deducted = await tx.user.updateMany({
+            where: { id: session.id, creditBalance: { gte: creditApplied } },
+            data: { creditBalance: { decrement: creditApplied } },
+          });
+          if (deducted.count === 0) {
+            throw new OutOfStockError("Store credit is no longer available");
+          }
+          const updated = await tx.user.findUnique({
+            where: { id: session.id },
+            select: { creditBalance: true },
+          });
+          await tx.creditTransaction.create({
+            data: {
+              userId: session.id,
+              type: "PAYMENT",
+              amount: -creditApplied,
+              balanceAfter: updated?.creditBalance ?? 0,
+              reference: order.orderNumber,
+              note: "Applied at online checkout",
+            },
+          });
+        }
+
+        return order;
       });
 
       orderId = created.id;
@@ -229,6 +345,7 @@ export async function placeOrderAction(
 
   revalidatePath("/account/orders");
   revalidatePath("/admin/orders");
+  revalidatePath("/admin/sales");
   revalidateTag("products", "max");
   return { success: true, orderId };
 }

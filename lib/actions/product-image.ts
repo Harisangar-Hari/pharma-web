@@ -3,7 +3,7 @@
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
-import { requireAdmin } from "@/lib/auth-admin";
+import { authorize, PERMISSION_ERROR } from "@/lib/permissions";
 
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/avif"];
@@ -11,7 +11,8 @@ const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 export async function uploadProductImageAction(
   formData: FormData
 ): Promise<{ success: true; url: string } | { success: false; error: string }> {
-  await requireAdmin();
+  const session = await authorize("products.manage");
+  if (!session) return { success: false, error: PERMISSION_ERROR };
 
   const file = formData.get("file") as File | null;
   if (!file || file.size === 0) {

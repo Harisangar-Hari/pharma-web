@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: "What are the delivery charges?",
-    a: "Free delivery on orders above (Rs)499. Below that, a flat (Rs)49 delivery fee applies.",
+    a: "Free delivery on orders above LKR 499. Below that, a flat LKR 49 delivery fee applies.",
   },
   {
     q: "Can I return a medicine?",

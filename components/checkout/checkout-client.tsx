@@ -4,11 +4,19 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { AddressForm } from "./address-form";
 import { PrescriptionUpload } from "./prescription-upload";
 import { useCartStore } from "@/stores/cart-store";
 import { useHydrated } from "@/lib/use-hydrated";
-import { placeOrderAction } from "@/lib/actions/checkout";
+import {
+  checkCouponAction,
+  checkInteractionsAction,
+  placeOrderAction,
+} from "@/lib/actions/checkout";
+import { formatLKR } from "@/lib/currency";
+import type { InteractionWarning } from "@/lib/interactions";
+import type { Dict } from "@/lib/i18n";
 
 type Address = {
   id: string;
@@ -24,15 +32,30 @@ type Address = {
 
 type Rx = { id: string; fileUrl: string; status: string };
 
+function round2(value: number) {
+  return Math.round(value * 100) / 100;
+}
+
 export function CheckoutClient({
   addresses,
   existingPrescriptions,
   rxProductIds,
+  creditBalance,
+  taxRate,
+  taxInclusive,
+  taxLabel,
+  dict,
 }: {
   addresses: Address[];
   existingPrescriptions: Rx[];
   rxProductIds: string[];
+  creditBalance: number;
+  taxRate: number;
+  taxInclusive: boolean;
+  taxLabel: string;
+  dict: Dict;
 }) {
+  const t = (key: string, fallback: string) => dict[key] ?? fallback;
   const router = useRouter();
   const hydrated = useHydrated();
   const items = useCartStore((s) => s.items);
@@ -48,18 +71,56 @@ export function CheckoutClient({
   );
   const [placing, setPlacing] = useState(false);
 
+  const [couponCode, setCouponCode] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
+  const [applyingCoupon, setApplyingCoupon] = useState(false);
+  const [useCredit, setUseCredit] = useState(false);
+  const [warnings, setWarnings] = useState<InteractionWarning[]>([]);
+  const [acknowledged, setAcknowledged] = useState(false);
+
   useEffect(() => {
     if (hydrated && items.length === 0) {
       router.replace("/cart");
     }
   }, [hydrated, items.length, router]);
 
+  const productKey = items.map((item) => item.productId).sort().join(",");
+  useEffect(() => {
+    if (!hydrated || items.length < 2) {
+      setWarnings([]);
+      return;
+    }
+    let active = true;
+    void checkInteractionsAction(items.map((item) => item.productId)).then(
+      (result) => {
+        if (active) setWarnings(result);
+      }
+    );
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated, productKey]);
+
   const rxSet = useMemo(() => new Set(rxProductIds), [rxProductIds]);
   const needsRx = items.some((i) => rxSet.has(i.productId));
 
-  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const subtotal = round2(
+    items.reduce((sum, i) => sum + i.price * i.quantity, 0)
+  );
+  const discount = coupon?.discount ?? 0;
+  const discounted = round2(Math.max(0, subtotal - discount));
   const shipping = subtotal >= 499 ? 0 : 49;
-  const total = subtotal + shipping;
+  const rate = taxRate / 100;
+  const tax =
+    rate > 0
+      ? round2(taxInclusive ? discounted - discounted / (1 + rate) : discounted * rate)
+      : 0;
+  const total = round2((taxInclusive ? discounted : discounted + tax) + shipping);
+  const creditApplied = useCredit
+    ? round2(Math.min(creditBalance, total))
+    : 0;
+  const amountDue = round2(total - creditApplied);
 
   if (!hydrated) {
     return <div className="h-64 animate-pulse rounded-lg bg-[color:var(--color-surface)]" />;
@@ -69,13 +130,36 @@ export function CheckoutClient({
     return null;
   }
 
+  const applyCoupon = async () => {
+    if (!couponCode.trim()) {
+      toast.error(t("checkout.coupon", "Coupon code"));
+      return;
+    }
+    setApplyingCoupon(true);
+    const result = await checkCouponAction(couponCode, subtotal);
+    setApplyingCoupon(false);
+    if (!result.success) {
+      setCoupon(null);
+      toast.error(result.error);
+      return;
+    }
+    setCoupon({ code: result.code, discount: result.discount });
+    toast.success(`${result.code} applied`);
+  };
+
   const placeOrder = async () => {
     if (!selectedAddressId) {
-      toast.error("Select a delivery address");
+      toast.error(t("checkout.selectAddress", "Select a delivery address"));
       return;
     }
     if (needsRx && !prescriptionId) {
-      toast.error("Upload a prescription to continue");
+      toast.error(t("checkout.needRx", "Upload a prescription to continue"));
+      return;
+    }
+    if (warnings.length > 0 && !acknowledged) {
+      toast.error(
+        t("checkout.ackRequired", "Please acknowledge the medicine safety notice")
+      );
       return;
     }
 
@@ -84,6 +168,8 @@ export function CheckoutClient({
       addressId: selectedAddressId,
       items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
       prescriptionId: needsRx ? prescriptionId : null,
+      couponCode: coupon?.code,
+      useCredit,
     });
     setPlacing(false);
 
@@ -102,7 +188,9 @@ export function CheckoutClient({
       <div className="space-y-6">
         {/* Address */}
         <section>
-          <h2 className="mb-3 text-lg font-semibold">Delivery address</h2>
+          <h2 className="mb-3 text-lg font-semibold">
+            {t("checkout.delivery", "Delivery address")}
+          </h2>
 
           {addresses.length > 0 && (
             <div className="mb-3 space-y-2">
@@ -122,7 +210,10 @@ export function CheckoutClient({
                     checked={selectedAddressId === a.id}
                     onChange={() => setSelectedAddressId(a.id)}
                   />
-                  <span className="font-medium">{a.label || "Address"}</span> —{" "}
+                  <span className="font-medium">
+                    {a.label || t("checkout.address", "Address")}
+                  </span>{" "}
+                  —{" "}
                   {a.line1}
                   {a.line2 ? `, ${a.line2}` : ""}, {a.city}, {a.state} {a.pincode}
                   <span className="ml-2 text-xs text-[color:var(--color-muted)]">
@@ -150,7 +241,7 @@ export function CheckoutClient({
               size="sm"
               onClick={() => setShowAddressForm(true)}
             >
-              + Add new address
+              {t("checkout.addAddress", "+ Add new address")}
             </Button>
           )}
         </section>
@@ -158,7 +249,9 @@ export function CheckoutClient({
         {/* Prescription */}
         {needsRx && (
           <section>
-            <h2 className="mb-3 text-lg font-semibold">Prescription</h2>
+            <h2 className="mb-3 text-lg font-semibold">
+              {t("checkout.prescription", "Prescription")}
+            </h2>
 
             {existingPrescriptions.length > 0 && (
               <div className="mb-3 space-y-2">
@@ -178,7 +271,8 @@ export function CheckoutClient({
                       checked={prescriptionId === p.id}
                       onChange={() => setPrescriptionId(p.id)}
                     />
-                    Use existing prescription · {p.status}
+                    {t("checkout.useExisting", "Use existing prescription")} ·{" "}
+                    {p.status}
                   </label>
                 ))}
               </div>
@@ -190,11 +284,42 @@ export function CheckoutClient({
             />
           </section>
         )}
+
+        {warnings.length > 0 && (
+          <section className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">
+            <h2 className="font-semibold text-amber-900">
+              {t("checkout.safety", "Medicine safety notice")}
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-amber-900">
+              {warnings.map((warning) => (
+                <li key={`${warning.products[0]}-${warning.products[1]}`}>
+                  <strong>{warning.products[0]}</strong> and{" "}
+                  <strong>{warning.products[1]}</strong>: may interact.{" "}
+                  {warning.advice}
+                </li>
+              ))}
+            </ul>
+            <label className="mt-3 flex items-start gap-2 text-xs text-amber-900">
+              <input
+                type="checkbox"
+                checked={acknowledged}
+                onChange={(e) => setAcknowledged(e.target.checked)}
+                className="mt-0.5"
+              />
+              {t(
+                "checkout.ack",
+                "I have read this notice and will follow my prescriber's or pharmacist's advice before taking these together."
+              )}
+            </label>
+          </section>
+        )}
       </div>
 
       {/* Right column — summary */}
       <aside className="h-fit rounded-lg border border-[color:var(--color-border)] p-4">
-        <h2 className="mb-4 text-lg font-semibold">Order Summary</h2>
+        <h2 className="mb-4 text-lg font-semibold">
+          {t("checkout.summary", "Order Summary")}
+        </h2>
 
         <ul className="mb-4 space-y-2 border-b border-[color:var(--color-border)] pb-4 text-sm">
           {items.map((i) => (
@@ -203,38 +328,120 @@ export function CheckoutClient({
                 {i.name} × {i.quantity}
               </span>
               <span className="whitespace-nowrap">
-                (Rs){(i.price * i.quantity).toFixed(0)}
+                {formatLKR(i.price * i.quantity)}
               </span>
             </li>
           ))}
         </ul>
 
+        <div className="mb-4 space-y-2">
+          <label htmlFor="coupon" className="block text-xs font-medium">
+            {t("checkout.coupon", "Coupon code")}
+          </label>
+          <div className="flex gap-2">
+            <Input
+              id="coupon"
+              value={couponCode}
+              onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+              placeholder="e.g. WELCOME10"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={applyCoupon}
+              disabled={applyingCoupon}
+            >
+              {t("checkout.apply", "Apply")}
+            </Button>
+          </div>
+        </div>
+
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <dt className="text-[color:var(--color-muted)]">Subtotal</dt>
-            <dd>(Rs){subtotal.toFixed(0)}</dd>
+            <dt className="text-[color:var(--color-muted)]">
+              {t("checkout.subtotal", "Subtotal")}
+            </dt>
+            <dd>{formatLKR(subtotal)}</dd>
           </div>
+          {coupon && (
+            <div className="flex justify-between text-green-700">
+              <dt>Coupon {coupon.code}</dt>
+              <dd>-{formatLKR(discount)}</dd>
+            </div>
+          )}
           <div className="flex justify-between">
-            <dt className="text-[color:var(--color-muted)]">Shipping</dt>
-            <dd>{shipping === 0 ? "Free" : `(Rs)${shipping}`}</dd>
+            <dt className="text-[color:var(--color-muted)]">
+              {t("checkout.shipping", "Shipping")}
+            </dt>
+            <dd>
+              {shipping === 0
+                ? t("checkout.free", "Free")
+                : formatLKR(shipping, 0)}
+            </dd>
           </div>
+          {tax > 0 && (
+            <div className="flex justify-between">
+              <dt className="text-[color:var(--color-muted)]">{taxLabel}</dt>
+              <dd>{formatLKR(tax)}</dd>
+            </div>
+          )}
           <div className="flex justify-between border-t border-[color:var(--color-border)] pt-2 text-base font-bold">
-            <dt>Total</dt>
-            <dd>(Rs){total.toFixed(0)}</dd>
+            <dt>{t("checkout.total", "Total")}</dt>
+            <dd>{formatLKR(total)}</dd>
           </div>
+          {creditBalance > 0 && (
+            <>
+              <label className="flex items-start gap-2 rounded-md bg-[color:var(--color-surface)] p-2 text-xs">
+                <input
+                  type="checkbox"
+                  checked={useCredit}
+                  onChange={(e) => setUseCredit(e.target.checked)}
+                  className="mt-0.5"
+                />
+                <span>
+                  {t("checkout.storeCredit", "Use store credit")} (
+                  {formatLKR(creditBalance)}{" "}
+                  {t("checkout.available", "available")})
+                </span>
+              </label>
+              {creditApplied > 0 && (
+                <>
+                  <div className="flex justify-between text-green-700">
+                    <dt>Store credit</dt>
+                    <dd>-{formatLKR(creditApplied)}</dd>
+                  </div>
+                  <div className="flex justify-between font-semibold">
+                    <dt>{t("checkout.amountDue", "Amount due on delivery")}</dt>
+                    <dd>{formatLKR(amountDue)}</dd>
+                  </div>
+                </>
+              )}
+            </>
+          )}
         </dl>
 
         <Button
           size="lg"
           className="mt-4 w-full"
           onClick={placeOrder}
-          disabled={placing || !selectedAddressId || (needsRx && !prescriptionId)}
+          disabled={
+            placing ||
+            !selectedAddressId ||
+            (needsRx && !prescriptionId) ||
+            (warnings.length > 0 && !acknowledged)
+          }
         >
-          {placing ? "Placing order…" : "Place order"}
+          {placing
+            ? t("checkout.placing", "Placing order…")
+            : t("checkout.placeOrder", "Place order")}
         </Button>
 
         <p className="mt-2 text-xs text-[color:var(--color-muted)]">
-          Payment will be collected on delivery for now.
+          {t(
+            "checkout.paymentNote",
+            "Payment will be collected on delivery for now."
+          )}
         </p>
       </aside>
     </div>

@@ -4,7 +4,9 @@ export const ORDER_TRANSITIONS: Record<string, string[]> = {
   CONFIRMED: ["PACKED", "CANCELLED"],
   PACKED: ["SHIPPED", "CANCELLED"],
   SHIPPED: ["DELIVERED"],
-  DELIVERED: ["RETURNED"],
+  // Returns are recorded on the Sales page, where stock is restored and a
+  // refund is stored. A bare status flip here would lose both.
+  DELIVERED: [],
   CANCELLED: [],
   RETURNED: [],
 };

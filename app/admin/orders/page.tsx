@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { requireStaff } from "@/lib/auth-admin";
+import { requirePage } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { OrderStatusBadge } from "@/components/account/order-status-badge";
 import type { OrderStatus } from "@/prisma/generated/prisma/client";
+import { formatLKR } from "@/lib/currency";
 
 const STATUSES = [
   "ALL",
@@ -21,10 +22,12 @@ type StatusFilter = (typeof STATUSES)[number];
 export default async function AdminOrdersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; page?: string }>;
 }) {
-  await requireStaff();
+  await requirePage("orders.view");
   const sp = await searchParams;
+  const page = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
+  const pageSize = 50;
 
   const requested = sp.status as StatusFilter | undefined;
   const status: StatusFilter =
@@ -37,12 +40,25 @@ export default async function AdminOrdersPage({
       user: { select: { name: true, email: true } },
       items: { select: { name: true, quantity: true } },
     },
-    take: 100,
+    skip: (page - 1) * pageSize,
+    take: pageSize,
   });
+  const total = await prisma.order.count({
+    where: status === "ALL" ? {} : { status: status as OrderStatus },
+  });
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Orders</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-2xl font-bold">Orders</h1>
+        <Link
+          href="/api/admin/export?type=sales"
+          className="text-xs text-[color:var(--color-primary)] hover:underline"
+        >
+          Export sales CSV
+        </Link>
+      </div>
 
       <div className="flex gap-1 overflow-x-auto border-b border-[color:var(--color-border)] pb-1">
         {STATUSES.map((s) => (
@@ -87,13 +103,15 @@ export default async function AdminOrdersPage({
                     </p>
                   </td>
                   <td className="px-4 py-2">
-                    <p>{o.user.name}</p>
-                    <p className="text-xs text-[color:var(--color-muted)]">{o.user.email}</p>
+                    <p>{o.user?.name ?? o.customerName ?? "Walk-in customer"}</p>
+                    <p className="text-xs text-[color:var(--color-muted)]">
+                      {o.user?.email ?? o.customerPhone ?? "Counter sale"}
+                    </p>
                   </td>
                   <td className="px-4 py-2 text-xs">
                     {o.items.map((i) => `${i.name} ×${i.quantity}`).join(", ")}
                   </td>
-                  <td className="px-4 py-2 font-medium">(Rs){Number(o.total).toFixed(0)}</td>
+                  <td className="px-4 py-2 font-medium">{formatLKR(Number(o.total))}</td>
                   <td className="px-4 py-2">
                     <OrderStatusBadge status={o.status} />
                   </td>
@@ -109,6 +127,32 @@ export default async function AdminOrdersPage({
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-[color:var(--color-muted)]">
+            Page {page} of {totalPages} · {total} orders
+          </span>
+          <div className="flex gap-2">
+            {page > 1 && (
+              <Link
+                href={`/admin/orders?status=${status}&page=${page - 1}`}
+                className="rounded border border-[color:var(--color-border)] bg-white px-3 py-1"
+              >
+                Previous
+              </Link>
+            )}
+            {page < totalPages && (
+              <Link
+                href={`/admin/orders?status=${status}&page=${page + 1}`}
+                className="rounded border border-[color:var(--color-border)] bg-white px-3 py-1"
+              >
+                Next
+              </Link>
+            )}
+          </div>
         </div>
       )}
     </div>

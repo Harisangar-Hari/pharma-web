@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/auth-admin";
+import { requirePage } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { ProductForm } from "@/components/admin/product-form";
 
@@ -8,7 +8,7 @@ export default async function EditProductPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireAdmin();
+  await requirePage("products.manage");
   const { id } = await params;
 
   const [product, categories, brands] = await Promise.all([

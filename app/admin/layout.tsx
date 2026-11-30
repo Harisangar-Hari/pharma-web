@@ -18,7 +18,7 @@ export default async function AdminLayout({
     <div className="flex min-h-screen bg-[color:var(--color-surface)]">
       <AdminSidebar role={session.role} />
       <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-[color:var(--color-border)] bg-white px-6 py-3">
+        <header className="flex items-center justify-between border-b border-[color:var(--color-border)] bg-white px-6 py-3 print:hidden">
           <div>
             <p className="text-sm font-semibold">Admin Console</p>
             <p className="text-xs text-[color:var(--color-muted)]">
@@ -36,7 +36,7 @@ export default async function AdminLayout({
             </form>
           </div>
         </header>
-        <main className="flex-1 p-6">{children}</main>
+        <main className="flex-1 p-6 print:p-0">{children}</main>
       </div>
     </div>
   );

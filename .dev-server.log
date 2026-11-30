@@ -1,0 +1,51 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+- Environments: .env
+✓ Ready in 2.1s
+✓ Running next.config.ts took 141ms
+⚠ Slow filesystem detected. The benchmark took 445ms. If \\?\G:\pharmacy\pharma\pharmacy-app\.next\dev is a network drive, consider moving it to a local folder.
+See more: https://nextjs.org/docs/app/guides/local-development
+- Experiments (use with caution):
+  ✓ agentFeedback
+  · serverActions
+
+○ Compiling /login ...
+ GET /login 200 in 1318ms (next.js: 724ms, application-code: 594ms)
+ GET /login 200 in 144ms (next.js: 3ms, application-code: 142ms)
+ GET /login 200 in 120ms (next.js: 33ms, application-code: 87ms)
+○ Compiling /admin ...
+(node:32084) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ GET /admin 200 in 8.4s (next.js: 124ms, application-code: 8.2s)
+ GET /admin/customers 200 in 3.1s (next.js: 60ms, application-code: 3.0s)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/orders 200 in 5.6s (next.js: 29ms, application-code: 5.6s)
+ GET /admin/sales 200 in 3.0s (next.js: 68ms, application-code: 2.9s)
+ GET /admin/sales/cmwyiua6u00003wvnieptrlkt/receipt 200 in 9.9s (next.js: 4.3s, application-code: 5.5s)
+ GET /admin/customers 200 in 2.9s (next.js: 4ms, application-code: 2.9s)
+ GET /admin 200 in 4.4s (next.js: 3ms, application-code: 4.4s)
+ GET /pos 200 in 2.9s (next.js: 49ms, application-code: 2.9s)
+ GET /pos/dispense 200 in 991ms (next.js: 45ms, application-code: 946ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /admin/shifts 200 in 5.1s (next.js: 57ms, application-code: 5.0s)
+○ Compiling /admin/returns/new ...
+ GET /admin/returns/new 200 in 6.0s (next.js: 23ms, application-code: 6.0s)
+ GET /admin/shifts 200 in 5.1s (next.js: 3ms, application-code: 5.1s)
+ GET /admin/coupons 200 in 2.6s (next.js: 22ms, application-code: 2.5s)
+○ Compiling / ...
+ GET /admin 200 in 5.9s (next.js: 2ms, application-code: 5.9s)
+ GET / 200 in 1696ms (next.js: 68ms, application-code: 1628ms)
+ GET / 200 in 610ms (next.js: 3ms, application-code: 607ms)
+ GET / 200 in 2.8s (next.js: 4ms, application-code: 2.8s)
+ GET /privacy 200 in 78ms (next.js: 25ms, application-code: 53ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /terms 200 in 91ms (next.js: 20ms, application-code: 72ms)
+ GET /returns 200 in 68ms (next.js: 21ms, application-code: 47ms)

@@ -13,13 +13,14 @@ function monthsFromNow(n: number): Date {
 }
 
 const CATEGORIES = [
-  { name: "Baby Care", slug: "baby-care", description: "Everything for your little one" },
-  { name: "First Aid", slug: "first-aid", description: "Bandages, antiseptics, and emergency essentials" },
-  { name: "Vitamins & Supplements", slug: "vitamins-supplements", description: "Daily nutrition and immunity support" },
-  { name: "Personal Care", slug: "personal-care", description: "Skin, hair, and oral care" },
-  { name: "Prescription Medicines", slug: "prescription-medicines", description: "Prescription-only medicines" },
-  { name: "Health Devices", slug: "health-devices", description: "Monitors, thermometers, and more" },
-  { name: "Mother Care", slug: "mother-care", description: "Care for expecting and new mothers" },
+  { name: "Baby Care", slug: "baby-care", description: "Everything for your little one", returnable: true },
+  { name: "First Aid", slug: "first-aid", description: "Bandages, antiseptics, and emergency essentials", returnable: true },
+  // Medicines and ingestible supplements are final sale.
+  { name: "Vitamins & Supplements", slug: "vitamins-supplements", description: "Daily nutrition and immunity support", returnable: false },
+  { name: "Personal Care", slug: "personal-care", description: "Skin, hair, and oral care", returnable: true },
+  { name: "Prescription Medicines", slug: "prescription-medicines", description: "Prescription-only medicines", returnable: false },
+  { name: "Health Devices", slug: "health-devices", description: "Monitors, thermometers, and more", returnable: true },
+  { name: "Mother Care", slug: "mother-care", description: "Care for expecting and new mothers", returnable: true },
 ];
 
 const BRANDS = [
@@ -72,8 +73,31 @@ const PRODUCTS: SeedProduct[] = [
 ];
 
 async function main() {
+  if (process.env.NODE_ENV === "production" && process.env.ALLOW_SEED !== "1") {
+    console.error(
+      "Refusing to seed in production: this script deletes all data. Set ALLOW_SEED=1 if you really mean it."
+    );
+    process.exit(1);
+  }
+
   console.log("Seeding database...");
 
+  await prisma.exchangeItem.deleteMany();
+  await prisma.returnItem.deleteMany();
+  await prisma.return.deleteMany();
+  await prisma.creditTransaction.deleteMany();
+  await prisma.couponRedemption.deleteMany();
+  await prisma.coupon.deleteMany();
+  await prisma.shift.deleteMany();
+  await prisma.stockMovement.deleteMany();
+  await prisma.productBatch.deleteMany();
+  await prisma.errorLog.deleteMany();
+  await prisma.voucherItem.deleteMany();
+  await prisma.voucher.deleteMany();
+  await prisma.purchaseItem.deleteMany();
+  await prisma.purchase.deleteMany();
+  await prisma.supplier.deleteMany();
+  await prisma.inventoryItem.deleteMany();
   await prisma.review.deleteMany();
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
@@ -86,6 +110,28 @@ async function main() {
   await prisma.category.deleteMany();
   await prisma.address.deleteMany();
   await prisma.user.deleteMany();
+  await prisma.location.deleteMany();
+
+  const onlineLoc = await prisma.location.create({
+    data: { name: "Online Warehouse", type: "ONLINE", code: "ONLINE" },
+  });
+  const storeLoc = await prisma.location.create({
+    data: {
+      name: "Store Counter",
+      type: "STORE",
+      code: "MAIN",
+      isDefault: true,
+      address: "123 Galle Road, Colombo 03, Sri Lanka",
+      phone: "+94 11 234 5678",
+    },
+  });
+
+  await prisma.supplier.createMany({
+    data: [
+      { name: "Ceylon Pharma Distributors", phone: "+94 11 555 0100", email: "orders@ceylonpharma.lk" },
+      { name: "Lanka Health Supplies", phone: "+94 11 555 0200", email: "sales@lankahealth.lk" },
+    ],
+  });
 
   // Optional staff account: set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD to create one.
   const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
@@ -107,6 +153,27 @@ async function main() {
     );
   }
 
+  // Optional POS staff. Each is created only when both values are provided.
+  for (const [role, emailVar, passwordVar] of [
+    ["DISPENSER", "SEED_DISPENSER_EMAIL", "SEED_DISPENSER_PASSWORD"],
+    ["CASHIER", "SEED_CASHIER_EMAIL", "SEED_CASHIER_PASSWORD"],
+  ] as const) {
+    const email = process.env[emailVar]?.trim().toLowerCase();
+    const password = process.env[passwordVar];
+    if (!email || !password || password.length < 8) continue;
+
+    await prisma.user.create({
+      data: {
+        email,
+        name: role === "DISPENSER" ? "Dispenser" : "Cashier",
+        passwordHash: await bcrypt.hash(password, 10),
+        role,
+        emailVerified: new Date(),
+      },
+    });
+    console.log(`Created ${role.toLowerCase()} user ${email}`);
+  }
+
   const categories = await Promise.all(
     CATEGORIES.map((c) =>
       prisma.category.create({
@@ -114,6 +181,7 @@ async function main() {
           name: c.name,
           slug: c.slug,
           description: c.description,
+          returnable: c.returnable,
           image: `https://picsum.photos/seed/cat-${c.slug}/400/300`,
         },
       })
@@ -135,11 +203,12 @@ async function main() {
   const brandBySlug = Object.fromEntries(brands.map((b) => [b.slug, b.id]));
 
   for (const p of PRODUCTS) {
-    await prisma.product.create({
+    const product = await prisma.product.create({
       data: {
         name: p.name,
         slug: p.slug,
         sku: p.sku,
+        barcode: `BC${p.sku}`,
         description: p.description,
         shortDescription: p.shortDescription,
         price: p.price,
@@ -163,6 +232,26 @@ async function main() {
         categoryId: catBySlug[p.categorySlug],
         brandId: brandBySlug[p.brandSlug],
       },
+    });
+
+    // Same opening quantity online and at the counter.
+    await prisma.inventoryItem.createMany({
+      data: [
+        { productId: product.id, locationId: onlineLoc.id, quantity: p.stock },
+        { productId: product.id, locationId: storeLoc.id, quantity: p.stock },
+      ],
+    });
+
+    // Batch rows make the expiry dashboard useful from day one.
+    await prisma.productBatch.createMany({
+      data: [onlineLoc.id, storeLoc.id].map((locationId) => ({
+        productId: product.id,
+        locationId,
+        batchNumber: `B${p.sku}-001`,
+        expiryDate: monthsFromNow(p.expiryMonths),
+        quantity: p.stock,
+        costPrice: Math.round(p.price * 0.7),
+      })),
     });
   }
 
