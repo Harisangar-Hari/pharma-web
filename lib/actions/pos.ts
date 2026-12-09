@@ -541,7 +541,7 @@ export async function convertVoucherToBillAction(
           orderNumber: order.orderNumber,
           change,
         };
-      });
+      }, { maxWait: 10000, timeout: 30000 });
 
       revalidatePath("/pos/cash/queue");
       revalidatePath("/admin/orders");
