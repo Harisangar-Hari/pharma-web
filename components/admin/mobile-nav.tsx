@@ -11,7 +11,7 @@ export function AdminMobileNav({ role }: { role: string }) {
 
   return (
     <nav
-      className="sticky top-0 z-30 flex gap-1.5 overflow-x-auto border-b border-[#0b1f3a]/10 bg-white/85 px-3 py-2.5 backdrop-blur-xl md:hidden print:hidden"
+      className="sticky top-0 z-30 flex gap-1.5 overflow-x-auto border-b border-[#0b1f3a]/10 bg-white px-3 py-2.5 md:hidden print:hidden"
       aria-label="Admin navigation"
     >
       {visible.map(({ href, label, icon: Icon, exact }) => {

@@ -19,7 +19,7 @@ export default async function AdminLayout({
       <AdminSidebar role={session.role} />
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminMobileNav role={session.role} />
-        <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#0b1f3a]/10 bg-white/80 px-4 py-3 backdrop-blur-xl sm:px-6 md:sticky md:top-0 md:z-20 print:hidden">
+        <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#0b1f3a]/10 bg-white px-4 py-3 sm:px-6 md:sticky md:top-0 md:z-20 md:bg-white/80 md:backdrop-blur-xl print:hidden">
           <div className="min-w-0">
             <p className="text-sm font-bold tracking-tight">Admin Console</p>
             <p className="truncate text-xs text-[color:var(--color-muted)]">
