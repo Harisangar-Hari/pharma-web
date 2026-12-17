@@ -85,7 +85,7 @@ export default async function ProductPage({
         product.stock > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: "PharmaCare" },
+      seller: { "@type": "Organization", name: "Medi World Plus" },
     },
     ...(product.reviewCount > 0 && {
       aggregateRating: {
@@ -97,7 +97,7 @@ export default async function ProductPage({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -106,7 +106,7 @@ export default async function ProductPage({
       />
 
       {/* Breadcrumb */}
-      <nav className="mb-6 flex flex-wrap items-center gap-1 text-sm text-[color:var(--color-muted)]">
+      <nav className="mb-6 flex flex-wrap items-center gap-1.5 rounded-full border border-[color:var(--color-border)] bg-white px-3 py-1.5 text-xs text-[color:var(--color-muted)] shadow-sm w-fit max-w-full">
         <Link href="/" className="hover:text-[color:var(--color-primary)]">
           Home
         </Link>
@@ -131,7 +131,7 @@ export default async function ProductPage({
         </span>
       </nav>
 
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
         <ProductGallery images={product.images} name={product.name} />
 
         <div>
@@ -143,7 +143,7 @@ export default async function ProductPage({
               {product.brand.name}
             </Link>
           )}
-          <h1 className="mt-1 text-2xl font-bold">{product.name}</h1>
+          <h1 className="page-heading mt-1.5 text-2xl sm:text-3xl">{product.name}</h1>
 
           <div className="mt-2 flex items-center gap-2 text-sm text-[color:var(--color-muted)]">
             <div className="flex items-center gap-0.5">
@@ -164,8 +164,8 @@ export default async function ProductPage({
             )}
           </div>
 
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">{formatLKR(price)}</span>
+          <div className="mt-4 flex flex-wrap items-baseline gap-2">
+            <span className="text-3xl font-extrabold tracking-tight">{formatLKR(price)}</span>
             {discount > 0 && (
               <>
                 <span className="text-lg text-[color:var(--color-muted)] line-through">
@@ -184,7 +184,7 @@ export default async function ProductPage({
             </p>
           )}
 
-          <div className="mt-6">
+          <div className="premium-card mt-6 p-4 sm:p-5">
             <ProductBuyBox
               product={{
                 id: product.id,
@@ -201,7 +201,7 @@ export default async function ProductPage({
             />
           </div>
 
-          <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
+          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-4 text-sm">
             {product.manufacturer && (
               <>
                 <dt className="text-[color:var(--color-muted)]">Manufacturer</dt>

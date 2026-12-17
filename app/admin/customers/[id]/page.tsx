@@ -71,11 +71,19 @@ export default async function CustomerDetailPage({
             {formatLKR(Number(paidTotal._sum.total ?? 0))}
           </p>
         </div>
-        <div className="rounded-lg border border-[color:var(--color-border)] bg-white px-4 py-2 text-right">
-          <p className="text-xs text-[color:var(--color-muted)]">Store credit</p>
-          <p className="text-xl font-bold">
-            {formatLKR(Number(customer.creditBalance))}
-          </p>
+        <div className="flex gap-2 text-right">
+          <div className="rounded-lg border border-[color:var(--color-border)] bg-white px-4 py-2">
+            <p className="text-xs text-[color:var(--color-muted)]">Loyalty points</p>
+            <p className="text-xl font-bold">
+              {customer.loyaltyPoints.toLocaleString()}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[color:var(--color-border)] bg-white px-4 py-2">
+            <p className="text-xs text-[color:var(--color-muted)]">Store credit</p>
+            <p className="text-xl font-bold">
+              {formatLKR(Number(customer.creditBalance))}
+            </p>
+          </div>
         </div>
       </div>
 

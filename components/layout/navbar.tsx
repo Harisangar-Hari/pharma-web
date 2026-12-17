@@ -12,6 +12,7 @@ import {
   Package,
   FileText,
   Heart,
+  HeartPulse,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -49,10 +50,10 @@ export function Navbar({
   const t = (key: string, fallback: string) => dict[key] ?? fallback;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[color:var(--color-border)] bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#0b1f3a]/10 bg-white/85 shadow-[0_12px_34px_-28px_rgba(21,60,124,0.5)] backdrop-blur-xl">
       {/* Top strip */}
-      <div className="bg-[color:var(--color-primary)] text-xs text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5">
+      <div className="relative overflow-hidden bg-[linear-gradient(90deg,#071e40_0%,#123a72_45%,#1d4e9e_72%,#3d7bd0_100%)] text-xs text-white"><span className="metal-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2">
           <p>{t("nav.freeDelivery", "Free delivery on orders above LKR 499")}</p>
           <div className="flex items-center gap-3">
             <LanguageSwitcher locale={locale} />
@@ -69,29 +70,48 @@ export function Navbar({
         <div className="flex items-center gap-4">
           <Link
             href="/"
-            className="text-xl font-bold text-[color:var(--color-primary)]"
+            className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[color:var(--color-primary)]"
           >
-            PharmaCare
+            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#1d4e9e,#2d6ac9_45%,#153c7c)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_20px_-12px_rgba(21,60,124,0.8)]">
+              <HeartPulse className="h-4.5 w-4.5" />
+            </span>
+            <span>Medi World Plus</span>
           </Link>
           <nav className="hidden items-center gap-4 text-sm font-medium md:flex">
             <Link
               href="/shop"
-              className="hover:text-[color:var(--color-primary)]"
+              className="transition-colors duration-200 hover:text-[color:var(--color-primary)]"
             >
               {t("nav.shop", "Shop")}
             </Link>
             <Link
               href="/about"
-              className="hover:text-[color:var(--color-primary)]"
+              className="transition-colors duration-200 hover:text-[color:var(--color-primary)]"
             >
               {t("nav.about", "About")}
             </Link>
             <Link
               href="/contact"
-              className="hover:text-[color:var(--color-primary)]"
+              className="transition-colors duration-200 hover:text-[color:var(--color-primary)]"
             >
               {t("nav.contact", "Contact")}
             </Link>
+            {user && user.role !== "CUSTOMER" && (
+              <Link
+                href="/pos"
+                className="transition-colors duration-200 hover:text-[color:var(--color-primary)]"
+              >
+                POS
+              </Link>
+            )}
+            {user?.role === "ADMIN" && (
+              <Link
+                href="/admin"
+                className="transition-colors duration-200 hover:text-[color:var(--color-primary)]"
+              >
+                Admin
+              </Link>
+            )}
           </nav>
         </div>
 
@@ -203,8 +223,8 @@ export function Navbar({
       </div>
 
       {/* Category strip (desktop) */}
-      <nav className="hidden border-t border-[color:var(--color-border)] md:block">
-        <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-2 text-sm">
+      <nav className="hidden border-t border-[#0b1f3a]/10 bg-[linear-gradient(180deg,#f6faff_0%,#ffffff_100%)] md:block">
+        <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-2.5 text-sm">
           <Link
             href="/shop"
             className="font-medium hover:text-[color:var(--color-primary)]"
@@ -225,7 +245,7 @@ export function Navbar({
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-[color:var(--color-border)] bg-white md:hidden">
+        <div className="animate-slide-up border-t border-[#0b1f3a]/10 bg-white/95 shadow-[0_24px_40px_-30px_rgba(21,60,124,0.5)] backdrop-blur-xl md:hidden">
           <form action="/search" className="p-3">
             <Input
               name="q"
@@ -276,6 +296,24 @@ export function Navbar({
                 >
                   {t("nav.prescriptions", "My Prescriptions")}
                 </Link>
+                {user.role !== "CUSTOMER" && (
+                  <Link
+                    href="/pos"
+                    className="rounded-md px-2 py-2 text-sm hover:bg-[color:var(--color-surface)]"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    POS Counter
+                  </Link>
+                )}
+                {user.role === "ADMIN" && (
+                  <Link
+                    href="/admin"
+                    className="rounded-md px-2 py-2 text-sm hover:bg-[color:var(--color-surface)]"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Admin Console
+                  </Link>
+                )}
                 <form action={logoutAction}>
                   <button
                     type="submit"

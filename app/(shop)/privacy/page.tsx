@@ -44,7 +44,7 @@ export default function PrivacyPage() {
           </h2>
           <p className="mt-2">
             You can request access to your data, ask us to correct it, or request deletion by
-            contacting support@pharmacare.example.
+            contacting support@mediworld.example.
           </p>
         </section>
       </div>

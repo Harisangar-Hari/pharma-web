@@ -2,6 +2,8 @@ import { requirePage } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { CouponForm, CouponRowActions } from "@/components/admin/coupon-form";
 import { formatLKR } from "@/lib/currency";
+import { PageHeader } from "@/components/ui/page-header";
+import { TicketPercent } from "lucide-react";
 
 export default async function CouponsPage() {
   await requirePage("coupons.manage");
@@ -12,15 +14,13 @@ export default async function CouponsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold">Coupons</h1>
-          <p className="text-sm text-[color:var(--color-muted)]">
-            Discount codes usable at checkout and at the counter.
-          </p>
-        </div>
-        <CouponForm />
-      </div>
+      <PageHeader
+        eyebrow="People"
+        title="Coupons"
+        description="Discount codes usable at checkout and at the counter."
+        icon={TicketPercent}
+        actions={<CouponForm />}
+      />
 
       <div className="overflow-x-auto rounded-lg border border-[color:var(--color-border)] bg-white">
         <table className="w-full text-sm">

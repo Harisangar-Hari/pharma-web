@@ -8,8 +8,14 @@ import { generateOrderNumber } from "@/lib/order-number";
 import { getOnlineLocation } from "@/lib/locations";
 import { validateCoupon, redeemCoupon } from "@/lib/coupons";
 import { computeTax, getStoreSettings, round2 } from "@/lib/settings";
-import { consumeBatches, moveStock } from "@/lib/stock";
+import {
+  assertSellableStock,
+  consumeBatches,
+  moveStock,
+  StockError,
+} from "@/lib/stock";
 import { findInteractions, type InteractionWarning } from "@/lib/interactions";
+import { awardOrderPoints, maxRedeemablePoints } from "@/lib/loyalty";
 
 type CartLine = { productId: string; quantity: number };
 
@@ -20,6 +26,7 @@ type PlaceOrderInput = {
   notes?: string;
   couponCode?: string;
   useCredit?: boolean;
+  usePoints?: boolean;
 };
 
 type PlaceOrderResult =
@@ -149,6 +156,8 @@ export async function placeOrderAction(
     price: number;
     costPrice: number;
     quantity: number;
+    batchNumber: string | null;
+    batchExpiry: Date | null;
   }[] = [];
 
   for (const line of input.items) {
@@ -184,6 +193,18 @@ export async function placeOrderAction(
       }
     }
 
+    try {
+      await assertSellableStock(prisma, {
+        productId: product.id,
+        locationId: onlineLocation.id,
+        quantity: line.quantity,
+        productName: product.name,
+      });
+    } catch (e) {
+      if (e instanceof StockError) return { success: false, error: e.message };
+      throw e;
+    }
+
     if (product.requiresPrescription) hasRx = true;
 
     const price = Number(product.price);
@@ -194,6 +215,8 @@ export async function placeOrderAction(
       price,
       costPrice: Number(product.costPrice),
       quantity: line.quantity,
+      batchNumber: null,
+      batchExpiry: null,
     });
   }
   subtotal = round2(subtotal);
@@ -222,14 +245,26 @@ export async function placeOrderAction(
   const shipping = subtotal >= 499 ? 0 : 49;
   const discounted = round2(subtotal - discount);
   const tax = computeTax(discounted, settings);
-  const total = round2(
+  const totalBeforePoints = round2(
     (settings.taxInclusive ? discounted : discounted + tax) + shipping
   );
 
   const user = await prisma.user.findUnique({
     where: { id: session.id },
-    select: { creditBalance: true },
+    select: { creditBalance: true, loyaltyPoints: true },
   });
+  const pointsToRedeem = input.usePoints && settings.loyaltyEnabled
+    ? maxRedeemablePoints(
+        Number(user?.loyaltyPoints ?? 0),
+        totalBeforePoints,
+        settings
+      )
+    : 0;
+  const pointsDiscount = round2(
+    Math.min(totalBeforePoints, pointsToRedeem * settings.loyaltyPointValue)
+  );
+  const total = round2(totalBeforePoints - pointsDiscount);
+
   const creditApplied = input.useCredit
     ? round2(Math.min(Number(user?.creditBalance ?? 0), total))
     : 0;
@@ -240,7 +275,8 @@ export async function placeOrderAction(
   for (let attempt = 0; attempt < 3 && !orderId; attempt++) {
     try {
       const created = await prisma.$transaction(async (tx) => {
-        for (const line of input.items) {
+        for (let index = 0; index < input.items.length; index++) {
+          const line = input.items[index];
           const product = productMap.get(line.productId)!;
 
           await moveStock(tx, {
@@ -253,12 +289,15 @@ export async function placeOrderAction(
             createdById: session.id,
             mirrorOnline: true,
           });
-          await consumeBatches(tx, {
+          const consumed = await consumeBatches(tx, {
             productId: line.productId,
             locationId: onlineLocation.id,
             quantity: line.quantity,
             reference: "ONLINE",
+            productName: product.name,
           });
+          orderItemsData[index].batchNumber = consumed.batchNumber;
+          orderItemsData[index].batchExpiry = consumed.expiryDate;
 
           await tx.product.update({
             where: { id: line.productId },
@@ -275,13 +314,20 @@ export async function placeOrderAction(
             prescriptionId: hasRx ? input.prescriptionId : null,
             status: hasRx ? "PENDING_APPROVAL" : "PENDING",
             paymentStatus: amountDue <= 0 ? "PAID" : "UNPAID",
-            paymentMethod: amountDue <= 0 ? "STORE_CREDIT" : "COD",
+            paymentMethod:
+              amountDue <= 0
+                ? creditApplied > 0
+                  ? "STORE_CREDIT"
+                  : "WALLET"
+                : "COD",
             subtotal,
             discount,
             tax,
             shipping,
             total,
             creditUsed: creditApplied,
+            pointsRedeemed: pointsToRedeem,
+            pointsDiscount,
             couponCode: coupon?.ok ? coupon.code : null,
             notes: input.notes || null,
             items: {
@@ -296,6 +342,33 @@ export async function placeOrderAction(
             orderId: order.id,
             userId: session.id,
             amount: coupon.discount,
+          });
+        }
+
+        if (pointsToRedeem > 0) {
+          const deducted = await tx.user.updateMany({
+            where: {
+              id: session.id,
+              loyaltyPoints: { gte: pointsToRedeem },
+            },
+            data: { loyaltyPoints: { decrement: pointsToRedeem } },
+          });
+          if (deducted.count === 0) {
+            throw new OutOfStockError("Loyalty points are no longer available");
+          }
+          const updated = await tx.user.findUnique({
+            where: { id: session.id },
+            select: { loyaltyPoints: true },
+          });
+          await tx.loyaltyTransaction.create({
+            data: {
+              userId: session.id,
+              type: "REDEEM",
+              points: -pointsToRedeem,
+              balanceAfter: updated?.loyaltyPoints ?? 0,
+              reference: order.orderNumber,
+              note: "Redeemed at online checkout",
+            },
           });
         }
 
@@ -323,12 +396,22 @@ export async function placeOrderAction(
           });
         }
 
+        if (amountDue <= 0) {
+          await awardOrderPoints(tx, {
+            orderId: order.id,
+            userId: session.id,
+            total,
+            reference: order.orderNumber,
+            settings,
+          });
+        }
+
         return order;
       });
 
       orderId = created.id;
     } catch (e) {
-      if (e instanceof OutOfStockError) {
+      if (e instanceof OutOfStockError || e instanceof StockError) {
         return { success: false, error: e.message };
       }
       if (isUniqueViolation(e)) continue;
@@ -344,8 +427,10 @@ export async function placeOrderAction(
   }
 
   revalidatePath("/account/orders");
+  revalidatePath("/account/loyalty");
   revalidatePath("/admin/orders");
   revalidatePath("/admin/sales");
+  revalidatePath("/admin/loyalty");
   revalidateTag("products", "max");
   return { success: true, orderId };
 }

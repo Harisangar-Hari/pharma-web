@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { OrderStatusBadge } from "@/components/account/order-status-badge";
 import type { OrderStatus } from "@/prisma/generated/prisma/client";
 import { formatLKR } from "@/lib/currency";
+import { PageHeader } from "@/components/ui/page-header";
+import { ShoppingBag } from "lucide-react";
 
 const STATUSES = [
   "ALL",
@@ -49,16 +51,21 @@ export default async function AdminOrdersPage({
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold">Orders</h1>
-        <Link
-          href="/api/admin/export?type=sales"
-          className="text-xs text-[color:var(--color-primary)] hover:underline"
-        >
-          Export sales CSV
-        </Link>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Sales"
+        title="Orders"
+        description="Track storefront and counter orders from placement to delivery."
+        icon={ShoppingBag}
+        actions={
+          <Link
+            href="/api/admin/export?type=sales"
+            className="rounded-xl border border-[color:var(--color-border)] bg-white px-3 py-2 text-xs font-semibold text-[color:var(--color-primary)] shadow-sm transition hover:border-[color:var(--color-primary)]/30 hover:-translate-y-0.5"
+          >
+            Export sales CSV
+          </Link>
+        }
+      />
 
       <div className="flex gap-1 overflow-x-auto border-b border-[color:var(--color-border)] pb-1">
         {STATUSES.map((s) => (
@@ -96,7 +103,7 @@ export default async function AdminOrdersPage({
             <tbody>
               {orders.map((o) => (
                 <tr key={o.id} className="border-b border-[color:var(--color-border)] last:border-0">
-                  <td className="px-4 py-2">
+                  <td className="whitespace-nowrap px-4 py-2">
                     <p className="font-medium">{o.orderNumber}</p>
                     <p className="text-xs text-[color:var(--color-muted)]">
                       {o.createdAt.toLocaleDateString()}
@@ -115,10 +122,10 @@ export default async function AdminOrdersPage({
                   <td className="px-4 py-2">
                     <OrderStatusBadge status={o.status} />
                   </td>
-                  <td className="px-4 py-2 text-right">
+                  <td className="whitespace-nowrap px-4 py-2 text-right">
                     <Link
                       href={`/admin/orders/${o.id}`}
-                      className="text-xs text-[color:var(--color-primary)] hover:underline"
+                      className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-[color:var(--color-primary)] hover:underline"
                     >
                       View →
                     </Link>

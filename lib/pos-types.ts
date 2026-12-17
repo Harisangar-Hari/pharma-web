@@ -8,6 +8,8 @@ export type PosProduct = {
   price: number;
   requiresPrescription: boolean;
   storeQuantity: number;
+  /** Product date is past, or all stock at the counter is expired. */
+  expired: boolean;
 };
 
 export type PosVoucherItem = {

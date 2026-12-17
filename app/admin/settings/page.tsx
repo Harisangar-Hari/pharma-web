@@ -1,19 +1,21 @@
 import { requirePage } from "@/lib/permissions";
 import { getStoreSettings } from "@/lib/settings";
 import { SettingsForm } from "@/components/admin/settings-form";
+import { PageHeader } from "@/components/ui/page-header";
+import { Settings } from "lucide-react";
 
 export default async function SettingsPage() {
   await requirePage("settings.manage");
   const settings = await getStoreSettings();
 
   return (
-    <div className="max-w-3xl space-y-4">
-      <div>
-        <h1 className="text-2xl font-bold">Settings</h1>
-        <p className="text-sm text-[color:var(--color-muted)]">
-          Pharmacy details, tax, return window and alert thresholds.
-        </p>
-      </div>
+    <div className="max-w-3xl space-y-5">
+      <PageHeader
+        eyebrow="Administration"
+        title="Settings"
+        description="Pharmacy details, tax, return window and alert thresholds."
+        icon={Settings}
+      />
       <SettingsForm settings={settings} />
     </div>
   );

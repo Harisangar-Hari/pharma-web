@@ -12,7 +12,7 @@ export default function TermsPage() {
             Acceptance
           </h2>
           <p className="mt-2">
-            By using PharmaCare, you agree to these terms. If you do not agree,
+            By using Medi World Plus, you agree to these terms. If you do not agree,
             please do not use the service.
           </p>
         </section>
@@ -43,7 +43,7 @@ export default function TermsPage() {
             Limitation of liability
           </h2>
           <p className="mt-2">
-            PharmaCare dispenses medicines exactly as prescribed. We are not liable for
+            Medi World Plus dispenses medicines exactly as prescribed. We are not liable for
             outcomes resulting from incorrect prescriptions, misuse of medicines, or delays
             caused by events outside our control.
           </p>

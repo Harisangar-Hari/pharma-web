@@ -76,10 +76,22 @@ export default async function OrderDetailPage({
             <dt className="text-[color:var(--color-muted)]">Shipping</dt>
             <dd>{formatLKR(Number(order.shipping))}</dd>
           </div>
+          {Number(order.pointsDiscount) > 0 && (
+            <div className="flex justify-between text-green-700">
+              <dt>Loyalty points ({order.pointsRedeemed})</dt>
+              <dd>-{formatLKR(Number(order.pointsDiscount))}</dd>
+            </div>
+          )}
           <div className="flex justify-between border-t border-[color:var(--color-border)] pt-2 text-base font-bold">
             <dt>Total</dt>
             <dd>{formatLKR(Number(order.total))}</dd>
           </div>
+          {order.pointsEarned > 0 && (
+            <div className="flex justify-between text-xs text-[color:var(--color-muted)]">
+              <dt>Points earned</dt>
+              <dd>+{order.pointsEarned}</dd>
+            </div>
+          )}
         </dl>
       </section>
 

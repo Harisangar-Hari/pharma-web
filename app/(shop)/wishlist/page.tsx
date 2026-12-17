@@ -41,6 +41,7 @@ export default async function WishlistPage() {
           requiresPrescription: true,
           avgRating: true,
           reviewCount: true,
+          expiryDate: true,
         },
       },
     },

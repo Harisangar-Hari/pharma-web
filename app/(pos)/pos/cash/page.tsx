@@ -3,6 +3,8 @@ import { getPosLocation } from "@/lib/pos-location";
 import { getStoreSettings } from "@/lib/settings";
 import { lookupVoucherAction } from "@/lib/actions/pos";
 import { CashScreen } from "@/components/pos/cash-screen";
+import { PageHeader } from "@/components/ui/page-header";
+import { Banknote } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -23,14 +25,13 @@ export default async function CashPage({
   const lookup = code ? await lookupVoucherAction(code) : null;
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold">Cash counter</h1>
-        <p className="text-sm text-[color:var(--color-muted)]">
-          Scan the voucher barcode or type its number, apply any coupon, collect
-          payment, then convert it into a bill.
-        </p>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Cash counter"
+        title="Cash counter"
+        description="Scan the voucher barcode or type its number, apply any coupon, collect payment, then convert it into a bill."
+        icon={Banknote}
+      />
 
       <CashScreen
         cashierName={session.name}

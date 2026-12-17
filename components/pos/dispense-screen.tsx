@@ -66,6 +66,10 @@ export function DispenseScreen({
   };
 
   const addProduct = (product: PosProduct) => {
+    if (product.expired) {
+      toast.error(`${product.name} has expired and cannot be dispensed`);
+      return;
+    }
     setLines((prev) => {
       const existing = prev.find((line) => line.product.id === product.id);
       if (existing) {

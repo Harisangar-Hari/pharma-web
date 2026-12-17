@@ -12,4 +12,5 @@ export const CARD_SELECT = {
   requiresPrescription: true,
   avgRating: true,
   reviewCount: true,
+  expiryDate: true,
 } satisfies Prisma.ProductSelect;

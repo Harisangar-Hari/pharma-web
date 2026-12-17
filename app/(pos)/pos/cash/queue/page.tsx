@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { getStoreLocation } from "@/lib/locations";
 import { CancelVoucherButton } from "@/components/pos/cancel-voucher-button";
 import { formatLKR } from "@/lib/currency";
+import { PageHeader } from "@/components/ui/page-header";
+import { ListChecks } from "lucide-react";
 
 export default async function VoucherQueuePage() {
   await requireRole(["CASHIER", "ADMIN"]);
@@ -26,16 +28,16 @@ export default async function VoucherQueuePage() {
   });
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold">Voucher queue</h1>
-        <p className="text-sm text-[color:var(--color-muted)]">
-          Draft vouchers waiting for payment at {store.name}.
-        </p>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Cash counter"
+        title="Voucher queue"
+        description={`Draft vouchers waiting for payment at ${store.name}.`}
+        icon={ListChecks}
+      />
 
       {vouchers.length === 0 ? (
-        <p className="rounded-lg border border-[color:var(--color-border)] bg-white p-8 text-center text-sm text-[color:var(--color-muted)]">
+        <p className="premium-card p-8 text-center text-sm text-[color:var(--color-muted)]">
           No vouchers waiting. New vouchers from the dispense counter appear
           here.
         </p>

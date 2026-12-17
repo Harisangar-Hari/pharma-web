@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/auth-admin";
 import { AdminSidebar } from "@/components/admin/sidebar";
+import { AdminMobileNav } from "@/components/admin/mobile-nav";
 import { logoutAction } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
+import { LogOut, Store, MonitorSmartphone } from "lucide-react";
 
-export const metadata = { title: "Admin — PharmaCare" };
-
+export const metadata = { title: "Admin — Medi World Plus" };
 export default async function AdminLayout({
   children,
 }: {
@@ -15,28 +15,43 @@ export default async function AdminLayout({
   const session = await requireStaff();
 
   return (
-    <div className="flex min-h-screen bg-[color:var(--color-surface)]">
+    <div className="admin-shell flex min-h-dvh">
       <AdminSidebar role={session.role} />
-      <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-[color:var(--color-border)] bg-white px-6 py-3 print:hidden">
-          <div>
-            <p className="text-sm font-semibold">Admin Console</p>
-            <p className="text-xs text-[color:var(--color-muted)]">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <AdminMobileNav role={session.role} />
+        <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#0b1f3a]/10 bg-white/80 px-4 py-3 backdrop-blur-xl sm:px-6 md:sticky md:top-0 md:z-20 print:hidden">
+          <div className="min-w-0">
+            <p className="text-sm font-bold tracking-tight">Admin Console</p>
+            <p className="truncate text-xs text-[color:var(--color-muted)]">
               Signed in as {session.name} ({session.role})
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <Link href="/" className="text-sm text-[color:var(--color-muted)] hover:text-[color:var(--color-primary)]">
-              View storefront
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/pos"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[color:var(--color-border)] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[color:var(--color-muted)] shadow-sm transition hover:border-[color:var(--color-primary)]/30 hover:text-[color:var(--color-primary)]"
+            >
+              <MonitorSmartphone className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">POS</span>
+            </Link>
+            <Link
+              href="/"
+              className="hidden items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[color:var(--color-muted)] transition hover:bg-white hover:text-[color:var(--color-primary)] sm:inline-flex"
+            >
+              <Store className="h-3.5 w-3.5" />
+              Storefront
             </Link>
             <form action={logoutAction}>
               <Button variant="ghost" size="sm" type="submit">
-                <LogOut className="mr-1 h-4 w-4" /> Log out
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">Log out</span>
               </Button>
             </form>
           </div>
         </header>
-        <main className="flex-1 p-6 print:p-0">{children}</main>
+        <main className="mx-auto w-full max-w-[1600px] flex-1 p-6 print:p-0">
+          {children}
+        </main>
       </div>
     </div>
   );

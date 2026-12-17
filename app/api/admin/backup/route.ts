@@ -114,7 +114,7 @@ export async function GET() {
   return new NextResponse(JSON.stringify(payload, null, 2), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="pharmacare-backup-${new Date()
+      "Content-Disposition": `attachment; filename="mediworld-backup-${new Date()
         .toISOString()
         .slice(0, 10)}.json"`,
       "Cache-Control": "no-store",

@@ -19,6 +19,7 @@ export const CAPABILITIES = [
   "customers.view",
   "customers.manage",
   "coupons.manage",
+  "loyalty.manage",
   "shifts.view",
   "shifts.manage",
   "reports.view",

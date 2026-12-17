@@ -8,6 +8,7 @@ import { useCartStore } from "@/stores/cart-store";
 export function AddToCartButton({
   product,
   disabled,
+  disabledLabel = "Out of stock",
 }: {
   product: {
     productId: string;
@@ -17,13 +18,24 @@ export function AddToCartButton({
     image: string;
   };
   disabled?: boolean;
+  disabledLabel?: string;
 }) {
   const addItem = useCartStore((s) => s.addItem);
 
   if (disabled) {
+    const expired = disabledLabel.toLowerCase().includes("expired");
     return (
-      <Button variant="outline" size="sm" className="w-full" disabled>
-        Out of stock
+      <Button
+        variant="outline"
+        size="sm"
+        className={
+          expired
+            ? "w-full border-rose-200 bg-rose-50 text-rose-700 disabled:opacity-100"
+            : "w-full border-[color:var(--color-border)] bg-slate-100 text-slate-600 disabled:opacity-100"
+        }
+        disabled
+      >
+        {disabledLabel}
       </Button>
     );
   }

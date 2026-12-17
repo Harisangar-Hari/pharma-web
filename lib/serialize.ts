@@ -9,6 +9,7 @@ export type SerializedProduct = {
   requiresPrescription: boolean;
   avgRating: number;
   reviewCount: number;
+  expiryDate: Date | string | null;
 };
 
 export function serializeProduct<T extends Omit<SerializedProduct, "price" | "mrp"> & {

@@ -6,7 +6,10 @@ import { getLocaleDict } from "@/lib/i18n-server";
 
 function NavbarSkeleton() {
   return (
-    <div className="h-16 border-b border-[color:var(--color-border)] bg-white" />
+    <div className="space-y-2 border-b border-[#0b1f3a]/10 bg-white/85 px-4 py-4 backdrop-blur-xl">
+      <div className="skeleton-shimmer mx-auto h-6 w-full max-w-7xl rounded-xl" />
+      <div className="skeleton-shimmer mx-auto h-10 w-full max-w-7xl rounded-xl" />
+    </div>
   );
 }
 
@@ -24,11 +27,19 @@ export default function ShopLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="shop-shell flex min-h-dvh flex-col">
+      <a
+        href="#main-content"
+        className="sr-only z-50 rounded-lg bg-[color:var(--color-primary)] px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+      >
+        Skip to content
+      </a>
       <Suspense fallback={<NavbarSkeleton />}>
         <NavbarWithSession />
       </Suspense>
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
       <Footer />
     </div>
   );

@@ -3,6 +3,8 @@ import { requirePage } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { formatLKR } from "@/lib/currency";
 import type { Prisma } from "@/prisma/generated/prisma/client";
+import { PageHeader } from "@/components/ui/page-header";
+import { Users } from "lucide-react";
 
 const PAGE_SIZE = 25;
 
@@ -56,12 +58,12 @@ export default async function CustomersPage({
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-bold">Customers</h1>
-        <p className="text-sm text-[color:var(--color-muted)]">
-          Accounts, order history, prescriptions and store credit.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="People"
+        title="Customers"
+        description="Accounts, order history, prescriptions and store credit."
+        icon={Users}
+      />
 
       <form action="/admin/customers" className="flex items-end gap-2 rounded-lg border border-[color:var(--color-border)] bg-white p-3">
         <label className="text-xs font-medium">

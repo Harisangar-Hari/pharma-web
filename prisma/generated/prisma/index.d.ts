@@ -154,6 +154,11 @@ export type CouponRedemption = $Result.DefaultSelection<Prisma.$CouponRedemption
  */
 export type CreditTransaction = $Result.DefaultSelection<Prisma.$CreditTransactionPayload>
 /**
+ * Model LoyaltyTransaction
+ * 
+ */
+export type LoyaltyTransaction = $Result.DefaultSelection<Prisma.$LoyaltyTransactionPayload>
+/**
  * Model ExchangeItem
  * 
  */
@@ -291,6 +296,16 @@ export const CreditTransactionType: {
 
 export type CreditTransactionType = (typeof CreditTransactionType)[keyof typeof CreditTransactionType]
 
+
+export const LoyaltyTransactionType: {
+  EARN: 'EARN',
+  REDEEM: 'REDEEM',
+  ADJUSTMENT: 'ADJUSTMENT',
+  REVERSAL: 'REVERSAL'
+};
+
+export type LoyaltyTransactionType = (typeof LoyaltyTransactionType)[keyof typeof LoyaltyTransactionType]
+
 }
 
 export type Role = $Enums.Role
@@ -340,6 +355,10 @@ export const CouponType: typeof $Enums.CouponType
 export type CreditTransactionType = $Enums.CreditTransactionType
 
 export const CreditTransactionType: typeof $Enums.CreditTransactionType
+
+export type LoyaltyTransactionType = $Enums.LoyaltyTransactionType
+
+export const LoyaltyTransactionType: typeof $Enums.LoyaltyTransactionType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -741,6 +760,16 @@ export class PrismaClient<
     * ```
     */
   get creditTransaction(): Prisma.CreditTransactionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.loyaltyTransaction`: Exposes CRUD operations for the **LoyaltyTransaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LoyaltyTransactions
+    * const loyaltyTransactions = await prisma.loyaltyTransaction.findMany()
+    * ```
+    */
+  get loyaltyTransaction(): Prisma.LoyaltyTransactionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.exchangeItem`: Exposes CRUD operations for the **ExchangeItem** model.
@@ -1236,6 +1265,7 @@ export namespace Prisma {
     Coupon: 'Coupon',
     CouponRedemption: 'CouponRedemption',
     CreditTransaction: 'CreditTransaction',
+    LoyaltyTransaction: 'LoyaltyTransaction',
     ExchangeItem: 'ExchangeItem',
     ErrorLog: 'ErrorLog'
   };
@@ -1253,7 +1283,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "address" | "category" | "brand" | "product" | "cart" | "cartItem" | "wishlist" | "prescription" | "order" | "orderItem" | "review" | "location" | "inventoryItem" | "supplier" | "purchase" | "purchaseItem" | "voucher" | "voucherItem" | "return" | "returnItem" | "stockMovement" | "productBatch" | "shift" | "storeSetting" | "coupon" | "couponRedemption" | "creditTransaction" | "exchangeItem" | "errorLog"
+      modelProps: "user" | "address" | "category" | "brand" | "product" | "cart" | "cartItem" | "wishlist" | "prescription" | "order" | "orderItem" | "review" | "location" | "inventoryItem" | "supplier" | "purchase" | "purchaseItem" | "voucher" | "voucherItem" | "return" | "returnItem" | "stockMovement" | "productBatch" | "shift" | "storeSetting" | "coupon" | "couponRedemption" | "creditTransaction" | "loyaltyTransaction" | "exchangeItem" | "errorLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3329,6 +3359,80 @@ export namespace Prisma {
           }
         }
       }
+      LoyaltyTransaction: {
+        payload: Prisma.$LoyaltyTransactionPayload<ExtArgs>
+        fields: Prisma.LoyaltyTransactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LoyaltyTransactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LoyaltyTransactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>
+          }
+          findFirst: {
+            args: Prisma.LoyaltyTransactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LoyaltyTransactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>
+          }
+          findMany: {
+            args: Prisma.LoyaltyTransactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>[]
+          }
+          create: {
+            args: Prisma.LoyaltyTransactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>
+          }
+          createMany: {
+            args: Prisma.LoyaltyTransactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LoyaltyTransactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>[]
+          }
+          delete: {
+            args: Prisma.LoyaltyTransactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>
+          }
+          update: {
+            args: Prisma.LoyaltyTransactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.LoyaltyTransactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LoyaltyTransactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LoyaltyTransactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.LoyaltyTransactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LoyaltyTransactionPayload>
+          }
+          aggregate: {
+            args: Prisma.LoyaltyTransactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLoyaltyTransaction>
+          }
+          groupBy: {
+            args: Prisma.LoyaltyTransactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LoyaltyTransactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LoyaltyTransactionCountArgs<ExtArgs>
+            result: $Utils.Optional<LoyaltyTransactionCountAggregateOutputType> | number
+          }
+        }
+      }
       ExchangeItem: {
         payload: Prisma.$ExchangeItemPayload<ExtArgs>
         fields: Prisma.ExchangeItemFieldRefs
@@ -3628,6 +3732,7 @@ export namespace Prisma {
     coupon?: CouponOmit
     couponRedemption?: CouponRedemptionOmit
     creditTransaction?: CreditTransactionOmit
+    loyaltyTransaction?: LoyaltyTransactionOmit
     exchangeItem?: ExchangeItemOmit
     errorLog?: ErrorLogOmit
   }
@@ -3719,6 +3824,8 @@ export namespace Prisma {
     returns: number
     creditTransactions: number
     creditAdjustments: number
+    loyaltyTransactions: number
+    loyaltyAdjustments: number
     shiftsOpened: number
     shiftsClosed: number
     stockMovements: number
@@ -3736,6 +3843,8 @@ export namespace Prisma {
     returns?: boolean | UserCountOutputTypeCountReturnsArgs
     creditTransactions?: boolean | UserCountOutputTypeCountCreditTransactionsArgs
     creditAdjustments?: boolean | UserCountOutputTypeCountCreditAdjustmentsArgs
+    loyaltyTransactions?: boolean | UserCountOutputTypeCountLoyaltyTransactionsArgs
+    loyaltyAdjustments?: boolean | UserCountOutputTypeCountLoyaltyAdjustmentsArgs
     shiftsOpened?: boolean | UserCountOutputTypeCountShiftsOpenedArgs
     shiftsClosed?: boolean | UserCountOutputTypeCountShiftsClosedArgs
     stockMovements?: boolean | UserCountOutputTypeCountStockMovementsArgs
@@ -3815,6 +3924,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountCreditAdjustmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CreditTransactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountLoyaltyTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoyaltyTransactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountLoyaltyAdjustmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoyaltyTransactionWhereInput
   }
 
   /**
@@ -4534,10 +4657,12 @@ export namespace Prisma {
 
   export type UserAvgAggregateOutputType = {
     creditBalance: Decimal | null
+    loyaltyPoints: number | null
   }
 
   export type UserSumAggregateOutputType = {
     creditBalance: Decimal | null
+    loyaltyPoints: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -4551,6 +4676,7 @@ export namespace Prisma {
     createdAt: Date | null
     updatedAt: Date | null
     creditBalance: Decimal | null
+    loyaltyPoints: number | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -4564,6 +4690,7 @@ export namespace Prisma {
     createdAt: Date | null
     updatedAt: Date | null
     creditBalance: Decimal | null
+    loyaltyPoints: number | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -4577,16 +4704,19 @@ export namespace Prisma {
     createdAt: number
     updatedAt: number
     creditBalance: number
+    loyaltyPoints: number
     _all: number
   }
 
 
   export type UserAvgAggregateInputType = {
     creditBalance?: true
+    loyaltyPoints?: true
   }
 
   export type UserSumAggregateInputType = {
     creditBalance?: true
+    loyaltyPoints?: true
   }
 
   export type UserMinAggregateInputType = {
@@ -4600,6 +4730,7 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     creditBalance?: true
+    loyaltyPoints?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -4613,6 +4744,7 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     creditBalance?: true
+    loyaltyPoints?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -4626,6 +4758,7 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     creditBalance?: true
+    loyaltyPoints?: true
     _all?: true
   }
 
@@ -4726,6 +4859,7 @@ export namespace Prisma {
     createdAt: Date
     updatedAt: Date
     creditBalance: Decimal
+    loyaltyPoints: number
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -4758,6 +4892,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     creditBalance?: boolean
+    loyaltyPoints?: boolean
     addresses?: boolean | User$addressesArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
     prescriptions?: boolean | User$prescriptionsArgs<ExtArgs>
@@ -4768,6 +4903,8 @@ export namespace Prisma {
     returns?: boolean | User$returnsArgs<ExtArgs>
     creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
     creditAdjustments?: boolean | User$creditAdjustmentsArgs<ExtArgs>
+    loyaltyTransactions?: boolean | User$loyaltyTransactionsArgs<ExtArgs>
+    loyaltyAdjustments?: boolean | User$loyaltyAdjustmentsArgs<ExtArgs>
     shiftsOpened?: boolean | User$shiftsOpenedArgs<ExtArgs>
     shiftsClosed?: boolean | User$shiftsClosedArgs<ExtArgs>
     stockMovements?: boolean | User$stockMovementsArgs<ExtArgs>
@@ -4787,6 +4924,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     creditBalance?: boolean
+    loyaltyPoints?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4800,6 +4938,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     creditBalance?: boolean
+    loyaltyPoints?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -4813,9 +4952,10 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     creditBalance?: boolean
+    loyaltyPoints?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "passwordHash" | "name" | "phone" | "role" | "emailVerified" | "createdAt" | "updatedAt" | "creditBalance", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "passwordHash" | "name" | "phone" | "role" | "emailVerified" | "createdAt" | "updatedAt" | "creditBalance" | "loyaltyPoints", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     addresses?: boolean | User$addressesArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
@@ -4827,6 +4967,8 @@ export namespace Prisma {
     returns?: boolean | User$returnsArgs<ExtArgs>
     creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
     creditAdjustments?: boolean | User$creditAdjustmentsArgs<ExtArgs>
+    loyaltyTransactions?: boolean | User$loyaltyTransactionsArgs<ExtArgs>
+    loyaltyAdjustments?: boolean | User$loyaltyAdjustmentsArgs<ExtArgs>
     shiftsOpened?: boolean | User$shiftsOpenedArgs<ExtArgs>
     shiftsClosed?: boolean | User$shiftsClosedArgs<ExtArgs>
     stockMovements?: boolean | User$stockMovementsArgs<ExtArgs>
@@ -4850,6 +4992,8 @@ export namespace Prisma {
       returns: Prisma.$ReturnPayload<ExtArgs>[]
       creditTransactions: Prisma.$CreditTransactionPayload<ExtArgs>[]
       creditAdjustments: Prisma.$CreditTransactionPayload<ExtArgs>[]
+      loyaltyTransactions: Prisma.$LoyaltyTransactionPayload<ExtArgs>[]
+      loyaltyAdjustments: Prisma.$LoyaltyTransactionPayload<ExtArgs>[]
       shiftsOpened: Prisma.$ShiftPayload<ExtArgs>[]
       shiftsClosed: Prisma.$ShiftPayload<ExtArgs>[]
       stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
@@ -4867,6 +5011,7 @@ export namespace Prisma {
       createdAt: Date
       updatedAt: Date
       creditBalance: Prisma.Decimal
+      loyaltyPoints: number
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -5271,6 +5416,8 @@ export namespace Prisma {
     returns<T extends User$returnsArgs<ExtArgs> = {}>(args?: Subset<T, User$returnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     creditTransactions<T extends User$creditTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$creditTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     creditAdjustments<T extends User$creditAdjustmentsArgs<ExtArgs> = {}>(args?: Subset<T, User$creditAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    loyaltyTransactions<T extends User$loyaltyTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$loyaltyTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    loyaltyAdjustments<T extends User$loyaltyAdjustmentsArgs<ExtArgs> = {}>(args?: Subset<T, User$loyaltyAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shiftsOpened<T extends User$shiftsOpenedArgs<ExtArgs> = {}>(args?: Subset<T, User$shiftsOpenedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shiftsClosed<T extends User$shiftsClosedArgs<ExtArgs> = {}>(args?: Subset<T, User$shiftsClosedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stockMovements<T extends User$stockMovementsArgs<ExtArgs> = {}>(args?: Subset<T, User$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5315,6 +5462,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly creditBalance: FieldRef<"User", 'Decimal'>
+    readonly loyaltyPoints: FieldRef<"User", 'Int'>
   }
     
 
@@ -5940,6 +6088,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CreditTransactionScalarFieldEnum | CreditTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.loyaltyTransactions
+   */
+  export type User$loyaltyTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    where?: LoyaltyTransactionWhereInput
+    orderBy?: LoyaltyTransactionOrderByWithRelationInput | LoyaltyTransactionOrderByWithRelationInput[]
+    cursor?: LoyaltyTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LoyaltyTransactionScalarFieldEnum | LoyaltyTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.loyaltyAdjustments
+   */
+  export type User$loyaltyAdjustmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    where?: LoyaltyTransactionWhereInput
+    orderBy?: LoyaltyTransactionOrderByWithRelationInput | LoyaltyTransactionOrderByWithRelationInput[]
+    cursor?: LoyaltyTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LoyaltyTransactionScalarFieldEnum | LoyaltyTransactionScalarFieldEnum[]
   }
 
   /**
@@ -15765,6 +15961,9 @@ export namespace Prisma {
     shipping: Decimal | null
     total: Decimal | null
     creditUsed: Decimal | null
+    pointsRedeemed: number | null
+    pointsDiscount: Decimal | null
+    pointsEarned: number | null
   }
 
   export type OrderSumAggregateOutputType = {
@@ -15774,6 +15973,9 @@ export namespace Prisma {
     shipping: Decimal | null
     total: Decimal | null
     creditUsed: Decimal | null
+    pointsRedeemed: number | null
+    pointsDiscount: Decimal | null
+    pointsEarned: number | null
   }
 
   export type OrderMinAggregateOutputType = {
@@ -15794,6 +15996,9 @@ export namespace Prisma {
     notes: string | null
     cancelReason: string | null
     creditUsed: Decimal | null
+    pointsRedeemed: number | null
+    pointsDiscount: Decimal | null
+    pointsEarned: number | null
     shiftId: string | null
     customerName: string | null
     customerPhone: string | null
@@ -15820,6 +16025,9 @@ export namespace Prisma {
     notes: string | null
     cancelReason: string | null
     creditUsed: Decimal | null
+    pointsRedeemed: number | null
+    pointsDiscount: Decimal | null
+    pointsEarned: number | null
     shiftId: string | null
     customerName: string | null
     customerPhone: string | null
@@ -15846,6 +16054,9 @@ export namespace Prisma {
     notes: number
     cancelReason: number
     creditUsed: number
+    pointsRedeemed: number
+    pointsDiscount: number
+    pointsEarned: number
     shiftId: number
     customerName: number
     customerPhone: number
@@ -15863,6 +16074,9 @@ export namespace Prisma {
     shipping?: true
     total?: true
     creditUsed?: true
+    pointsRedeemed?: true
+    pointsDiscount?: true
+    pointsEarned?: true
   }
 
   export type OrderSumAggregateInputType = {
@@ -15872,6 +16086,9 @@ export namespace Prisma {
     shipping?: true
     total?: true
     creditUsed?: true
+    pointsRedeemed?: true
+    pointsDiscount?: true
+    pointsEarned?: true
   }
 
   export type OrderMinAggregateInputType = {
@@ -15892,6 +16109,9 @@ export namespace Prisma {
     notes?: true
     cancelReason?: true
     creditUsed?: true
+    pointsRedeemed?: true
+    pointsDiscount?: true
+    pointsEarned?: true
     shiftId?: true
     customerName?: true
     customerPhone?: true
@@ -15918,6 +16138,9 @@ export namespace Prisma {
     notes?: true
     cancelReason?: true
     creditUsed?: true
+    pointsRedeemed?: true
+    pointsDiscount?: true
+    pointsEarned?: true
     shiftId?: true
     customerName?: true
     customerPhone?: true
@@ -15944,6 +16167,9 @@ export namespace Prisma {
     notes?: true
     cancelReason?: true
     creditUsed?: true
+    pointsRedeemed?: true
+    pointsDiscount?: true
+    pointsEarned?: true
     shiftId?: true
     customerName?: true
     customerPhone?: true
@@ -16057,6 +16283,9 @@ export namespace Prisma {
     notes: string | null
     cancelReason: string | null
     creditUsed: Decimal
+    pointsRedeemed: number
+    pointsDiscount: Decimal
+    pointsEarned: number
     shiftId: string | null
     customerName: string | null
     customerPhone: string | null
@@ -16102,6 +16331,9 @@ export namespace Prisma {
     notes?: boolean
     cancelReason?: boolean
     creditUsed?: boolean
+    pointsRedeemed?: boolean
+    pointsDiscount?: boolean
+    pointsEarned?: boolean
     shiftId?: boolean
     customerName?: boolean
     customerPhone?: boolean
@@ -16138,6 +16370,9 @@ export namespace Prisma {
     notes?: boolean
     cancelReason?: boolean
     creditUsed?: boolean
+    pointsRedeemed?: boolean
+    pointsDiscount?: boolean
+    pointsEarned?: boolean
     shiftId?: boolean
     customerName?: boolean
     customerPhone?: boolean
@@ -16169,6 +16404,9 @@ export namespace Prisma {
     notes?: boolean
     cancelReason?: boolean
     creditUsed?: boolean
+    pointsRedeemed?: boolean
+    pointsDiscount?: boolean
+    pointsEarned?: boolean
     shiftId?: boolean
     customerName?: boolean
     customerPhone?: boolean
@@ -16200,6 +16438,9 @@ export namespace Prisma {
     notes?: boolean
     cancelReason?: boolean
     creditUsed?: boolean
+    pointsRedeemed?: boolean
+    pointsDiscount?: boolean
+    pointsEarned?: boolean
     shiftId?: boolean
     customerName?: boolean
     customerPhone?: boolean
@@ -16208,7 +16449,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "userId" | "addressId" | "prescriptionId" | "status" | "paymentStatus" | "paymentMethod" | "subtotal" | "discount" | "tax" | "shipping" | "total" | "couponCode" | "notes" | "cancelReason" | "creditUsed" | "shiftId" | "customerName" | "customerPhone" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "userId" | "addressId" | "prescriptionId" | "status" | "paymentStatus" | "paymentMethod" | "subtotal" | "discount" | "tax" | "shipping" | "total" | "couponCode" | "notes" | "cancelReason" | "creditUsed" | "pointsRedeemed" | "pointsDiscount" | "pointsEarned" | "shiftId" | "customerName" | "customerPhone" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Order$userArgs<ExtArgs>
     address?: boolean | Order$addressArgs<ExtArgs>
@@ -16267,6 +16508,9 @@ export namespace Prisma {
       notes: string | null
       cancelReason: string | null
       creditUsed: Prisma.Decimal
+      pointsRedeemed: number
+      pointsDiscount: Prisma.Decimal
+      pointsEarned: number
       shiftId: string | null
       customerName: string | null
       customerPhone: string | null
@@ -16722,6 +16966,9 @@ export namespace Prisma {
     readonly notes: FieldRef<"Order", 'String'>
     readonly cancelReason: FieldRef<"Order", 'String'>
     readonly creditUsed: FieldRef<"Order", 'Decimal'>
+    readonly pointsRedeemed: FieldRef<"Order", 'Int'>
+    readonly pointsDiscount: FieldRef<"Order", 'Decimal'>
+    readonly pointsEarned: FieldRef<"Order", 'Int'>
     readonly shiftId: FieldRef<"Order", 'String'>
     readonly customerName: FieldRef<"Order", 'String'>
     readonly customerPhone: FieldRef<"Order", 'String'>
@@ -17366,6 +17613,8 @@ export namespace Prisma {
     costPrice: Decimal | null
     instructions: string | null
     quantity: number | null
+    batchNumber: string | null
+    batchExpiry: Date | null
   }
 
   export type OrderItemMaxAggregateOutputType = {
@@ -17377,6 +17626,8 @@ export namespace Prisma {
     costPrice: Decimal | null
     instructions: string | null
     quantity: number | null
+    batchNumber: string | null
+    batchExpiry: Date | null
   }
 
   export type OrderItemCountAggregateOutputType = {
@@ -17388,6 +17639,8 @@ export namespace Prisma {
     costPrice: number
     instructions: number
     quantity: number
+    batchNumber: number
+    batchExpiry: number
     _all: number
   }
 
@@ -17413,6 +17666,8 @@ export namespace Prisma {
     costPrice?: true
     instructions?: true
     quantity?: true
+    batchNumber?: true
+    batchExpiry?: true
   }
 
   export type OrderItemMaxAggregateInputType = {
@@ -17424,6 +17679,8 @@ export namespace Prisma {
     costPrice?: true
     instructions?: true
     quantity?: true
+    batchNumber?: true
+    batchExpiry?: true
   }
 
   export type OrderItemCountAggregateInputType = {
@@ -17435,6 +17692,8 @@ export namespace Prisma {
     costPrice?: true
     instructions?: true
     quantity?: true
+    batchNumber?: true
+    batchExpiry?: true
     _all?: true
   }
 
@@ -17533,6 +17792,8 @@ export namespace Prisma {
     costPrice: Decimal
     instructions: string | null
     quantity: number
+    batchNumber: string | null
+    batchExpiry: Date | null
     _count: OrderItemCountAggregateOutputType | null
     _avg: OrderItemAvgAggregateOutputType | null
     _sum: OrderItemSumAggregateOutputType | null
@@ -17563,6 +17824,8 @@ export namespace Prisma {
     costPrice?: boolean
     instructions?: boolean
     quantity?: boolean
+    batchNumber?: boolean
+    batchExpiry?: boolean
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
     returnItems?: boolean | OrderItem$returnItemsArgs<ExtArgs>
@@ -17578,6 +17841,8 @@ export namespace Prisma {
     costPrice?: boolean
     instructions?: boolean
     quantity?: boolean
+    batchNumber?: boolean
+    batchExpiry?: boolean
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["orderItem"]>
@@ -17591,6 +17856,8 @@ export namespace Prisma {
     costPrice?: boolean
     instructions?: boolean
     quantity?: boolean
+    batchNumber?: boolean
+    batchExpiry?: boolean
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["orderItem"]>
@@ -17604,9 +17871,11 @@ export namespace Prisma {
     costPrice?: boolean
     instructions?: boolean
     quantity?: boolean
+    batchNumber?: boolean
+    batchExpiry?: boolean
   }
 
-  export type OrderItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "productId" | "name" | "price" | "costPrice" | "instructions" | "quantity", ExtArgs["result"]["orderItem"]>
+  export type OrderItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "productId" | "name" | "price" | "costPrice" | "instructions" | "quantity" | "batchNumber" | "batchExpiry", ExtArgs["result"]["orderItem"]>
   export type OrderItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     order?: boolean | OrderDefaultArgs<ExtArgs>
     product?: boolean | ProductDefaultArgs<ExtArgs>
@@ -17638,6 +17907,8 @@ export namespace Prisma {
       costPrice: Prisma.Decimal
       instructions: string | null
       quantity: number
+      batchNumber: string | null
+      batchExpiry: Date | null
     }, ExtArgs["result"]["orderItem"]>
     composites: {}
   }
@@ -18072,6 +18343,8 @@ export namespace Prisma {
     readonly costPrice: FieldRef<"OrderItem", 'Decimal'>
     readonly instructions: FieldRef<"OrderItem", 'String'>
     readonly quantity: FieldRef<"OrderItem", 'Int'>
+    readonly batchNumber: FieldRef<"OrderItem", 'String'>
+    readonly batchExpiry: FieldRef<"OrderItem", 'DateTime'>
   }
     
 
@@ -38476,6 +38749,1186 @@ export namespace Prisma {
 
 
   /**
+   * Model LoyaltyTransaction
+   */
+
+  export type AggregateLoyaltyTransaction = {
+    _count: LoyaltyTransactionCountAggregateOutputType | null
+    _avg: LoyaltyTransactionAvgAggregateOutputType | null
+    _sum: LoyaltyTransactionSumAggregateOutputType | null
+    _min: LoyaltyTransactionMinAggregateOutputType | null
+    _max: LoyaltyTransactionMaxAggregateOutputType | null
+  }
+
+  export type LoyaltyTransactionAvgAggregateOutputType = {
+    points: number | null
+    balanceAfter: number | null
+  }
+
+  export type LoyaltyTransactionSumAggregateOutputType = {
+    points: number | null
+    balanceAfter: number | null
+  }
+
+  export type LoyaltyTransactionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: $Enums.LoyaltyTransactionType | null
+    points: number | null
+    balanceAfter: number | null
+    reference: string | null
+    note: string | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type LoyaltyTransactionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    type: $Enums.LoyaltyTransactionType | null
+    points: number | null
+    balanceAfter: number | null
+    reference: string | null
+    note: string | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type LoyaltyTransactionCountAggregateOutputType = {
+    id: number
+    userId: number
+    type: number
+    points: number
+    balanceAfter: number
+    reference: number
+    note: number
+    createdById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LoyaltyTransactionAvgAggregateInputType = {
+    points?: true
+    balanceAfter?: true
+  }
+
+  export type LoyaltyTransactionSumAggregateInputType = {
+    points?: true
+    balanceAfter?: true
+  }
+
+  export type LoyaltyTransactionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    points?: true
+    balanceAfter?: true
+    reference?: true
+    note?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type LoyaltyTransactionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    points?: true
+    balanceAfter?: true
+    reference?: true
+    note?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type LoyaltyTransactionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    type?: true
+    points?: true
+    balanceAfter?: true
+    reference?: true
+    note?: true
+    createdById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LoyaltyTransactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoyaltyTransaction to aggregate.
+     */
+    where?: LoyaltyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoyaltyTransactions to fetch.
+     */
+    orderBy?: LoyaltyTransactionOrderByWithRelationInput | LoyaltyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LoyaltyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoyaltyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoyaltyTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LoyaltyTransactions
+    **/
+    _count?: true | LoyaltyTransactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LoyaltyTransactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LoyaltyTransactionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LoyaltyTransactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LoyaltyTransactionMaxAggregateInputType
+  }
+
+  export type GetLoyaltyTransactionAggregateType<T extends LoyaltyTransactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateLoyaltyTransaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLoyaltyTransaction[P]>
+      : GetScalarType<T[P], AggregateLoyaltyTransaction[P]>
+  }
+
+
+
+
+  export type LoyaltyTransactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LoyaltyTransactionWhereInput
+    orderBy?: LoyaltyTransactionOrderByWithAggregationInput | LoyaltyTransactionOrderByWithAggregationInput[]
+    by: LoyaltyTransactionScalarFieldEnum[] | LoyaltyTransactionScalarFieldEnum
+    having?: LoyaltyTransactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LoyaltyTransactionCountAggregateInputType | true
+    _avg?: LoyaltyTransactionAvgAggregateInputType
+    _sum?: LoyaltyTransactionSumAggregateInputType
+    _min?: LoyaltyTransactionMinAggregateInputType
+    _max?: LoyaltyTransactionMaxAggregateInputType
+  }
+
+  export type LoyaltyTransactionGroupByOutputType = {
+    id: string
+    userId: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference: string | null
+    note: string | null
+    createdById: string | null
+    createdAt: Date
+    _count: LoyaltyTransactionCountAggregateOutputType | null
+    _avg: LoyaltyTransactionAvgAggregateOutputType | null
+    _sum: LoyaltyTransactionSumAggregateOutputType | null
+    _min: LoyaltyTransactionMinAggregateOutputType | null
+    _max: LoyaltyTransactionMaxAggregateOutputType | null
+  }
+
+  type GetLoyaltyTransactionGroupByPayload<T extends LoyaltyTransactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LoyaltyTransactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LoyaltyTransactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LoyaltyTransactionGroupByOutputType[P]>
+            : GetScalarType<T[P], LoyaltyTransactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LoyaltyTransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    points?: boolean
+    balanceAfter?: boolean
+    reference?: boolean
+    note?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | LoyaltyTransaction$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["loyaltyTransaction"]>
+
+  export type LoyaltyTransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    points?: boolean
+    balanceAfter?: boolean
+    reference?: boolean
+    note?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | LoyaltyTransaction$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["loyaltyTransaction"]>
+
+  export type LoyaltyTransactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    points?: boolean
+    balanceAfter?: boolean
+    reference?: boolean
+    note?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | LoyaltyTransaction$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["loyaltyTransaction"]>
+
+  export type LoyaltyTransactionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    type?: boolean
+    points?: boolean
+    balanceAfter?: boolean
+    reference?: boolean
+    note?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+  }
+
+  export type LoyaltyTransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "type" | "points" | "balanceAfter" | "reference" | "note" | "createdById" | "createdAt", ExtArgs["result"]["loyaltyTransaction"]>
+  export type LoyaltyTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | LoyaltyTransaction$createdByArgs<ExtArgs>
+  }
+  export type LoyaltyTransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | LoyaltyTransaction$createdByArgs<ExtArgs>
+  }
+  export type LoyaltyTransactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    createdBy?: boolean | LoyaltyTransaction$createdByArgs<ExtArgs>
+  }
+
+  export type $LoyaltyTransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LoyaltyTransaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      createdBy: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      type: $Enums.LoyaltyTransactionType
+      points: number
+      balanceAfter: number
+      reference: string | null
+      note: string | null
+      createdById: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["loyaltyTransaction"]>
+    composites: {}
+  }
+
+  type LoyaltyTransactionGetPayload<S extends boolean | null | undefined | LoyaltyTransactionDefaultArgs> = $Result.GetResult<Prisma.$LoyaltyTransactionPayload, S>
+
+  type LoyaltyTransactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LoyaltyTransactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LoyaltyTransactionCountAggregateInputType | true
+    }
+
+  export interface LoyaltyTransactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LoyaltyTransaction'], meta: { name: 'LoyaltyTransaction' } }
+    /**
+     * Find zero or one LoyaltyTransaction that matches the filter.
+     * @param {LoyaltyTransactionFindUniqueArgs} args - Arguments to find a LoyaltyTransaction
+     * @example
+     * // Get one LoyaltyTransaction
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LoyaltyTransactionFindUniqueArgs>(args: SelectSubset<T, LoyaltyTransactionFindUniqueArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LoyaltyTransaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LoyaltyTransactionFindUniqueOrThrowArgs} args - Arguments to find a LoyaltyTransaction
+     * @example
+     * // Get one LoyaltyTransaction
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LoyaltyTransactionFindUniqueOrThrowArgs>(args: SelectSubset<T, LoyaltyTransactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LoyaltyTransaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoyaltyTransactionFindFirstArgs} args - Arguments to find a LoyaltyTransaction
+     * @example
+     * // Get one LoyaltyTransaction
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LoyaltyTransactionFindFirstArgs>(args?: SelectSubset<T, LoyaltyTransactionFindFirstArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LoyaltyTransaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoyaltyTransactionFindFirstOrThrowArgs} args - Arguments to find a LoyaltyTransaction
+     * @example
+     * // Get one LoyaltyTransaction
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LoyaltyTransactionFindFirstOrThrowArgs>(args?: SelectSubset<T, LoyaltyTransactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LoyaltyTransactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoyaltyTransactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LoyaltyTransactions
+     * const loyaltyTransactions = await prisma.loyaltyTransaction.findMany()
+     * 
+     * // Get first 10 LoyaltyTransactions
+     * const loyaltyTransactions = await prisma.loyaltyTransaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const loyaltyTransactionWithIdOnly = await prisma.loyaltyTransaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LoyaltyTransactionFindManyArgs>(args?: SelectSubset<T, LoyaltyTransactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LoyaltyTransaction.
+     * @param {LoyaltyTransactionCreateArgs} args - Arguments to create a LoyaltyTransaction.
+     * @example
+     * // Create one LoyaltyTransaction
+     * const LoyaltyTransaction = await prisma.loyaltyTransaction.create({
+     *   data: {
+     *     // ... data to create a LoyaltyTransaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends LoyaltyTransactionCreateArgs>(args: SelectSubset<T, LoyaltyTransactionCreateArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LoyaltyTransactions.
+     * @param {LoyaltyTransactionCreateManyArgs} args - Arguments to create many LoyaltyTransactions.
+     * @example
+     * // Create many LoyaltyTransactions
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LoyaltyTransactionCreateManyArgs>(args?: SelectSubset<T, LoyaltyTransactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LoyaltyTransactions and returns the data saved in the database.
+     * @param {LoyaltyTransactionCreateManyAndReturnArgs} args - Arguments to create many LoyaltyTransactions.
+     * @example
+     * // Create many LoyaltyTransactions
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LoyaltyTransactions and only return the `id`
+     * const loyaltyTransactionWithIdOnly = await prisma.loyaltyTransaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LoyaltyTransactionCreateManyAndReturnArgs>(args?: SelectSubset<T, LoyaltyTransactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LoyaltyTransaction.
+     * @param {LoyaltyTransactionDeleteArgs} args - Arguments to delete one LoyaltyTransaction.
+     * @example
+     * // Delete one LoyaltyTransaction
+     * const LoyaltyTransaction = await prisma.loyaltyTransaction.delete({
+     *   where: {
+     *     // ... filter to delete one LoyaltyTransaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LoyaltyTransactionDeleteArgs>(args: SelectSubset<T, LoyaltyTransactionDeleteArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LoyaltyTransaction.
+     * @param {LoyaltyTransactionUpdateArgs} args - Arguments to update one LoyaltyTransaction.
+     * @example
+     * // Update one LoyaltyTransaction
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LoyaltyTransactionUpdateArgs>(args: SelectSubset<T, LoyaltyTransactionUpdateArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LoyaltyTransactions.
+     * @param {LoyaltyTransactionDeleteManyArgs} args - Arguments to filter LoyaltyTransactions to delete.
+     * @example
+     * // Delete a few LoyaltyTransactions
+     * const { count } = await prisma.loyaltyTransaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LoyaltyTransactionDeleteManyArgs>(args?: SelectSubset<T, LoyaltyTransactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LoyaltyTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoyaltyTransactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LoyaltyTransactions
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LoyaltyTransactionUpdateManyArgs>(args: SelectSubset<T, LoyaltyTransactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LoyaltyTransactions and returns the data updated in the database.
+     * @param {LoyaltyTransactionUpdateManyAndReturnArgs} args - Arguments to update many LoyaltyTransactions.
+     * @example
+     * // Update many LoyaltyTransactions
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LoyaltyTransactions and only return the `id`
+     * const loyaltyTransactionWithIdOnly = await prisma.loyaltyTransaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LoyaltyTransactionUpdateManyAndReturnArgs>(args: SelectSubset<T, LoyaltyTransactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LoyaltyTransaction.
+     * @param {LoyaltyTransactionUpsertArgs} args - Arguments to update or create a LoyaltyTransaction.
+     * @example
+     * // Update or create a LoyaltyTransaction
+     * const loyaltyTransaction = await prisma.loyaltyTransaction.upsert({
+     *   create: {
+     *     // ... data to create a LoyaltyTransaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LoyaltyTransaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LoyaltyTransactionUpsertArgs>(args: SelectSubset<T, LoyaltyTransactionUpsertArgs<ExtArgs>>): Prisma__LoyaltyTransactionClient<$Result.GetResult<Prisma.$LoyaltyTransactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LoyaltyTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoyaltyTransactionCountArgs} args - Arguments to filter LoyaltyTransactions to count.
+     * @example
+     * // Count the number of LoyaltyTransactions
+     * const count = await prisma.loyaltyTransaction.count({
+     *   where: {
+     *     // ... the filter for the LoyaltyTransactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends LoyaltyTransactionCountArgs>(
+      args?: Subset<T, LoyaltyTransactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LoyaltyTransactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LoyaltyTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoyaltyTransactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LoyaltyTransactionAggregateArgs>(args: Subset<T, LoyaltyTransactionAggregateArgs>): Prisma.PrismaPromise<GetLoyaltyTransactionAggregateType<T>>
+
+    /**
+     * Group by LoyaltyTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LoyaltyTransactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LoyaltyTransactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LoyaltyTransactionGroupByArgs['orderBy'] }
+        : { orderBy?: LoyaltyTransactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LoyaltyTransactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLoyaltyTransactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LoyaltyTransaction model
+   */
+  readonly fields: LoyaltyTransactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LoyaltyTransaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LoyaltyTransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends LoyaltyTransaction$createdByArgs<ExtArgs> = {}>(args?: Subset<T, LoyaltyTransaction$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LoyaltyTransaction model
+   */
+  interface LoyaltyTransactionFieldRefs {
+    readonly id: FieldRef<"LoyaltyTransaction", 'String'>
+    readonly userId: FieldRef<"LoyaltyTransaction", 'String'>
+    readonly type: FieldRef<"LoyaltyTransaction", 'LoyaltyTransactionType'>
+    readonly points: FieldRef<"LoyaltyTransaction", 'Int'>
+    readonly balanceAfter: FieldRef<"LoyaltyTransaction", 'Int'>
+    readonly reference: FieldRef<"LoyaltyTransaction", 'String'>
+    readonly note: FieldRef<"LoyaltyTransaction", 'String'>
+    readonly createdById: FieldRef<"LoyaltyTransaction", 'String'>
+    readonly createdAt: FieldRef<"LoyaltyTransaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LoyaltyTransaction findUnique
+   */
+  export type LoyaltyTransactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoyaltyTransaction to fetch.
+     */
+    where: LoyaltyTransactionWhereUniqueInput
+  }
+
+  /**
+   * LoyaltyTransaction findUniqueOrThrow
+   */
+  export type LoyaltyTransactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoyaltyTransaction to fetch.
+     */
+    where: LoyaltyTransactionWhereUniqueInput
+  }
+
+  /**
+   * LoyaltyTransaction findFirst
+   */
+  export type LoyaltyTransactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoyaltyTransaction to fetch.
+     */
+    where?: LoyaltyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoyaltyTransactions to fetch.
+     */
+    orderBy?: LoyaltyTransactionOrderByWithRelationInput | LoyaltyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoyaltyTransactions.
+     */
+    cursor?: LoyaltyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoyaltyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoyaltyTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoyaltyTransactions.
+     */
+    distinct?: LoyaltyTransactionScalarFieldEnum | LoyaltyTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * LoyaltyTransaction findFirstOrThrow
+   */
+  export type LoyaltyTransactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoyaltyTransaction to fetch.
+     */
+    where?: LoyaltyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoyaltyTransactions to fetch.
+     */
+    orderBy?: LoyaltyTransactionOrderByWithRelationInput | LoyaltyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LoyaltyTransactions.
+     */
+    cursor?: LoyaltyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoyaltyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoyaltyTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoyaltyTransactions.
+     */
+    distinct?: LoyaltyTransactionScalarFieldEnum | LoyaltyTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * LoyaltyTransaction findMany
+   */
+  export type LoyaltyTransactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which LoyaltyTransactions to fetch.
+     */
+    where?: LoyaltyTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LoyaltyTransactions to fetch.
+     */
+    orderBy?: LoyaltyTransactionOrderByWithRelationInput | LoyaltyTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LoyaltyTransactions.
+     */
+    cursor?: LoyaltyTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LoyaltyTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LoyaltyTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LoyaltyTransactions.
+     */
+    distinct?: LoyaltyTransactionScalarFieldEnum | LoyaltyTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * LoyaltyTransaction create
+   */
+  export type LoyaltyTransactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LoyaltyTransaction.
+     */
+    data: XOR<LoyaltyTransactionCreateInput, LoyaltyTransactionUncheckedCreateInput>
+  }
+
+  /**
+   * LoyaltyTransaction createMany
+   */
+  export type LoyaltyTransactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LoyaltyTransactions.
+     */
+    data: LoyaltyTransactionCreateManyInput | LoyaltyTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LoyaltyTransaction createManyAndReturn
+   */
+  export type LoyaltyTransactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many LoyaltyTransactions.
+     */
+    data: LoyaltyTransactionCreateManyInput | LoyaltyTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LoyaltyTransaction update
+   */
+  export type LoyaltyTransactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LoyaltyTransaction.
+     */
+    data: XOR<LoyaltyTransactionUpdateInput, LoyaltyTransactionUncheckedUpdateInput>
+    /**
+     * Choose, which LoyaltyTransaction to update.
+     */
+    where: LoyaltyTransactionWhereUniqueInput
+  }
+
+  /**
+   * LoyaltyTransaction updateMany
+   */
+  export type LoyaltyTransactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LoyaltyTransactions.
+     */
+    data: XOR<LoyaltyTransactionUpdateManyMutationInput, LoyaltyTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which LoyaltyTransactions to update
+     */
+    where?: LoyaltyTransactionWhereInput
+    /**
+     * Limit how many LoyaltyTransactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LoyaltyTransaction updateManyAndReturn
+   */
+  export type LoyaltyTransactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to update LoyaltyTransactions.
+     */
+    data: XOR<LoyaltyTransactionUpdateManyMutationInput, LoyaltyTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which LoyaltyTransactions to update
+     */
+    where?: LoyaltyTransactionWhereInput
+    /**
+     * Limit how many LoyaltyTransactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LoyaltyTransaction upsert
+   */
+  export type LoyaltyTransactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LoyaltyTransaction to update in case it exists.
+     */
+    where: LoyaltyTransactionWhereUniqueInput
+    /**
+     * In case the LoyaltyTransaction found by the `where` argument doesn't exist, create a new LoyaltyTransaction with this data.
+     */
+    create: XOR<LoyaltyTransactionCreateInput, LoyaltyTransactionUncheckedCreateInput>
+    /**
+     * In case the LoyaltyTransaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LoyaltyTransactionUpdateInput, LoyaltyTransactionUncheckedUpdateInput>
+  }
+
+  /**
+   * LoyaltyTransaction delete
+   */
+  export type LoyaltyTransactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+    /**
+     * Filter which LoyaltyTransaction to delete.
+     */
+    where: LoyaltyTransactionWhereUniqueInput
+  }
+
+  /**
+   * LoyaltyTransaction deleteMany
+   */
+  export type LoyaltyTransactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LoyaltyTransactions to delete
+     */
+    where?: LoyaltyTransactionWhereInput
+    /**
+     * Limit how many LoyaltyTransactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LoyaltyTransaction.createdBy
+   */
+  export type LoyaltyTransaction$createdByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * LoyaltyTransaction without action
+   */
+  export type LoyaltyTransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LoyaltyTransaction
+     */
+    select?: LoyaltyTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LoyaltyTransaction
+     */
+    omit?: LoyaltyTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoyaltyTransactionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model ExchangeItem
    */
 
@@ -40647,7 +42100,8 @@ export namespace Prisma {
     emailVerified: 'emailVerified',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
-    creditBalance: 'creditBalance'
+    creditBalance: 'creditBalance',
+    loyaltyPoints: 'loyaltyPoints'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -40792,6 +42246,9 @@ export namespace Prisma {
     notes: 'notes',
     cancelReason: 'cancelReason',
     creditUsed: 'creditUsed',
+    pointsRedeemed: 'pointsRedeemed',
+    pointsDiscount: 'pointsDiscount',
+    pointsEarned: 'pointsEarned',
     shiftId: 'shiftId',
     customerName: 'customerName',
     customerPhone: 'customerPhone',
@@ -40811,7 +42268,9 @@ export namespace Prisma {
     price: 'price',
     costPrice: 'costPrice',
     instructions: 'instructions',
-    quantity: 'quantity'
+    quantity: 'quantity',
+    batchNumber: 'batchNumber',
+    batchExpiry: 'batchExpiry'
   };
 
   export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
@@ -41062,6 +42521,21 @@ export namespace Prisma {
   export type CreditTransactionScalarFieldEnum = (typeof CreditTransactionScalarFieldEnum)[keyof typeof CreditTransactionScalarFieldEnum]
 
 
+  export const LoyaltyTransactionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    type: 'type',
+    points: 'points',
+    balanceAfter: 'balanceAfter',
+    reference: 'reference',
+    note: 'note',
+    createdById: 'createdById',
+    createdAt: 'createdAt'
+  };
+
+  export type LoyaltyTransactionScalarFieldEnum = (typeof LoyaltyTransactionScalarFieldEnum)[keyof typeof LoyaltyTransactionScalarFieldEnum]
+
+
   export const ExchangeItemScalarFieldEnum: {
     id: 'id',
     returnId: 'returnId',
@@ -41173,13 +42647,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -41190,6 +42657,13 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -41359,6 +42833,20 @@ export namespace Prisma {
    */
   export type ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditTransactionType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'LoyaltyTransactionType'
+   */
+  export type EnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoyaltyTransactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'LoyaltyTransactionType[]'
+   */
+  export type ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoyaltyTransactionType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -41378,6 +42866,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     creditBalance?: DecimalFilter<"User"> | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFilter<"User"> | number
     addresses?: AddressListRelationFilter
     orders?: OrderListRelationFilter
     prescriptions?: PrescriptionListRelationFilter
@@ -41388,6 +42877,8 @@ export namespace Prisma {
     returns?: ReturnListRelationFilter
     creditTransactions?: CreditTransactionListRelationFilter
     creditAdjustments?: CreditTransactionListRelationFilter
+    loyaltyTransactions?: LoyaltyTransactionListRelationFilter
+    loyaltyAdjustments?: LoyaltyTransactionListRelationFilter
     shiftsOpened?: ShiftListRelationFilter
     shiftsClosed?: ShiftListRelationFilter
     stockMovements?: StockMovementListRelationFilter
@@ -41406,6 +42897,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     creditBalance?: SortOrder
+    loyaltyPoints?: SortOrder
     addresses?: AddressOrderByRelationAggregateInput
     orders?: OrderOrderByRelationAggregateInput
     prescriptions?: PrescriptionOrderByRelationAggregateInput
@@ -41416,6 +42908,8 @@ export namespace Prisma {
     returns?: ReturnOrderByRelationAggregateInput
     creditTransactions?: CreditTransactionOrderByRelationAggregateInput
     creditAdjustments?: CreditTransactionOrderByRelationAggregateInput
+    loyaltyTransactions?: LoyaltyTransactionOrderByRelationAggregateInput
+    loyaltyAdjustments?: LoyaltyTransactionOrderByRelationAggregateInput
     shiftsOpened?: ShiftOrderByRelationAggregateInput
     shiftsClosed?: ShiftOrderByRelationAggregateInput
     stockMovements?: StockMovementOrderByRelationAggregateInput
@@ -41437,6 +42931,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     creditBalance?: DecimalFilter<"User"> | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFilter<"User"> | number
     addresses?: AddressListRelationFilter
     orders?: OrderListRelationFilter
     prescriptions?: PrescriptionListRelationFilter
@@ -41447,6 +42942,8 @@ export namespace Prisma {
     returns?: ReturnListRelationFilter
     creditTransactions?: CreditTransactionListRelationFilter
     creditAdjustments?: CreditTransactionListRelationFilter
+    loyaltyTransactions?: LoyaltyTransactionListRelationFilter
+    loyaltyAdjustments?: LoyaltyTransactionListRelationFilter
     shiftsOpened?: ShiftListRelationFilter
     shiftsClosed?: ShiftListRelationFilter
     stockMovements?: StockMovementListRelationFilter
@@ -41465,6 +42962,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     creditBalance?: SortOrder
+    loyaltyPoints?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -41486,6 +42984,7 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     creditBalance?: DecimalWithAggregatesFilter<"User"> | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntWithAggregatesFilter<"User"> | number
   }
 
   export type AddressWhereInput = {
@@ -42185,6 +43684,9 @@ export namespace Prisma {
     notes?: StringNullableFilter<"Order"> | string | null
     cancelReason?: StringNullableFilter<"Order"> | string | null
     creditUsed?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFilter<"Order"> | number
+    pointsDiscount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFilter<"Order"> | number
     shiftId?: StringNullableFilter<"Order"> | string | null
     customerName?: StringNullableFilter<"Order"> | string | null
     customerPhone?: StringNullableFilter<"Order"> | string | null
@@ -42220,6 +43722,9 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     cancelReason?: SortOrderInput | SortOrder
     creditUsed?: SortOrder
+    pointsRedeemed?: SortOrder
+    pointsDiscount?: SortOrder
+    pointsEarned?: SortOrder
     shiftId?: SortOrderInput | SortOrder
     customerName?: SortOrderInput | SortOrder
     customerPhone?: SortOrderInput | SortOrder
@@ -42258,6 +43763,9 @@ export namespace Prisma {
     notes?: StringNullableFilter<"Order"> | string | null
     cancelReason?: StringNullableFilter<"Order"> | string | null
     creditUsed?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFilter<"Order"> | number
+    pointsDiscount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFilter<"Order"> | number
     shiftId?: StringNullableFilter<"Order"> | string | null
     customerName?: StringNullableFilter<"Order"> | string | null
     customerPhone?: StringNullableFilter<"Order"> | string | null
@@ -42293,6 +43801,9 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     cancelReason?: SortOrderInput | SortOrder
     creditUsed?: SortOrder
+    pointsRedeemed?: SortOrder
+    pointsDiscount?: SortOrder
+    pointsEarned?: SortOrder
     shiftId?: SortOrderInput | SortOrder
     customerName?: SortOrderInput | SortOrder
     customerPhone?: SortOrderInput | SortOrder
@@ -42327,6 +43838,9 @@ export namespace Prisma {
     notes?: StringNullableWithAggregatesFilter<"Order"> | string | null
     cancelReason?: StringNullableWithAggregatesFilter<"Order"> | string | null
     creditUsed?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntWithAggregatesFilter<"Order"> | number
+    pointsDiscount?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntWithAggregatesFilter<"Order"> | number
     shiftId?: StringNullableWithAggregatesFilter<"Order"> | string | null
     customerName?: StringNullableWithAggregatesFilter<"Order"> | string | null
     customerPhone?: StringNullableWithAggregatesFilter<"Order"> | string | null
@@ -42347,6 +43861,8 @@ export namespace Prisma {
     costPrice?: DecimalFilter<"OrderItem"> | Decimal | DecimalJsLike | number | string
     instructions?: StringNullableFilter<"OrderItem"> | string | null
     quantity?: IntFilter<"OrderItem"> | number
+    batchNumber?: StringNullableFilter<"OrderItem"> | string | null
+    batchExpiry?: DateTimeNullableFilter<"OrderItem"> | Date | string | null
     order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     returnItems?: ReturnItemListRelationFilter
@@ -42361,6 +43877,8 @@ export namespace Prisma {
     costPrice?: SortOrder
     instructions?: SortOrderInput | SortOrder
     quantity?: SortOrder
+    batchNumber?: SortOrderInput | SortOrder
+    batchExpiry?: SortOrderInput | SortOrder
     order?: OrderOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
     returnItems?: ReturnItemOrderByRelationAggregateInput
@@ -42378,6 +43896,8 @@ export namespace Prisma {
     costPrice?: DecimalFilter<"OrderItem"> | Decimal | DecimalJsLike | number | string
     instructions?: StringNullableFilter<"OrderItem"> | string | null
     quantity?: IntFilter<"OrderItem"> | number
+    batchNumber?: StringNullableFilter<"OrderItem"> | string | null
+    batchExpiry?: DateTimeNullableFilter<"OrderItem"> | Date | string | null
     order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
     returnItems?: ReturnItemListRelationFilter
@@ -42392,6 +43912,8 @@ export namespace Prisma {
     costPrice?: SortOrder
     instructions?: SortOrderInput | SortOrder
     quantity?: SortOrder
+    batchNumber?: SortOrderInput | SortOrder
+    batchExpiry?: SortOrderInput | SortOrder
     _count?: OrderItemCountOrderByAggregateInput
     _avg?: OrderItemAvgOrderByAggregateInput
     _max?: OrderItemMaxOrderByAggregateInput
@@ -42411,6 +43933,8 @@ export namespace Prisma {
     costPrice?: DecimalWithAggregatesFilter<"OrderItem"> | Decimal | DecimalJsLike | number | string
     instructions?: StringNullableWithAggregatesFilter<"OrderItem"> | string | null
     quantity?: IntWithAggregatesFilter<"OrderItem"> | number
+    batchNumber?: StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+    batchExpiry?: DateTimeNullableWithAggregatesFilter<"OrderItem"> | Date | string | null
   }
 
   export type ReviewWhereInput = {
@@ -43761,6 +45285,86 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"CreditTransaction"> | Date | string
   }
 
+  export type LoyaltyTransactionWhereInput = {
+    AND?: LoyaltyTransactionWhereInput | LoyaltyTransactionWhereInput[]
+    OR?: LoyaltyTransactionWhereInput[]
+    NOT?: LoyaltyTransactionWhereInput | LoyaltyTransactionWhereInput[]
+    id?: StringFilter<"LoyaltyTransaction"> | string
+    userId?: StringFilter<"LoyaltyTransaction"> | string
+    type?: EnumLoyaltyTransactionTypeFilter<"LoyaltyTransaction"> | $Enums.LoyaltyTransactionType
+    points?: IntFilter<"LoyaltyTransaction"> | number
+    balanceAfter?: IntFilter<"LoyaltyTransaction"> | number
+    reference?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    note?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    createdById?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    createdAt?: DateTimeFilter<"LoyaltyTransaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type LoyaltyTransactionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    points?: SortOrder
+    balanceAfter?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+  }
+
+  export type LoyaltyTransactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LoyaltyTransactionWhereInput | LoyaltyTransactionWhereInput[]
+    OR?: LoyaltyTransactionWhereInput[]
+    NOT?: LoyaltyTransactionWhereInput | LoyaltyTransactionWhereInput[]
+    userId?: StringFilter<"LoyaltyTransaction"> | string
+    type?: EnumLoyaltyTransactionTypeFilter<"LoyaltyTransaction"> | $Enums.LoyaltyTransactionType
+    points?: IntFilter<"LoyaltyTransaction"> | number
+    balanceAfter?: IntFilter<"LoyaltyTransaction"> | number
+    reference?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    note?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    createdById?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    createdAt?: DateTimeFilter<"LoyaltyTransaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type LoyaltyTransactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    points?: SortOrder
+    balanceAfter?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: LoyaltyTransactionCountOrderByAggregateInput
+    _avg?: LoyaltyTransactionAvgOrderByAggregateInput
+    _max?: LoyaltyTransactionMaxOrderByAggregateInput
+    _min?: LoyaltyTransactionMinOrderByAggregateInput
+    _sum?: LoyaltyTransactionSumOrderByAggregateInput
+  }
+
+  export type LoyaltyTransactionScalarWhereWithAggregatesInput = {
+    AND?: LoyaltyTransactionScalarWhereWithAggregatesInput | LoyaltyTransactionScalarWhereWithAggregatesInput[]
+    OR?: LoyaltyTransactionScalarWhereWithAggregatesInput[]
+    NOT?: LoyaltyTransactionScalarWhereWithAggregatesInput | LoyaltyTransactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LoyaltyTransaction"> | string
+    userId?: StringWithAggregatesFilter<"LoyaltyTransaction"> | string
+    type?: EnumLoyaltyTransactionTypeWithAggregatesFilter<"LoyaltyTransaction"> | $Enums.LoyaltyTransactionType
+    points?: IntWithAggregatesFilter<"LoyaltyTransaction"> | number
+    balanceAfter?: IntWithAggregatesFilter<"LoyaltyTransaction"> | number
+    reference?: StringNullableWithAggregatesFilter<"LoyaltyTransaction"> | string | null
+    note?: StringNullableWithAggregatesFilter<"LoyaltyTransaction"> | string | null
+    createdById?: StringNullableWithAggregatesFilter<"LoyaltyTransaction"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"LoyaltyTransaction"> | Date | string
+  }
+
   export type ExchangeItemWhereInput = {
     AND?: ExchangeItemWhereInput | ExchangeItemWhereInput[]
     OR?: ExchangeItemWhereInput[]
@@ -43899,6 +45503,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -43909,6 +45514,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -43927,6 +45534,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -43937,6 +45545,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -43955,6 +45565,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -43965,6 +45576,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -43983,6 +45596,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -43993,6 +45607,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -44011,6 +45627,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
   }
 
   export type UserUpdateManyMutationInput = {
@@ -44024,6 +45641,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -44037,6 +45655,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
   }
 
   export type AddressCreateInput = {
@@ -44794,6 +46413,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -44827,6 +46449,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -44854,6 +46479,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44887,6 +46515,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44917,6 +46548,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -44940,6 +46574,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44964,6 +46601,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44979,6 +46619,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
     order: OrderCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutOrderItemsInput
     returnItems?: ReturnItemCreateNestedManyWithoutOrderItemInput
@@ -44993,6 +46635,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
     returnItems?: ReturnItemUncheckedCreateNestedManyWithoutOrderItemInput
   }
 
@@ -45003,6 +46647,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: OrderUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutOrderItemsNestedInput
     returnItems?: ReturnItemUpdateManyWithoutOrderItemNestedInput
@@ -45017,6 +46663,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnItems?: ReturnItemUncheckedUpdateManyWithoutOrderItemNestedInput
   }
 
@@ -45029,6 +46677,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
   }
 
   export type OrderItemUpdateManyMutationInput = {
@@ -45038,6 +46688,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type OrderItemUncheckedUpdateManyInput = {
@@ -45049,6 +46701,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ReviewCreateInput = {
@@ -46436,6 +48090,88 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LoyaltyTransactionCreateInput = {
+    id?: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutLoyaltyTransactionsInput
+    createdBy?: UserCreateNestedOneWithoutLoyaltyAdjustmentsInput
+  }
+
+  export type LoyaltyTransactionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LoyaltyTransactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutLoyaltyTransactionsNestedInput
+    createdBy?: UserUpdateOneWithoutLoyaltyAdjustmentsNestedInput
+  }
+
+  export type LoyaltyTransactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoyaltyTransactionCreateManyInput = {
+    id?: string
+    userId: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LoyaltyTransactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoyaltyTransactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ExchangeItemCreateInput = {
     id?: string
     name: string
@@ -46637,6 +48373,17 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type AddressListRelationFilter = {
     every?: AddressWhereInput
     some?: AddressWhereInput
@@ -46688,6 +48435,12 @@ export namespace Prisma {
     every?: CreditTransactionWhereInput
     some?: CreditTransactionWhereInput
     none?: CreditTransactionWhereInput
+  }
+
+  export type LoyaltyTransactionListRelationFilter = {
+    every?: LoyaltyTransactionWhereInput
+    some?: LoyaltyTransactionWhereInput
+    none?: LoyaltyTransactionWhereInput
   }
 
   export type ShiftListRelationFilter = {
@@ -46745,6 +48498,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type LoyaltyTransactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ShiftOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -46768,10 +48525,12 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     creditBalance?: SortOrder
+    loyaltyPoints?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
     creditBalance?: SortOrder
+    loyaltyPoints?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -46785,6 +48544,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     creditBalance?: SortOrder
+    loyaltyPoints?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -46798,10 +48558,12 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     creditBalance?: SortOrder
+    loyaltyPoints?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
     creditBalance?: SortOrder
+    loyaltyPoints?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -46894,6 +48656,22 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
@@ -46952,17 +48730,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type CategoryNullableScalarRelationFilter = {
@@ -47029,22 +48796,6 @@ export namespace Prisma {
 
   export type CategorySumOrderByAggregateInput = {
     sortOrder?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type BrandCountOrderByAggregateInput = {
@@ -47522,6 +49273,9 @@ export namespace Prisma {
     notes?: SortOrder
     cancelReason?: SortOrder
     creditUsed?: SortOrder
+    pointsRedeemed?: SortOrder
+    pointsDiscount?: SortOrder
+    pointsEarned?: SortOrder
     shiftId?: SortOrder
     customerName?: SortOrder
     customerPhone?: SortOrder
@@ -47537,6 +49291,9 @@ export namespace Prisma {
     shipping?: SortOrder
     total?: SortOrder
     creditUsed?: SortOrder
+    pointsRedeemed?: SortOrder
+    pointsDiscount?: SortOrder
+    pointsEarned?: SortOrder
   }
 
   export type OrderMaxOrderByAggregateInput = {
@@ -47557,6 +49314,9 @@ export namespace Prisma {
     notes?: SortOrder
     cancelReason?: SortOrder
     creditUsed?: SortOrder
+    pointsRedeemed?: SortOrder
+    pointsDiscount?: SortOrder
+    pointsEarned?: SortOrder
     shiftId?: SortOrder
     customerName?: SortOrder
     customerPhone?: SortOrder
@@ -47583,6 +49343,9 @@ export namespace Prisma {
     notes?: SortOrder
     cancelReason?: SortOrder
     creditUsed?: SortOrder
+    pointsRedeemed?: SortOrder
+    pointsDiscount?: SortOrder
+    pointsEarned?: SortOrder
     shiftId?: SortOrder
     customerName?: SortOrder
     customerPhone?: SortOrder
@@ -47598,6 +49361,9 @@ export namespace Prisma {
     shipping?: SortOrder
     total?: SortOrder
     creditUsed?: SortOrder
+    pointsRedeemed?: SortOrder
+    pointsDiscount?: SortOrder
+    pointsEarned?: SortOrder
   }
 
   export type EnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -47644,6 +49410,8 @@ export namespace Prisma {
     costPrice?: SortOrder
     instructions?: SortOrder
     quantity?: SortOrder
+    batchNumber?: SortOrder
+    batchExpiry?: SortOrder
   }
 
   export type OrderItemAvgOrderByAggregateInput = {
@@ -47661,6 +49429,8 @@ export namespace Prisma {
     costPrice?: SortOrder
     instructions?: SortOrder
     quantity?: SortOrder
+    batchNumber?: SortOrder
+    batchExpiry?: SortOrder
   }
 
   export type OrderItemMinOrderByAggregateInput = {
@@ -47672,6 +49442,8 @@ export namespace Prisma {
     costPrice?: SortOrder
     instructions?: SortOrder
     quantity?: SortOrder
+    batchNumber?: SortOrder
+    batchExpiry?: SortOrder
   }
 
   export type OrderItemSumOrderByAggregateInput = {
@@ -48642,6 +50414,69 @@ export namespace Prisma {
     _max?: NestedEnumCreditTransactionTypeFilter<$PrismaModel>
   }
 
+  export type EnumLoyaltyTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.LoyaltyTransactionType | EnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumLoyaltyTransactionTypeFilter<$PrismaModel> | $Enums.LoyaltyTransactionType
+  }
+
+  export type LoyaltyTransactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    points?: SortOrder
+    balanceAfter?: SortOrder
+    reference?: SortOrder
+    note?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LoyaltyTransactionAvgOrderByAggregateInput = {
+    points?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type LoyaltyTransactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    points?: SortOrder
+    balanceAfter?: SortOrder
+    reference?: SortOrder
+    note?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LoyaltyTransactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    points?: SortOrder
+    balanceAfter?: SortOrder
+    reference?: SortOrder
+    note?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LoyaltyTransactionSumOrderByAggregateInput = {
+    points?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type EnumLoyaltyTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LoyaltyTransactionType | EnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumLoyaltyTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.LoyaltyTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLoyaltyTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumLoyaltyTransactionTypeFilter<$PrismaModel>
+  }
+
   export type ExchangeItemCountOrderByAggregateInput = {
     id?: SortOrder
     returnId?: SortOrder
@@ -48778,6 +50613,20 @@ export namespace Prisma {
     connect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
   }
 
+  export type LoyaltyTransactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutUserInput, LoyaltyTransactionUncheckedCreateWithoutUserInput> | LoyaltyTransactionCreateWithoutUserInput[] | LoyaltyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutUserInput | LoyaltyTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: LoyaltyTransactionCreateManyUserInputEnvelope
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+  }
+
+  export type LoyaltyTransactionCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutCreatedByInput, LoyaltyTransactionUncheckedCreateWithoutCreatedByInput> | LoyaltyTransactionCreateWithoutCreatedByInput[] | LoyaltyTransactionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutCreatedByInput | LoyaltyTransactionCreateOrConnectWithoutCreatedByInput[]
+    createMany?: LoyaltyTransactionCreateManyCreatedByInputEnvelope
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+  }
+
   export type ShiftCreateNestedManyWithoutOpenedByInput = {
     create?: XOR<ShiftCreateWithoutOpenedByInput, ShiftUncheckedCreateWithoutOpenedByInput> | ShiftCreateWithoutOpenedByInput[] | ShiftUncheckedCreateWithoutOpenedByInput[]
     connectOrCreate?: ShiftCreateOrConnectWithoutOpenedByInput | ShiftCreateOrConnectWithoutOpenedByInput[]
@@ -48882,6 +50731,20 @@ export namespace Prisma {
     connect?: CreditTransactionWhereUniqueInput | CreditTransactionWhereUniqueInput[]
   }
 
+  export type LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutUserInput, LoyaltyTransactionUncheckedCreateWithoutUserInput> | LoyaltyTransactionCreateWithoutUserInput[] | LoyaltyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutUserInput | LoyaltyTransactionCreateOrConnectWithoutUserInput[]
+    createMany?: LoyaltyTransactionCreateManyUserInputEnvelope
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+  }
+
+  export type LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutCreatedByInput, LoyaltyTransactionUncheckedCreateWithoutCreatedByInput> | LoyaltyTransactionCreateWithoutCreatedByInput[] | LoyaltyTransactionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutCreatedByInput | LoyaltyTransactionCreateOrConnectWithoutCreatedByInput[]
+    createMany?: LoyaltyTransactionCreateManyCreatedByInputEnvelope
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+  }
+
   export type ShiftUncheckedCreateNestedManyWithoutOpenedByInput = {
     create?: XOR<ShiftCreateWithoutOpenedByInput, ShiftUncheckedCreateWithoutOpenedByInput> | ShiftCreateWithoutOpenedByInput[] | ShiftUncheckedCreateWithoutOpenedByInput[]
     connectOrCreate?: ShiftCreateOrConnectWithoutOpenedByInput | ShiftCreateOrConnectWithoutOpenedByInput[]
@@ -48943,6 +50806,14 @@ export namespace Prisma {
     decrement?: Decimal | DecimalJsLike | number | string
     multiply?: Decimal | DecimalJsLike | number | string
     divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type AddressUpdateManyWithoutUserNestedInput = {
@@ -49079,6 +50950,34 @@ export namespace Prisma {
     update?: CreditTransactionUpdateWithWhereUniqueWithoutCreatedByInput | CreditTransactionUpdateWithWhereUniqueWithoutCreatedByInput[]
     updateMany?: CreditTransactionUpdateManyWithWhereWithoutCreatedByInput | CreditTransactionUpdateManyWithWhereWithoutCreatedByInput[]
     deleteMany?: CreditTransactionScalarWhereInput | CreditTransactionScalarWhereInput[]
+  }
+
+  export type LoyaltyTransactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutUserInput, LoyaltyTransactionUncheckedCreateWithoutUserInput> | LoyaltyTransactionCreateWithoutUserInput[] | LoyaltyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutUserInput | LoyaltyTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: LoyaltyTransactionUpsertWithWhereUniqueWithoutUserInput | LoyaltyTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: LoyaltyTransactionCreateManyUserInputEnvelope
+    set?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    disconnect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    delete?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    update?: LoyaltyTransactionUpdateWithWhereUniqueWithoutUserInput | LoyaltyTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: LoyaltyTransactionUpdateManyWithWhereWithoutUserInput | LoyaltyTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: LoyaltyTransactionScalarWhereInput | LoyaltyTransactionScalarWhereInput[]
+  }
+
+  export type LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutCreatedByInput, LoyaltyTransactionUncheckedCreateWithoutCreatedByInput> | LoyaltyTransactionCreateWithoutCreatedByInput[] | LoyaltyTransactionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutCreatedByInput | LoyaltyTransactionCreateOrConnectWithoutCreatedByInput[]
+    upsert?: LoyaltyTransactionUpsertWithWhereUniqueWithoutCreatedByInput | LoyaltyTransactionUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: LoyaltyTransactionCreateManyCreatedByInputEnvelope
+    set?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    disconnect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    delete?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    update?: LoyaltyTransactionUpdateWithWhereUniqueWithoutCreatedByInput | LoyaltyTransactionUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: LoyaltyTransactionUpdateManyWithWhereWithoutCreatedByInput | LoyaltyTransactionUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: LoyaltyTransactionScalarWhereInput | LoyaltyTransactionScalarWhereInput[]
   }
 
   export type ShiftUpdateManyWithoutOpenedByNestedInput = {
@@ -49287,6 +51186,34 @@ export namespace Prisma {
     deleteMany?: CreditTransactionScalarWhereInput | CreditTransactionScalarWhereInput[]
   }
 
+  export type LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutUserInput, LoyaltyTransactionUncheckedCreateWithoutUserInput> | LoyaltyTransactionCreateWithoutUserInput[] | LoyaltyTransactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutUserInput | LoyaltyTransactionCreateOrConnectWithoutUserInput[]
+    upsert?: LoyaltyTransactionUpsertWithWhereUniqueWithoutUserInput | LoyaltyTransactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: LoyaltyTransactionCreateManyUserInputEnvelope
+    set?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    disconnect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    delete?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    update?: LoyaltyTransactionUpdateWithWhereUniqueWithoutUserInput | LoyaltyTransactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: LoyaltyTransactionUpdateManyWithWhereWithoutUserInput | LoyaltyTransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: LoyaltyTransactionScalarWhereInput | LoyaltyTransactionScalarWhereInput[]
+  }
+
+  export type LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<LoyaltyTransactionCreateWithoutCreatedByInput, LoyaltyTransactionUncheckedCreateWithoutCreatedByInput> | LoyaltyTransactionCreateWithoutCreatedByInput[] | LoyaltyTransactionUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: LoyaltyTransactionCreateOrConnectWithoutCreatedByInput | LoyaltyTransactionCreateOrConnectWithoutCreatedByInput[]
+    upsert?: LoyaltyTransactionUpsertWithWhereUniqueWithoutCreatedByInput | LoyaltyTransactionUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: LoyaltyTransactionCreateManyCreatedByInputEnvelope
+    set?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    disconnect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    delete?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    connect?: LoyaltyTransactionWhereUniqueInput | LoyaltyTransactionWhereUniqueInput[]
+    update?: LoyaltyTransactionUpdateWithWhereUniqueWithoutCreatedByInput | LoyaltyTransactionUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: LoyaltyTransactionUpdateManyWithWhereWithoutCreatedByInput | LoyaltyTransactionUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: LoyaltyTransactionScalarWhereInput | LoyaltyTransactionScalarWhereInput[]
+  }
+
   export type ShiftUncheckedUpdateManyWithoutOpenedByNestedInput = {
     create?: XOR<ShiftCreateWithoutOpenedByInput, ShiftUncheckedCreateWithoutOpenedByInput> | ShiftCreateWithoutOpenedByInput[] | ShiftUncheckedCreateWithoutOpenedByInput[]
     connectOrCreate?: ShiftCreateOrConnectWithoutOpenedByInput | ShiftCreateOrConnectWithoutOpenedByInput[]
@@ -49449,14 +51376,6 @@ export namespace Prisma {
     connectOrCreate?: ProductCreateOrConnectWithoutCategoryInput | ProductCreateOrConnectWithoutCategoryInput[]
     createMany?: ProductCreateManyCategoryInputEnvelope
     connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type CategoryUpdateOneWithoutChildrenNestedInput = {
@@ -51780,6 +53699,40 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreditAdjustmentsInput, UserUpdateWithoutCreditAdjustmentsInput>, UserUncheckedUpdateWithoutCreditAdjustmentsInput>
   }
 
+  export type UserCreateNestedOneWithoutLoyaltyTransactionsInput = {
+    create?: XOR<UserCreateWithoutLoyaltyTransactionsInput, UserUncheckedCreateWithoutLoyaltyTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLoyaltyTransactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutLoyaltyAdjustmentsInput = {
+    create?: XOR<UserCreateWithoutLoyaltyAdjustmentsInput, UserUncheckedCreateWithoutLoyaltyAdjustmentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLoyaltyAdjustmentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumLoyaltyTransactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.LoyaltyTransactionType
+  }
+
+  export type UserUpdateOneRequiredWithoutLoyaltyTransactionsNestedInput = {
+    create?: XOR<UserCreateWithoutLoyaltyTransactionsInput, UserUncheckedCreateWithoutLoyaltyTransactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLoyaltyTransactionsInput
+    upsert?: UserUpsertWithoutLoyaltyTransactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLoyaltyTransactionsInput, UserUpdateWithoutLoyaltyTransactionsInput>, UserUncheckedUpdateWithoutLoyaltyTransactionsInput>
+  }
+
+  export type UserUpdateOneWithoutLoyaltyAdjustmentsNestedInput = {
+    create?: XOR<UserCreateWithoutLoyaltyAdjustmentsInput, UserUncheckedCreateWithoutLoyaltyAdjustmentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLoyaltyAdjustmentsInput
+    upsert?: UserUpsertWithoutLoyaltyAdjustmentsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLoyaltyAdjustmentsInput, UserUpdateWithoutLoyaltyAdjustmentsInput>, UserUncheckedUpdateWithoutLoyaltyAdjustmentsInput>
+  }
+
   export type ReturnCreateNestedOneWithoutExchangeItemsInput = {
     create?: XOR<ReturnCreateWithoutExchangeItemsInput, ReturnUncheckedCreateWithoutExchangeItemsInput>
     connectOrCreate?: ReturnCreateOrConnectWithoutExchangeItemsInput
@@ -51876,6 +53829,17 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -51891,17 +53855,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -51986,19 +53939,6 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -52024,6 +53964,19 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -52283,6 +54236,23 @@ export namespace Prisma {
     _max?: NestedEnumCreditTransactionTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumLoyaltyTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.LoyaltyTransactionType | EnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumLoyaltyTransactionTypeFilter<$PrismaModel> | $Enums.LoyaltyTransactionType
+  }
+
+  export type NestedEnumLoyaltyTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LoyaltyTransactionType | EnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LoyaltyTransactionType[] | ListEnumLoyaltyTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumLoyaltyTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.LoyaltyTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLoyaltyTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumLoyaltyTransactionTypeFilter<$PrismaModel>
+  }
+
   export type AddressCreateWithoutUserInput = {
     id?: string
     label?: string | null
@@ -52336,6 +54306,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -52367,6 +54340,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -52646,6 +54622,70 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LoyaltyTransactionCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdAt?: Date | string
+    createdBy?: UserCreateNestedOneWithoutLoyaltyAdjustmentsInput
+  }
+
+  export type LoyaltyTransactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LoyaltyTransactionCreateOrConnectWithoutUserInput = {
+    where: LoyaltyTransactionWhereUniqueInput
+    create: XOR<LoyaltyTransactionCreateWithoutUserInput, LoyaltyTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type LoyaltyTransactionCreateManyUserInputEnvelope = {
+    data: LoyaltyTransactionCreateManyUserInput | LoyaltyTransactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LoyaltyTransactionCreateWithoutCreatedByInput = {
+    id?: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutLoyaltyTransactionsInput
+  }
+
+  export type LoyaltyTransactionUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    userId: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LoyaltyTransactionCreateOrConnectWithoutCreatedByInput = {
+    where: LoyaltyTransactionWhereUniqueInput
+    create: XOR<LoyaltyTransactionCreateWithoutCreatedByInput, LoyaltyTransactionUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type LoyaltyTransactionCreateManyCreatedByInputEnvelope = {
+    data: LoyaltyTransactionCreateManyCreatedByInput | LoyaltyTransactionCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ShiftCreateWithoutOpenedByInput = {
     id?: string
     shiftNumber: string
@@ -52902,6 +54942,9 @@ export namespace Prisma {
     notes?: StringNullableFilter<"Order"> | string | null
     cancelReason?: StringNullableFilter<"Order"> | string | null
     creditUsed?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFilter<"Order"> | number
+    pointsDiscount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFilter<"Order"> | number
     shiftId?: StringNullableFilter<"Order"> | string | null
     customerName?: StringNullableFilter<"Order"> | string | null
     customerPhone?: StringNullableFilter<"Order"> | string | null
@@ -53138,6 +55181,53 @@ export namespace Prisma {
     data: XOR<CreditTransactionUpdateManyMutationInput, CreditTransactionUncheckedUpdateManyWithoutCreatedByInput>
   }
 
+  export type LoyaltyTransactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: LoyaltyTransactionWhereUniqueInput
+    update: XOR<LoyaltyTransactionUpdateWithoutUserInput, LoyaltyTransactionUncheckedUpdateWithoutUserInput>
+    create: XOR<LoyaltyTransactionCreateWithoutUserInput, LoyaltyTransactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type LoyaltyTransactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: LoyaltyTransactionWhereUniqueInput
+    data: XOR<LoyaltyTransactionUpdateWithoutUserInput, LoyaltyTransactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type LoyaltyTransactionUpdateManyWithWhereWithoutUserInput = {
+    where: LoyaltyTransactionScalarWhereInput
+    data: XOR<LoyaltyTransactionUpdateManyMutationInput, LoyaltyTransactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type LoyaltyTransactionScalarWhereInput = {
+    AND?: LoyaltyTransactionScalarWhereInput | LoyaltyTransactionScalarWhereInput[]
+    OR?: LoyaltyTransactionScalarWhereInput[]
+    NOT?: LoyaltyTransactionScalarWhereInput | LoyaltyTransactionScalarWhereInput[]
+    id?: StringFilter<"LoyaltyTransaction"> | string
+    userId?: StringFilter<"LoyaltyTransaction"> | string
+    type?: EnumLoyaltyTransactionTypeFilter<"LoyaltyTransaction"> | $Enums.LoyaltyTransactionType
+    points?: IntFilter<"LoyaltyTransaction"> | number
+    balanceAfter?: IntFilter<"LoyaltyTransaction"> | number
+    reference?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    note?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    createdById?: StringNullableFilter<"LoyaltyTransaction"> | string | null
+    createdAt?: DateTimeFilter<"LoyaltyTransaction"> | Date | string
+  }
+
+  export type LoyaltyTransactionUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: LoyaltyTransactionWhereUniqueInput
+    update: XOR<LoyaltyTransactionUpdateWithoutCreatedByInput, LoyaltyTransactionUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<LoyaltyTransactionCreateWithoutCreatedByInput, LoyaltyTransactionUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type LoyaltyTransactionUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: LoyaltyTransactionWhereUniqueInput
+    data: XOR<LoyaltyTransactionUpdateWithoutCreatedByInput, LoyaltyTransactionUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type LoyaltyTransactionUpdateManyWithWhereWithoutCreatedByInput = {
+    where: LoyaltyTransactionScalarWhereInput
+    data: XOR<LoyaltyTransactionUpdateManyMutationInput, LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
   export type ShiftUpsertWithWhereUniqueWithoutOpenedByInput = {
     where: ShiftWhereUniqueInput
     update: XOR<ShiftUpdateWithoutOpenedByInput, ShiftUncheckedUpdateWithoutOpenedByInput>
@@ -53276,6 +55366,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
@@ -53285,6 +55376,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -53303,6 +55396,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
@@ -53312,6 +55406,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -53339,6 +55435,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -53370,6 +55469,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -53414,6 +55516,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
@@ -53423,6 +55526,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -53441,6 +55546,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
@@ -53450,6 +55556,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -53953,6 +56061,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
     order: OrderCreateNestedOneWithoutItemsInput
     returnItems?: ReturnItemCreateNestedManyWithoutOrderItemInput
   }
@@ -53965,6 +56075,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
     returnItems?: ReturnItemUncheckedCreateNestedManyWithoutOrderItemInput
   }
 
@@ -54328,6 +56440,8 @@ export namespace Prisma {
     costPrice?: DecimalFilter<"OrderItem"> | Decimal | DecimalJsLike | number | string
     instructions?: StringNullableFilter<"OrderItem"> | string | null
     quantity?: IntFilter<"OrderItem"> | number
+    batchNumber?: StringNullableFilter<"OrderItem"> | string | null
+    batchExpiry?: DateTimeNullableFilter<"OrderItem"> | Date | string | null
   }
 
   export type WishlistUpsertWithWhereUniqueWithoutProductInput = {
@@ -54545,6 +56659,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -54554,6 +56669,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -54572,6 +56689,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -54581,6 +56699,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -54637,6 +56757,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -54646,6 +56767,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -54664,6 +56787,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -54673,6 +56797,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -54923,6 +57049,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -54932,6 +57059,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -54950,6 +57079,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -54959,6 +57089,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -55078,6 +57210,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -55087,6 +57220,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -55105,6 +57240,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -55114,6 +57250,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -55223,6 +57361,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
@@ -55232,6 +57371,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -55250,6 +57391,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
@@ -55259,6 +57401,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -55282,6 +57426,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -55292,6 +57437,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -55309,6 +57456,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -55319,6 +57467,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -55345,6 +57495,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -55376,6 +57529,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -55460,6 +57616,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
@@ -55469,6 +57626,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -55487,6 +57646,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
@@ -55496,6 +57656,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -55525,6 +57687,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -55535,6 +57698,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -55552,6 +57717,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -55562,6 +57728,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -55611,6 +57779,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
@@ -55620,6 +57789,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -55638,6 +57809,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
@@ -55647,6 +57819,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -55816,6 +57990,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
     product: ProductCreateNestedOneWithoutOrderItemsInput
     returnItems?: ReturnItemCreateNestedManyWithoutOrderItemInput
   }
@@ -55828,6 +58004,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
     returnItems?: ReturnItemUncheckedCreateNestedManyWithoutOrderItemInput
   }
 
@@ -55966,6 +58144,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
@@ -55975,6 +58154,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -55993,6 +58174,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
@@ -56002,6 +58184,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -56287,6 +58471,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -56319,6 +58506,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -56474,6 +58664,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56506,6 +58699,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -56720,6 +58916,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -56729,6 +58926,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -56747,6 +58946,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -56756,6 +58956,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -56881,6 +59083,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -56890,6 +59093,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -56908,6 +59113,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -56917,6 +59123,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -56963,6 +59171,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -56995,6 +59206,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -58122,6 +60336,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -58131,6 +60346,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -58149,6 +60366,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -58158,6 +60376,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -58265,6 +60485,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -58297,6 +60520,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -58361,6 +60587,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -58370,6 +60597,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -58388,6 +60617,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -58397,6 +60627,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -58522,6 +60754,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58554,6 +60789,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -58848,6 +61086,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -58880,6 +61121,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -58950,6 +61194,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -58959,6 +61204,8 @@ export namespace Prisma {
     vouchers?: VoucherCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -58977,6 +61224,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -58986,6 +61234,8 @@ export namespace Prisma {
     vouchers?: VoucherUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -59078,6 +61328,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59110,6 +61363,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -59192,6 +61448,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -59201,6 +61458,8 @@ export namespace Prisma {
     vouchers?: VoucherUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -59219,6 +61478,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -59228,6 +61488,8 @@ export namespace Prisma {
     vouchers?: VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -59311,6 +61573,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
     order: OrderCreateNestedOneWithoutItemsInput
     product: ProductCreateNestedOneWithoutOrderItemsInput
   }
@@ -59324,6 +61588,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
   }
 
   export type OrderItemCreateOrConnectWithoutReturnItemsInput = {
@@ -59477,6 +61743,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: OrderUpdateOneRequiredWithoutItemsNestedInput
     product?: ProductUpdateOneRequiredWithoutOrderItemsNestedInput
   }
@@ -59490,6 +61758,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductUpsertWithoutReturnItemsInput = {
@@ -59722,6 +61992,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -59732,6 +62003,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     uploadedPrescriptions?: PrescriptionCreateNestedManyWithoutUploadedByInput
@@ -59749,6 +62022,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -59759,6 +62033,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     uploadedPrescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUploadedByInput
@@ -59932,6 +62208,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -59942,6 +62219,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     uploadedPrescriptions?: PrescriptionUpdateManyWithoutUploadedByNestedInput
@@ -59959,6 +62238,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -59969,6 +62249,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     uploadedPrescriptions?: PrescriptionUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -60297,6 +62579,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -60307,6 +62590,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
     uploadedPrescriptions?: PrescriptionCreateNestedManyWithoutUploadedByInput
@@ -60324,6 +62609,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -60334,6 +62620,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
     uploadedPrescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUploadedByInput
@@ -60356,6 +62644,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -60366,6 +62655,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
     uploadedPrescriptions?: PrescriptionCreateNestedManyWithoutUploadedByInput
@@ -60383,6 +62674,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -60393,6 +62685,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
     uploadedPrescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUploadedByInput
@@ -60419,6 +62713,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -60451,6 +62748,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     locationId?: string | null
@@ -60543,6 +62843,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -60553,6 +62854,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
     uploadedPrescriptions?: PrescriptionUpdateManyWithoutUploadedByNestedInput
@@ -60570,6 +62873,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -60580,6 +62884,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
     uploadedPrescriptions?: PrescriptionUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -60608,6 +62914,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -60618,6 +62925,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
     uploadedPrescriptions?: PrescriptionUpdateManyWithoutUploadedByNestedInput
@@ -60635,6 +62944,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -60645,6 +62955,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
     uploadedPrescriptions?: PrescriptionUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -60763,6 +63075,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     createdAt?: Date | string
@@ -60795,6 +63110,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -60822,6 +63140,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -60832,6 +63151,8 @@ export namespace Prisma {
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -60849,6 +63170,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -60859,6 +63181,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -60941,6 +63265,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -60973,6 +63300,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -61006,6 +63336,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -61016,6 +63347,8 @@ export namespace Prisma {
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -61033,6 +63366,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -61043,6 +63377,8 @@ export namespace Prisma {
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -61060,6 +63396,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -61069,6 +63406,8 @@ export namespace Prisma {
     vouchers?: VoucherCreateNestedManyWithoutCreatedByInput
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -61087,6 +63426,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -61096,6 +63436,8 @@ export namespace Prisma {
     vouchers?: VoucherUncheckedCreateNestedManyWithoutCreatedByInput
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -61119,6 +63461,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
@@ -61128,6 +63471,8 @@ export namespace Prisma {
     vouchers?: VoucherCreateNestedManyWithoutCreatedByInput
     returns?: ReturnCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
@@ -61146,6 +63491,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
     addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
     prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
@@ -61155,6 +63501,8 @@ export namespace Prisma {
     vouchers?: VoucherUncheckedCreateNestedManyWithoutCreatedByInput
     returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
     shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
     shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
     stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -61189,6 +63537,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -61198,6 +63547,8 @@ export namespace Prisma {
     vouchers?: VoucherUpdateManyWithoutCreatedByNestedInput
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -61216,6 +63567,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -61225,6 +63577,8 @@ export namespace Prisma {
     vouchers?: VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -61254,6 +63608,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
@@ -61263,6 +63618,8 @@ export namespace Prisma {
     vouchers?: VoucherUpdateManyWithoutCreatedByNestedInput
     returns?: ReturnUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
     shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -61281,6 +63638,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
     addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
     prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
@@ -61290,6 +63648,280 @@ export namespace Prisma {
     vouchers?: VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
     returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
+    shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
+    stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+    uploadedPrescriptions?: PrescriptionUncheckedUpdateManyWithoutUploadedByNestedInput
+    couponRedemptions?: CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutLoyaltyTransactionsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    name: string
+    phone?: string | null
+    role?: $Enums.Role
+    emailVerified?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
+    addresses?: AddressCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
+    reviews?: ReviewCreateNestedManyWithoutUserInput
+    wishlist?: WishlistCreateNestedManyWithoutUserInput
+    cart?: CartCreateNestedOneWithoutUserInput
+    vouchers?: VoucherCreateNestedManyWithoutCreatedByInput
+    returns?: ReturnCreateNestedManyWithoutCreatedByInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyAdjustments?: LoyaltyTransactionCreateNestedManyWithoutCreatedByInput
+    shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
+    shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
+    stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
+    uploadedPrescriptions?: PrescriptionCreateNestedManyWithoutUploadedByInput
+    couponRedemptions?: CouponRedemptionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutLoyaltyTransactionsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    name: string
+    phone?: string | null
+    role?: $Enums.Role
+    emailVerified?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
+    addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
+    wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
+    cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    vouchers?: VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+    returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
+    shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
+    stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+    uploadedPrescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUploadedByInput
+    couponRedemptions?: CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutLoyaltyTransactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLoyaltyTransactionsInput, UserUncheckedCreateWithoutLoyaltyTransactionsInput>
+  }
+
+  export type UserCreateWithoutLoyaltyAdjustmentsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    name: string
+    phone?: string | null
+    role?: $Enums.Role
+    emailVerified?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
+    addresses?: AddressCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    prescriptions?: PrescriptionCreateNestedManyWithoutUserInput
+    reviews?: ReviewCreateNestedManyWithoutUserInput
+    wishlist?: WishlistCreateNestedManyWithoutUserInput
+    cart?: CartCreateNestedOneWithoutUserInput
+    vouchers?: VoucherCreateNestedManyWithoutCreatedByInput
+    returns?: ReturnCreateNestedManyWithoutCreatedByInput
+    creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
+    creditAdjustments?: CreditTransactionCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionCreateNestedManyWithoutUserInput
+    shiftsOpened?: ShiftCreateNestedManyWithoutOpenedByInput
+    shiftsClosed?: ShiftCreateNestedManyWithoutClosedByInput
+    stockMovements?: StockMovementCreateNestedManyWithoutCreatedByInput
+    uploadedPrescriptions?: PrescriptionCreateNestedManyWithoutUploadedByInput
+    couponRedemptions?: CouponRedemptionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutLoyaltyAdjustmentsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    name: string
+    phone?: string | null
+    role?: $Enums.Role
+    emailVerified?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creditBalance?: Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: number
+    addresses?: AddressUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    prescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUserInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
+    wishlist?: WishlistUncheckedCreateNestedManyWithoutUserInput
+    cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    vouchers?: VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+    returns?: ReturnUncheckedCreateNestedManyWithoutCreatedByInput
+    creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
+    creditAdjustments?: CreditTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedCreateNestedManyWithoutUserInput
+    shiftsOpened?: ShiftUncheckedCreateNestedManyWithoutOpenedByInput
+    shiftsClosed?: ShiftUncheckedCreateNestedManyWithoutClosedByInput
+    stockMovements?: StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+    uploadedPrescriptions?: PrescriptionUncheckedCreateNestedManyWithoutUploadedByInput
+    couponRedemptions?: CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutLoyaltyAdjustmentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLoyaltyAdjustmentsInput, UserUncheckedCreateWithoutLoyaltyAdjustmentsInput>
+  }
+
+  export type UserUpsertWithoutLoyaltyTransactionsInput = {
+    update: XOR<UserUpdateWithoutLoyaltyTransactionsInput, UserUncheckedUpdateWithoutLoyaltyTransactionsInput>
+    create: XOR<UserCreateWithoutLoyaltyTransactionsInput, UserUncheckedCreateWithoutLoyaltyTransactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutLoyaltyTransactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutLoyaltyTransactionsInput, UserUncheckedUpdateWithoutLoyaltyTransactionsInput>
+  }
+
+  export type UserUpdateWithoutLoyaltyTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
+    addresses?: AddressUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUpdateManyWithoutUserNestedInput
+    wishlist?: WishlistUpdateManyWithoutUserNestedInput
+    cart?: CartUpdateOneWithoutUserNestedInput
+    vouchers?: VoucherUpdateManyWithoutCreatedByNestedInput
+    returns?: ReturnUpdateManyWithoutCreatedByNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUpdateManyWithoutCreatedByNestedInput
+    shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
+    shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
+    stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
+    uploadedPrescriptions?: PrescriptionUpdateManyWithoutUploadedByNestedInput
+    couponRedemptions?: CouponRedemptionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLoyaltyTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
+    addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
+    wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
+    cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    vouchers?: VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+    returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyAdjustments?: LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
+    shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
+    stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+    uploadedPrescriptions?: PrescriptionUncheckedUpdateManyWithoutUploadedByNestedInput
+    couponRedemptions?: CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutLoyaltyAdjustmentsInput = {
+    update: XOR<UserUpdateWithoutLoyaltyAdjustmentsInput, UserUncheckedUpdateWithoutLoyaltyAdjustmentsInput>
+    create: XOR<UserCreateWithoutLoyaltyAdjustmentsInput, UserUncheckedCreateWithoutLoyaltyAdjustmentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutLoyaltyAdjustmentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutLoyaltyAdjustmentsInput, UserUncheckedUpdateWithoutLoyaltyAdjustmentsInput>
+  }
+
+  export type UserUpdateWithoutLoyaltyAdjustmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
+    addresses?: AddressUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    prescriptions?: PrescriptionUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUpdateManyWithoutUserNestedInput
+    wishlist?: WishlistUpdateManyWithoutUserNestedInput
+    cart?: CartUpdateOneWithoutUserNestedInput
+    vouchers?: VoucherUpdateManyWithoutCreatedByNestedInput
+    returns?: ReturnUpdateManyWithoutCreatedByNestedInput
+    creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
+    creditAdjustments?: CreditTransactionUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUpdateManyWithoutUserNestedInput
+    shiftsOpened?: ShiftUpdateManyWithoutOpenedByNestedInput
+    shiftsClosed?: ShiftUpdateManyWithoutClosedByNestedInput
+    stockMovements?: StockMovementUpdateManyWithoutCreatedByNestedInput
+    uploadedPrescriptions?: PrescriptionUpdateManyWithoutUploadedByNestedInput
+    couponRedemptions?: CouponRedemptionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLoyaltyAdjustmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creditBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loyaltyPoints?: IntFieldUpdateOperationsInput | number
+    addresses?: AddressUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    prescriptions?: PrescriptionUncheckedUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
+    wishlist?: WishlistUncheckedUpdateManyWithoutUserNestedInput
+    cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    vouchers?: VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+    returns?: ReturnUncheckedUpdateManyWithoutCreatedByNestedInput
+    creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
+    creditAdjustments?: CreditTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+    loyaltyTransactions?: LoyaltyTransactionUncheckedUpdateManyWithoutUserNestedInput
     shiftsOpened?: ShiftUncheckedUpdateManyWithoutOpenedByNestedInput
     shiftsClosed?: ShiftUncheckedUpdateManyWithoutClosedByNestedInput
     stockMovements?: StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -61583,6 +64215,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -61666,6 +64301,28 @@ export namespace Prisma {
     type: $Enums.CreditTransactionType
     amount: Decimal | DecimalJsLike | number | string
     balanceAfter: Decimal | DecimalJsLike | number | string
+    reference?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LoyaltyTransactionCreateManyUserInput = {
+    id?: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
+    reference?: string | null
+    note?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LoyaltyTransactionCreateManyCreatedByInput = {
+    id?: string
+    userId: string
+    type: $Enums.LoyaltyTransactionType
+    points: number
+    balanceAfter: number
     reference?: string | null
     note?: string | null
     createdAt?: Date | string
@@ -61791,6 +64448,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -61822,6 +64482,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -61851,6 +64514,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62109,6 +64775,72 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LoyaltyTransactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneWithoutLoyaltyAdjustmentsNestedInput
+  }
+
+  export type LoyaltyTransactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoyaltyTransactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoyaltyTransactionUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutLoyaltyTransactionsNestedInput
+  }
+
+  export type LoyaltyTransactionUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoyaltyTransactionUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    type?: EnumLoyaltyTransactionTypeFieldUpdateOperationsInput | $Enums.LoyaltyTransactionType
+    points?: IntFieldUpdateOperationsInput | number
+    balanceAfter?: IntFieldUpdateOperationsInput | number
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ShiftUpdateWithoutOpenedByInput = {
     id?: StringFieldUpdateOperationsInput | string
     shiftNumber?: StringFieldUpdateOperationsInput | string
@@ -62326,6 +65058,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -62349,6 +65084,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -62380,6 +65118,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62409,6 +65150,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62761,6 +65505,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
   }
 
   export type WishlistCreateManyProductInput = {
@@ -62888,6 +65634,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     order?: OrderUpdateOneRequiredWithoutItemsNestedInput
     returnItems?: ReturnItemUpdateManyWithoutOrderItemNestedInput
   }
@@ -62900,6 +65648,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnItems?: ReturnItemUncheckedUpdateManyWithoutOrderItemNestedInput
   }
 
@@ -62911,6 +65661,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type WishlistUpdateWithoutProductInput = {
@@ -63164,6 +65916,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -63201,6 +65956,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -63232,6 +65990,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63261,6 +66022,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63321,6 +66085,8 @@ export namespace Prisma {
     costPrice?: Decimal | DecimalJsLike | number | string
     instructions?: string | null
     quantity: number
+    batchNumber?: string | null
+    batchExpiry?: Date | string | null
   }
 
   export type ReturnCreateManyOrderInput = {
@@ -63352,6 +66118,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     product?: ProductUpdateOneRequiredWithoutOrderItemsNestedInput
     returnItems?: ReturnItemUpdateManyWithoutOrderItemNestedInput
   }
@@ -63364,6 +66132,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     returnItems?: ReturnItemUncheckedUpdateManyWithoutOrderItemNestedInput
   }
 
@@ -63375,6 +66145,8 @@ export namespace Prisma {
     costPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
+    batchNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    batchExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ReturnUpdateWithoutOrderInput = {
@@ -63508,6 +66280,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     shiftId?: string | null
     customerName?: string | null
     customerPhone?: string | null
@@ -63626,6 +66401,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -63658,6 +66436,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63687,6 +66468,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     shiftId?: NullableStringFieldUpdateOperationsInput | string | null
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64121,6 +66905,9 @@ export namespace Prisma {
     notes?: string | null
     cancelReason?: string | null
     creditUsed?: Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: number
+    pointsDiscount?: Decimal | DecimalJsLike | number | string
+    pointsEarned?: number
     customerName?: string | null
     customerPhone?: string | null
     locationId?: string | null
@@ -64143,6 +66930,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -64175,6 +66965,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     locationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64204,6 +66997,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancelReason?: NullableStringFieldUpdateOperationsInput | string | null
     creditUsed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsRedeemed?: IntFieldUpdateOperationsInput | number
+    pointsDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pointsEarned?: IntFieldUpdateOperationsInput | number
     customerName?: NullableStringFieldUpdateOperationsInput | string | null
     customerPhone?: NullableStringFieldUpdateOperationsInput | string | null
     locationId?: NullableStringFieldUpdateOperationsInput | string | null

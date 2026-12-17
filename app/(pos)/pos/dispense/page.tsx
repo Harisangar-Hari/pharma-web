@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { getStoreLocations } from "@/lib/locations";
 import { getPosLocation } from "@/lib/pos-location";
 import { DispenseScreen } from "@/components/pos/dispense-screen";
+import { PageHeader } from "@/components/ui/page-header";
+import { Pill } from "lucide-react";
+import { isProductStockExpired } from "@/lib/stock";
 
 export const dynamic = "force-dynamic";
 
@@ -37,23 +40,27 @@ export default async function DispensePage() {
         barcode: true,
         price: true,
         requiresPrescription: true,
+        expiryDate: true,
         inventoryItems: {
           where: { locationId: store.id },
           select: { quantity: true },
+        },
+        batches: {
+          where: { locationId: store.id, quantity: { gt: 0 } },
+          select: { quantity: true, expiryDate: true },
         },
       },
     }),
   ]);
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold">Dispense</h1>
-        <p className="text-sm text-[color:var(--color-muted)]">
-          Build the customer&apos;s voucher, attach a prescription if needed, then
-          print the slip for the cash counter.
-        </p>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Dispense counter"
+        title="Dispense"
+        description="Build the customer's voucher, attach a prescription if needed, then print the slip for the cash counter."
+        icon={Pill}
+      />
 
       <DispenseScreen
         staffName={session.name}
@@ -74,6 +81,7 @@ export default async function DispensePage() {
           price: Number(product.price),
           requiresPrescription: product.requiresPrescription,
           storeQuantity: product.inventoryItems[0]?.quantity ?? 0,
+          expired: isProductStockExpired(product, product.batches),
         }))}
       />
     </div>

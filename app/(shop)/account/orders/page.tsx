@@ -22,7 +22,7 @@ export default async function OrdersPage() {
 
   if (orders.length === 0) {
     return (
-      <div className="rounded-lg border border-[color:var(--color-border)] p-8 text-center">
+      <div className="premium-card p-8 text-center">
         <p className="text-[color:var(--color-muted)]">You haven&apos;t placed any orders yet.</p>
         <Link
           href="/shop"
@@ -40,7 +40,7 @@ export default async function OrdersPage() {
         <Link
           key={order.id}
           href={`/account/orders/${order.id}`}
-          className="block rounded-lg border border-[color:var(--color-border)] p-4 hover:border-[color:var(--color-primary)]"
+          className="premium-card premium-card-hover block p-4"
         >
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>

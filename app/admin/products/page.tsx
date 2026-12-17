@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { ProductRowActions } from "@/components/admin/product-row-actions";
 import { daysUntil } from "@/lib/expiry";
 import { formatLKR } from "@/lib/currency";
+import { PageHeader } from "@/components/ui/page-header";
+import { Package } from "lucide-react";
 
 export default async function AdminProductsPage({
   searchParams,
@@ -26,10 +28,14 @@ export default async function AdminProductsPage({
   });
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold">Products</h1>
-        <div className="flex gap-2">
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Stock"
+        title="Products"
+        description="Manage the catalog, pricing, stock levels and product status."
+        icon={Package}
+        actions={
+        <div className="flex flex-wrap gap-2">
           <Link
             href={lowOnly ? "/admin/products" : "/admin/products?lowstock=1"}
             className="rounded-md border border-[color:var(--color-border)] bg-white px-3 py-1.5 text-xs hover:bg-[color:var(--color-surface)]"
@@ -58,7 +64,8 @@ export default async function AdminProductsPage({
             </>
           )}
         </div>
-      </div>
+        }
+      />
 
       <div className="overflow-x-auto rounded-lg border border-[color:var(--color-border)] bg-white">
         <table className="w-full text-sm">

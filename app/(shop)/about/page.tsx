@@ -5,9 +5,9 @@ export const metadata = { title: "About Us" };
 export default function AboutPage() {
     return (
         <div className="mx-auto max-w-4xl px-4 py-12">
-            <h1 className="text-3xl font-bold">About PharmaCare</h1>
+            <h1 className="text-3xl font-bold">About Medi World Plus</h1>
             <p className="mt-4 text-[color:var(--color-muted)]">
-                PharmaCare is a licensed online pharmacy committed to making genuine
+                Medi World Plus is a licensed online pharmacy committed to making genuine
                 medicines and health essentials accessible to every household. We combine
                 licensed pharmacists, verified suppliers, and fast delivery to keep you
                 and your family healthy.
@@ -41,7 +41,7 @@ export default function AboutPage() {
                     <Award className="mb-2 h-6 w-6 text-[color:var(--color-primary)]" />
                     <h2 className="font-semibold">Trusted by thousands</h2>
                     <p className="mt-1 text-sm text-[color:var(--color-muted)]">
-                        Over 50,000 customers rely on PharmaCare for their monthly health needs.
+                        Over 50,000 customers rely on Medi World Plus for their monthly health needs.
                     </p>
                 </div>
             </div>

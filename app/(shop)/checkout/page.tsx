@@ -34,7 +34,7 @@ export default async function CheckoutPage() {
     getStoreSettings(),
     prisma.user.findUnique({
       where: { id: session.id },
-      select: { creditBalance: true },
+      select: { creditBalance: true, loyaltyPoints: true },
     }),
     getLocaleDict(),
   ]);
@@ -72,6 +72,11 @@ export default async function CheckoutPage() {
         }))}
         rxProductIds={rxProducts.map((p) => p.id)}
         creditBalance={Number(user?.creditBalance ?? 0)}
+        loyaltyEnabled={settings.loyaltyEnabled}
+        loyaltyPoints={Number(user?.loyaltyPoints ?? 0)}
+        loyaltyPointValue={settings.loyaltyPointValue}
+        loyaltyMinRedeem={settings.loyaltyMinRedeem}
+        loyaltyEarnPointsPer100={settings.loyaltyEarnPointsPer100}
         taxRate={settings.taxRate}
         taxInclusive={settings.taxInclusive}
         taxLabel={settings.taxLabel}

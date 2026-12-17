@@ -36,7 +36,7 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
   const discount = receipt.discount ?? 0;
   const tax = receipt.tax ?? 0;
   const pharmacy = receipt.pharmacy ?? {
-    name: "PharmaCare",
+    name: "Medi World Plus",
     address: "",
     phone: "",
     taxNumber: "",

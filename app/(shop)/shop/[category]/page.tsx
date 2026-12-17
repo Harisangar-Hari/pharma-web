@@ -9,7 +9,6 @@ import { getSavedProductIds } from "@/lib/wishlist";
 import { getCategoryBySlug } from "@/lib/products";
 import { Metadata } from "next";
 
-
 export async function generateMetadata({
   params,
 }: {
@@ -22,7 +21,7 @@ export async function generateMetadata({
     title: category.name,
     description:
       category.description ??
-      `Shop ${category.name} products at PharmaCare.`,
+      `Shop ${category.name} products at Medi World Plus.`,
     alternates: { canonical: `/shop/${slug}` },
   };
 }
@@ -51,27 +50,30 @@ export default async function CategoryPage({
     ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="mb-2 text-2xl font-bold">{category.name}</h1>
-      {category.description && (
-        <p className="mb-6 text-sm text-[color:var(--color-muted)]">
-          {category.description}
-        </p>
-      )}
-      <div className="grid gap-8 md:grid-cols-[240px_1fr]">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+      <div className="mesh-surface mb-7 overflow-hidden rounded-3xl border border-[color:var(--color-border)] p-5 shadow-[0_1px_2px_rgba(11,31,58,0.04),0_18px_40px_-30px_rgba(21,60,124,0.35)] sm:p-7">
+        <p className="eyebrow mb-1.5">Category</p>
+        <h1 className="page-heading text-2xl sm:text-3xl">{category.name}</h1>
+        {category.description && (
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[color:var(--color-muted)]">
+            {category.description}
+          </p>
+        )}
+      </div>
+      <div className="grid gap-6 lg:grid-cols-[250px_1fr] lg:gap-8">
         <FilterSidebar
           categories={categories}
           brands={brands}
           lockedCategory={categorySlug}
         />
-        <div>
+        <div className="min-w-0">
           <SortBar total={total} />
           {products.length === 0 ? (
-            <p className="py-16 text-center text-[color:var(--color-muted)]">
+            <div className="premium-card mt-6 p-10 text-center text-sm text-[color:var(--color-muted)]">
               No products in this category.
-            </p>
+            </div>
           ) : (
-            <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {products.map((p) => (
                 <ProductCard key={p.id} product={p} isSaved={savedIds.has(p.id)} />
               ))}

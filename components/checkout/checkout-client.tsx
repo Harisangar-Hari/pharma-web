@@ -41,6 +41,11 @@ export function CheckoutClient({
   existingPrescriptions,
   rxProductIds,
   creditBalance,
+  loyaltyEnabled,
+  loyaltyPoints,
+  loyaltyPointValue,
+  loyaltyMinRedeem,
+  loyaltyEarnPointsPer100,
   taxRate,
   taxInclusive,
   taxLabel,
@@ -50,6 +55,11 @@ export function CheckoutClient({
   existingPrescriptions: Rx[];
   rxProductIds: string[];
   creditBalance: number;
+  loyaltyEnabled: boolean;
+  loyaltyPoints: number;
+  loyaltyPointValue: number;
+  loyaltyMinRedeem: number;
+  loyaltyEarnPointsPer100: number;
   taxRate: number;
   taxInclusive: boolean;
   taxLabel: string;
@@ -75,6 +85,7 @@ export function CheckoutClient({
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
   const [applyingCoupon, setApplyingCoupon] = useState(false);
   const [useCredit, setUseCredit] = useState(false);
+  const [usePoints, setUsePoints] = useState(false);
   const [warnings, setWarnings] = useState<InteractionWarning[]>([]);
   const [acknowledged, setAcknowledged] = useState(false);
 
@@ -116,11 +127,23 @@ export function CheckoutClient({
     rate > 0
       ? round2(taxInclusive ? discounted - discounted / (1 + rate) : discounted * rate)
       : 0;
-  const total = round2((taxInclusive ? discounted : discounted + tax) + shipping);
+  const grossTotal = round2((taxInclusive ? discounted : discounted + tax) + shipping);
+  const redeemablePoints =
+    loyaltyEnabled && loyaltyPointValue > 0 && loyaltyPoints >= loyaltyMinRedeem
+      ? Math.min(loyaltyPoints, Math.floor(grossTotal / loyaltyPointValue))
+      : 0;
+  const pointsUsed = usePoints ? redeemablePoints : 0;
+  const pointsDiscount = round2(
+    Math.min(grossTotal, pointsUsed * loyaltyPointValue)
+  );
+  const total = round2(grossTotal - pointsDiscount);
   const creditApplied = useCredit
     ? round2(Math.min(creditBalance, total))
     : 0;
   const amountDue = round2(total - creditApplied);
+  const earnablePoints = Math.floor(
+    (total / 100) * Math.max(0, loyaltyEarnPointsPer100)
+  );
 
   if (!hydrated) {
     return <div className="h-64 animate-pulse rounded-lg bg-[color:var(--color-surface)]" />;
@@ -170,6 +193,7 @@ export function CheckoutClient({
       prescriptionId: needsRx ? prescriptionId : null,
       couponCode: coupon?.code,
       useCredit,
+      usePoints: usePoints && pointsUsed > 0,
     });
     setPlacing(false);
 
@@ -183,7 +207,7 @@ export function CheckoutClient({
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-[1fr_360px]">
+    <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
       {/* Left column */}
       <div className="space-y-6">
         {/* Address */}
@@ -199,7 +223,7 @@ export function CheckoutClient({
                   key={a.id}
                   className={`block cursor-pointer rounded-lg border p-3 text-sm ${
                     selectedAddressId === a.id
-                      ? "border-[color:var(--color-primary)] bg-teal-50/40"
+                      ? "border-[color:var(--color-primary)] bg-blue-50/50"
                       : "border-[color:var(--color-border)]"
                   }`}
                 >
@@ -260,7 +284,7 @@ export function CheckoutClient({
                     key={p.id}
                     className={`block cursor-pointer rounded-lg border p-3 text-sm ${
                       prescriptionId === p.id
-                        ? "border-[color:var(--color-primary)] bg-teal-50/40"
+                        ? "border-[color:var(--color-primary)] bg-blue-50/50"
                         : "border-[color:var(--color-border)]"
                     }`}
                   >
@@ -316,8 +340,8 @@ export function CheckoutClient({
       </div>
 
       {/* Right column — summary */}
-      <aside className="h-fit rounded-lg border border-[color:var(--color-border)] p-4">
-        <h2 className="mb-4 text-lg font-semibold">
+      <aside className="h-fit rounded-2xl border border-[color:var(--color-border)] bg-white p-5 shadow-[0_1px_2px_rgba(11,31,58,0.04),0_18px_40px_-30px_rgba(21,60,124,0.35)] lg:sticky lg:top-32">
+        <h2 className="mb-4 text-lg font-bold tracking-tight">
           {t("checkout.summary", "Order Summary")}
         </h2>
 
@@ -386,10 +410,46 @@ export function CheckoutClient({
               <dd>{formatLKR(tax)}</dd>
             </div>
           )}
+          {pointsDiscount > 0 && (
+            <div className="flex justify-between text-green-700">
+              <dt>Loyalty points ({pointsUsed})</dt>
+              <dd>-{formatLKR(pointsDiscount)}</dd>
+            </div>
+          )}
           <div className="flex justify-between border-t border-[color:var(--color-border)] pt-2 text-base font-bold">
             <dt>{t("checkout.total", "Total")}</dt>
             <dd>{formatLKR(total)}</dd>
           </div>
+          {loyaltyEnabled && loyaltyPoints > 0 && (
+            <label className="flex items-start gap-2 rounded-md bg-[color:var(--color-surface)] p-2 text-xs">
+              <input
+                type="checkbox"
+                checked={usePoints}
+                disabled={redeemablePoints <= 0}
+                onChange={(e) => setUsePoints(e.target.checked)}
+                className="mt-0.5"
+              />
+              <span>
+                {redeemablePoints > 0 ? (
+                  <>
+                    Use loyalty points ({redeemablePoints} points ={" "}
+                    {formatLKR(round2(redeemablePoints * loyaltyPointValue))} off)
+                  </>
+                ) : (
+                  <>
+                    You have {loyaltyPoints} loyalty points. Minimum{" "}
+                    {loyaltyMinRedeem} points are needed to redeem.
+                  </>
+                )}
+              </span>
+            </label>
+          )}
+          {loyaltyEnabled && earnablePoints > 0 && (
+            <p className="text-xs text-[color:var(--color-muted)]">
+              You will earn {earnablePoints} loyalty point
+              {earnablePoints === 1 ? "" : "s"} when this order is paid.
+            </p>
+          )}
           {creditBalance > 0 && (
             <>
               <label className="flex items-start gap-2 rounded-md bg-[color:var(--color-surface)] p-2 text-xs">

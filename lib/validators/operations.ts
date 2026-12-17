@@ -17,13 +17,39 @@ export const purchaseItemSchema = z.object({
   expiryDate: z.string().trim().optional(),
 });
 
-export const purchaseSchema = z.object({
-  supplierId: z.string().min(1, "Choose a supplier"),
-  locationId: z.string().min(1, "Choose a location"),
-  invoiceNo: z.string().trim().max(60).optional(),
-  receive: z.boolean().default(true),
-  items: z.array(purchaseItemSchema).min(1, "Add at least one line"),
-});
+export const purchaseSchema = z
+  .object({
+    supplierId: z.string().min(1, "Choose a supplier"),
+    locationId: z.string().min(1, "Choose a location"),
+    invoiceNo: z.string().trim().max(60).optional(),
+    receive: z.boolean().default(true),
+    items: z.array(purchaseItemSchema).min(1, "Add at least one line"),
+  })
+  .superRefine((data, ctx) => {
+    if (!data.receive) return;
+    data.items.forEach((item, index) => {
+      if (!item.batchNumber?.trim()) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items", index, "batchNumber"],
+          message: "Batch number is required for received stock",
+        });
+      }
+      if (!item.expiryDate?.trim()) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items", index, "expiryDate"],
+          message: "Expiry date is required for received stock",
+        });
+      } else if (Number.isNaN(new Date(item.expiryDate).getTime())) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items", index, "expiryDate"],
+          message: "Expiry date is not valid",
+        });
+      }
+    });
+  });
 
 export type PurchaseInput = z.infer<typeof purchaseSchema>;
 
@@ -62,6 +88,28 @@ export const couponSchema = z.object({
 });
 
 export type CouponInput = z.infer<typeof couponSchema>;
+
+export const loyaltySettingsSchema = z.object({
+  enabled: z.boolean(),
+  earnPointsPer100: z.number().min(0).max(100_000),
+  pointValue: z.number().min(0).max(100_000),
+  minRedeem: z.number().int().min(1).max(10_000_000),
+});
+
+export type LoyaltySettingsInput = z.infer<typeof loyaltySettingsSchema>;
+
+export const loyaltyAdjustSchema = z.object({
+  userId: z.string().min(1),
+  points: z
+    .number()
+    .int()
+    .min(-10_000_000)
+    .max(10_000_000)
+    .refine((value) => value !== 0, "Points cannot be zero"),
+  note: z.string().trim().min(3, "Give a reason").max(300),
+});
+
+export type LoyaltyAdjustInput = z.infer<typeof loyaltyAdjustSchema>;
 
 export const creditAdjustSchema = z.object({
   userId: z.string().min(1),

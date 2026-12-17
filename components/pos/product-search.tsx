@@ -61,6 +61,11 @@ export function ProductSearch({
                 {product.barcode ? ` · ${product.barcode}` : ""}
                 {product.requiresPrescription ? " · Rx" : ""}
               </p>
+              {product.expired && (
+                <p className="text-xs font-semibold text-[color:var(--color-danger)]">
+                  Expired — cannot sell
+                </p>
+              )}
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
@@ -77,7 +82,12 @@ export function ProductSearch({
                   {product.storeQuantity} at counter
                 </p>
               </div>
-              <Button type="button" size="sm" onClick={() => onAdd(product)}>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => onAdd(product)}
+                disabled={product.expired}
+              >
                 <Plus className="mr-1 h-3.5 w-3.5" />
                 Add
               </Button>

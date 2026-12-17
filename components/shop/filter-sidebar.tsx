@@ -52,7 +52,7 @@ export function FilterSidebar({
   const activeBrands = (params.get("brand") ?? "").split(",").filter(Boolean);
 
   return (
-    <aside className="space-y-6">
+    <aside className="premium-card h-fit space-y-6 p-4 lg:sticky lg:top-32">
       {!lockedCategory && (
         <FilterGroup title="Category">
           {categories.map((c) => (
@@ -142,9 +142,9 @@ export function FilterSidebar({
 
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
-      <h3 className="mb-3 text-sm font-semibold">{title}</h3>
-      <div className="space-y-2">{children}</div>
+    <div className="border-b border-[color:var(--color-border)] pb-4 last:border-0 last:pb-0">
+      <h3 className="mb-3 text-sm font-bold tracking-tight">{title}</h3>
+      <div className="space-y-2.5">{children}</div>
     </div>
   );
 }

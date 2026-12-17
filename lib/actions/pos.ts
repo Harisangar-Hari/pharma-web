@@ -8,7 +8,15 @@ import { generateOrderNumber } from "@/lib/order-number";
 import { validateCoupon, redeemCoupon } from "@/lib/coupons";
 import { ensureOpenShift } from "@/lib/shifts";
 import { computeTax, getStoreSettings, round2 } from "@/lib/settings";
-import { consumeBatches, moveStock, StockError } from "@/lib/stock";
+import {
+  assertSellableStock,
+  consumeBatches,
+  isProductStockExpired,
+  moveStock,
+  StockError,
+  type ConsumedBatchInfo,
+} from "@/lib/stock";
+import { awardOrderPoints } from "@/lib/loyalty";
 import { savePrescriptionUpload } from "@/lib/prescription-files";
 import type { CreatedVoucher, PosProduct, PosVoucher } from "@/lib/pos-types";
 import {
@@ -90,9 +98,14 @@ export async function searchProductsForPosAction(
       barcode: true,
       price: true,
       requiresPrescription: true,
+      expiryDate: true,
       inventoryItems: {
         where: { locationId: store.id },
         select: { quantity: true },
+      },
+      batches: {
+        where: { locationId: store.id, quantity: { gt: 0 } },
+        select: { quantity: true, expiryDate: true },
       },
     },
   });
@@ -107,6 +120,7 @@ export async function searchProductsForPosAction(
       price: Number(p.price),
       requiresPrescription: p.requiresPrescription,
       storeQuantity: p.inventoryItems[0]?.quantity ?? 0,
+      expired: isProductStockExpired(p, p.batches),
     })),
   };
 }
@@ -155,6 +169,21 @@ export async function createVoucherAction(
       })
     : await getStoreLocation();
   if (!store) return { success: false, error: "Counter branch not found" };
+
+  try {
+    for (const [productId, quantity] of wanted) {
+      const product = products.find((row) => row.id === productId);
+      await assertSellableStock(prisma, {
+        productId,
+        locationId: store.id,
+        quantity,
+        productName: product?.name,
+      });
+    }
+  } catch (e) {
+    if (e instanceof StockError) return { success: false, error: e.message };
+    throw e;
+  }
 
   const notes = parsed.data.notes?.trim() || null;
   const expiresAt = new Date(Date.now() + VOUCHER_TTL_HOURS * 60 * 60 * 1000);
@@ -395,6 +424,15 @@ export async function convertVoucherToBillAction(
     creditUserId = customer.id;
   }
 
+  let loyaltyUserId = creditUserId;
+  if (!loyaltyUserId && customerPhone) {
+    const customer = await prisma.user.findFirst({
+      where: { phone: customerPhone, role: "CUSTOMER" },
+      select: { id: true },
+    });
+    loyaltyUserId = customer?.id ?? null;
+  }
+
   const cashReceived = parsed.data.cashReceived;
   if (paymentMethod === "CASH") {
     if (cashReceived === undefined) {
@@ -436,6 +474,7 @@ export async function convertVoucherToBillAction(
           costs.map((row) => [row.id, Number(row.costPrice)])
         );
 
+        const consumedBatches = new Map<string, ConsumedBatchInfo>();
         for (const item of voucher.items) {
           await moveStock(tx, {
             productId: item.productId,
@@ -447,18 +486,20 @@ export async function convertVoucherToBillAction(
             createdById: session.id,
             mirrorOnline: voucher.location.type === "ONLINE",
           });
-          await consumeBatches(tx, {
+          const consumed = await consumeBatches(tx, {
             productId: item.productId,
             locationId: voucher.locationId,
             quantity: item.quantity,
             reference: voucher.voucherNumber,
+            productName: item.name,
           });
+          consumedBatches.set(item.id, consumed);
         }
 
         const order = await tx.order.create({
           data: {
             orderNumber: generateOrderNumber(),
-            userId: creditUserId,
+            userId: loyaltyUserId,
             addressId: null,
             locationId: voucher.locationId,
             shiftId: shift.id,
@@ -476,13 +517,18 @@ export async function convertVoucherToBillAction(
             couponCode: coupon?.ok ? coupon.code : null,
             notes: voucher.notes,
             items: {
-              create: voucher.items.map((it) => ({
-                productId: it.productId,
-                name: it.name,
-                price: it.price,
-                costPrice: costByProduct.get(it.productId) ?? 0,
-                quantity: it.quantity,
-              })),
+              create: voucher.items.map((it) => {
+                const batch = consumedBatches.get(it.id);
+                return {
+                  productId: it.productId,
+                  name: it.name,
+                  price: it.price,
+                  costPrice: costByProduct.get(it.productId) ?? 0,
+                  quantity: it.quantity,
+                  batchNumber: batch?.batchNumber ?? null,
+                  batchExpiry: batch?.expiryDate ?? null,
+                };
+              }),
             },
           },
           select: { id: true, orderNumber: true },
@@ -526,6 +572,17 @@ export async function convertVoucherToBillAction(
           });
         }
 
+        if (loyaltyUserId) {
+          await awardOrderPoints(tx, {
+            orderId: order.id,
+            userId: loyaltyUserId,
+            total,
+            reference: order.orderNumber,
+            settings,
+            createdById: session.id,
+          });
+        }
+
         await tx.voucher.update({
           where: { id: voucherId },
           data: { convertedOrderId: order.id },
@@ -547,6 +604,8 @@ export async function convertVoucherToBillAction(
       revalidatePath("/admin/orders");
       revalidatePath("/admin/sales");
       revalidatePath("/admin/shifts");
+      revalidatePath("/admin/loyalty");
+      revalidatePath("/account/loyalty");
       revalidateTag("products", "max");
 
       return {

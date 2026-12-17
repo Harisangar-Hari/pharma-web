@@ -24,7 +24,7 @@ export default async function ContactPage() {
             <div>
               <p className="text-sm font-medium">{t("contact.email", "Email")}</p>
               <p className="text-sm text-[color:var(--color-muted)]">
-                support@pharmacare.lk
+                support@mediworld.lk
               </p>
             </div>
           </div>

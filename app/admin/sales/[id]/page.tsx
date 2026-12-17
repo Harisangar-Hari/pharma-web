@@ -190,41 +190,50 @@ export default async function AdminSaleDetailPage({
       <div className="rounded-lg border border-[color:var(--color-border)] bg-white p-4">
         <h2 className="mb-2 text-sm font-semibold">Items</h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="border-b border-[color:var(--color-border)] text-left text-xs uppercase text-[color:var(--color-muted)]">
+          <table className="w-full min-w-[760px] border-separate border-spacing-0 text-sm">
+            <thead className="text-left text-xs uppercase text-[color:var(--color-muted)]">
               <tr>
-                <th className="py-2">Item</th>
-                <th className="py-2">Category</th>
-                <th className="py-2 text-right">Price</th>
-                <th className="py-2 text-right">Qty</th>
-                <th className="py-2 text-right">Returned</th>
-                <th className="py-2 text-right">Line total</th>
-                <th className="py-2">Return policy</th>
+                <th className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-2.5 first:pl-0">Item</th>
+                <th className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-2.5">Category</th>
+                <th className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-2.5 text-right">Price</th>
+                <th className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-2.5 text-right">Qty</th>
+                <th className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-2.5 text-right">Returned</th>
+                <th className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-2.5 text-right">Line total</th>
+                <th className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-2.5 last:pr-0">Return policy</th>
               </tr>
             </thead>
             <tbody>
               {lines.map((line) => (
-                <tr
-                  key={line.id}
-                  className="border-b border-[color:var(--color-border)] last:border-0"
-                >
-                  <td className="py-2">{line.name}</td>
-                  <td className="py-2 text-xs text-[color:var(--color-muted)]">
+                <tr key={line.id}>
+                  <td className="border-b border-[color:var(--color-border)] px-3 py-3 align-top first:pl-0">
+                    <p className="font-medium">{line.name}</p>
+                    {line.batchNumber && (
+                      <p className="mt-0.5 text-xs text-[color:var(--color-muted)]">
+                        Batch {line.batchNumber}
+                        {line.batchExpiry
+                          ? ` · Exp ${line.batchExpiry.toLocaleDateString("en-GB")}`
+                          : ""}
+                      </p>
+                    )}
+                  </td>
+                  <td className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-3 align-top text-xs text-[color:var(--color-muted)]">
                     {line.product.category.name}
                   </td>
-                  <td className="py-2 text-right">
+                  <td className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-3 text-right align-top tabular-nums">
                     {formatLKR(Number(line.price))}
                   </td>
-                  <td className="py-2 text-right">{line.quantity}</td>
-                  <td className="py-2 text-right">
+                  <td className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-3 text-right align-top tabular-nums">
+                    {line.quantity}
+                  </td>
+                  <td className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-3 text-right align-top tabular-nums">
                     {line.returned > 0 ? line.returned : "—"}
                   </td>
-                  <td className="py-2 text-right font-medium">
+                  <td className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-3 text-right align-top font-medium tabular-nums">
                     {formatLKR(Number(line.price) * line.quantity)}
                   </td>
-                  <td className="py-2 text-xs">
+                  <td className="whitespace-nowrap border-b border-[color:var(--color-border)] px-3 py-3 align-top text-xs last:pr-0">
                     {line.blockReason ? (
-                      <span className="text-[color:var(--color-danger)]">
+                      <span className="font-medium text-[color:var(--color-danger)]">
                         Final sale
                       </span>
                     ) : line.remaining === 0 ? (
@@ -232,7 +241,7 @@ export default async function AdminSaleDetailPage({
                         All returned
                       </span>
                     ) : (
-                      <span className="text-green-700">
+                      <span className="font-medium text-green-700">
                         Returnable ({line.remaining} left)
                       </span>
                     )}
@@ -266,10 +275,22 @@ export default async function AdminSaleDetailPage({
               <dd>{formatLKR(Number(order.tax))}</dd>
             </div>
           )}
+          {Number(order.pointsDiscount) > 0 && (
+            <div className="flex justify-between text-green-700">
+              <dt>Loyalty points ({order.pointsRedeemed})</dt>
+              <dd>-{formatLKR(Number(order.pointsDiscount))}</dd>
+            </div>
+          )}
           <div className="flex justify-between text-base font-bold">
             <dt>Total</dt>
             <dd>{formatLKR(Number(order.total))}</dd>
           </div>
+          {order.pointsEarned > 0 && (
+            <div className="flex justify-between text-xs text-[color:var(--color-muted)]">
+              <dt>Points earned</dt>
+              <dd>+{order.pointsEarned}</dd>
+            </div>
+          )}
         </dl>
       </div>
 

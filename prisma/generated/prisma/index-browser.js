@@ -130,7 +130,8 @@ exports.Prisma.UserScalarFieldEnum = {
   emailVerified: 'emailVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  creditBalance: 'creditBalance'
+  creditBalance: 'creditBalance',
+  loyaltyPoints: 'loyaltyPoints'
 };
 
 exports.Prisma.AddressScalarFieldEnum = {
@@ -248,6 +249,9 @@ exports.Prisma.OrderScalarFieldEnum = {
   notes: 'notes',
   cancelReason: 'cancelReason',
   creditUsed: 'creditUsed',
+  pointsRedeemed: 'pointsRedeemed',
+  pointsDiscount: 'pointsDiscount',
+  pointsEarned: 'pointsEarned',
   shiftId: 'shiftId',
   customerName: 'customerName',
   customerPhone: 'customerPhone',
@@ -264,7 +268,9 @@ exports.Prisma.OrderItemScalarFieldEnum = {
   price: 'price',
   costPrice: 'costPrice',
   instructions: 'instructions',
-  quantity: 'quantity'
+  quantity: 'quantity',
+  batchNumber: 'batchNumber',
+  batchExpiry: 'batchExpiry'
 };
 
 exports.Prisma.ReviewScalarFieldEnum = {
@@ -461,6 +467,18 @@ exports.Prisma.CreditTransactionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.LoyaltyTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  points: 'points',
+  balanceAfter: 'balanceAfter',
+  reference: 'reference',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.ExchangeItemScalarFieldEnum = {
   id: 'id',
   returnId: 'returnId',
@@ -582,6 +600,13 @@ exports.CreditTransactionType = exports.$Enums.CreditTransactionType = {
   TOPUP: 'TOPUP'
 };
 
+exports.LoyaltyTransactionType = exports.$Enums.LoyaltyTransactionType = {
+  EARN: 'EARN',
+  REDEEM: 'REDEEM',
+  ADJUSTMENT: 'ADJUSTMENT',
+  REVERSAL: 'REVERSAL'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Address: 'Address',
@@ -611,6 +636,7 @@ exports.Prisma.ModelName = {
   Coupon: 'Coupon',
   CouponRedemption: 'CouponRedemption',
   CreditTransaction: 'CreditTransaction',
+  LoyaltyTransaction: 'LoyaltyTransaction',
   ExchangeItem: 'ExchangeItem',
   ErrorLog: 'ErrorLog'
 };

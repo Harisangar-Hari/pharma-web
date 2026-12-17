@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeartPulse, ShieldCheck } from "lucide-react";
 import { getLocaleDict } from "@/lib/i18n-server";
 
 const COLUMNS = [
@@ -37,31 +38,42 @@ export async function Footer() {
   const { t } = await getLocaleDict();
 
   return (
-    <footer className="mt-auto border-t border-[color:var(--color-border)] bg-[color:var(--color-surface)]">
-      <div className="mx-auto max-w-7xl px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-4">
+    <footer className="relative mt-auto overflow-hidden bg-[linear-gradient(150deg,#071e40_0%,#0b2b5c_45%,#04152e_100%)] text-white">
+      <div className="metal-sheen pointer-events-none absolute inset-0" /><div className="metal-hairline pointer-events-none absolute inset-x-0 top-0" /><div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-blue-300/10 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:py-14">
+        <div className="grid gap-10 md:grid-cols-4">
           <div>
-            <p className="text-xl font-bold text-[color:var(--color-primary)]">
-              PharmaCare
-            </p>
-            <p className="mt-2 text-sm text-[color:var(--color-muted)]">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/20">
+                <HeartPulse className="h-5 w-5 text-sky-200" />
+              </span>
+              <p className="text-xl font-extrabold tracking-tight text-white">
+                Medi World Plus
+              </p>
+            </div>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-sky-50/70">
               {t(
                 "footer.desc",
                 "Genuine medicines, delivered fast. Licensed online pharmacy."
               )}
             </p>
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/8 px-3 py-1.5 text-[11px] font-medium text-sky-100 ring-1 ring-white/10">
+              <ShieldCheck className="h-3.5 w-3.5 text-sky-300" />
+              Licensed pharmacy · Verified products
+            </p>
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <p className="mb-3 text-sm font-semibold">
+              <p className="mb-3 text-sm font-bold tracking-tight text-white">
                 {t(col.titleKey, col.title)}
               </p>
-              <ul className="space-y-2 text-sm text-[color:var(--color-muted)]">
+              <ul className="space-y-2.5 text-sm text-sky-50/70">
                 {col.links.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="hover:text-[color:var(--color-primary)]"
+                      className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-white"
                     >
                       {l.label}
                     </Link>
@@ -71,9 +83,9 @@ export async function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[color:var(--color-border)] pt-6 text-xs text-[color:var(--color-muted)] md:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-sky-100/65 md:flex-row">
           <p>
-            © {year} PharmaCare. {t("footer.rights", "All rights reserved.")}
+            © {year} Medi World Plus. {t("footer.rights", "All rights reserved.")}
           </p>
           <p>
             {t(

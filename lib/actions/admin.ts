@@ -7,6 +7,8 @@ import { productSchema, type ProductInput } from "@/lib/validators/admin";
 import { ORDER_TRANSITIONS } from "@/lib/order-transitions";
 import { getOnlineLocation, getStoreLocation } from "@/lib/locations";
 import { moveStock, restockBatch, StockError } from "@/lib/stock";
+import { getStoreSettings } from "@/lib/settings";
+import { awardOrderPoints, reverseOrderLoyalty } from "@/lib/loyalty";
 import type { OrderStatus } from "@/prisma/generated/prisma/client";
 
 function isUniqueViolation(e: unknown) {
@@ -162,6 +164,7 @@ export async function updateOrderStatusAction(
           });
         }
         await tx.order.update({ where: { id: orderId }, data });
+        await reverseOrderLoyalty(tx, orderId, "Order cancelled by staff", session.id);
       });
     } catch (e) {
       if (e instanceof StockError) {
@@ -170,6 +173,23 @@ export async function updateOrderStatusAction(
       throw e;
     }
     revalidateTag("products", "max");
+  } else if (
+    newStatus === "DELIVERED" &&
+    order.userId &&
+    data.paymentStatus === "PAID"
+  ) {
+    const settings = await getStoreSettings();
+    await prisma.$transaction(async (tx) => {
+      await tx.order.update({ where: { id: orderId }, data });
+      await awardOrderPoints(tx, {
+        orderId,
+        userId: order.userId!,
+        total: Number(order.total),
+        reference: order.orderNumber,
+        settings,
+        createdById: session.id,
+      });
+    });
   } else {
     await prisma.order.update({ where: { id: orderId }, data });
   }
@@ -178,6 +198,8 @@ export async function updateOrderStatusAction(
   revalidatePath(`/admin/orders/${orderId}`);
   revalidatePath("/account/orders");
   revalidatePath(`/account/orders/${orderId}`);
+  revalidatePath("/account/loyalty");
+  revalidatePath("/admin/loyalty");
   return { success: true };
 }
 

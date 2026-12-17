@@ -14,13 +14,17 @@ export type StoreSettings = {
   returnWindowHours: number;
   lowStockThreshold: number;
   expiryAlertDays: number;
+  loyaltyEnabled: boolean;
+  loyaltyEarnPointsPer100: number;
+  loyaltyPointValue: number;
+  loyaltyMinRedeem: number;
 };
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  pharmacyName: "PharmaCare",
+  pharmacyName: "Medi World Plus",
   address: "123 Galle Road, Colombo 03, Sri Lanka",
   phone: "+94 11 234 5678",
-  email: "hello@pharmacare.lk",
+  email: "hello@mediworld.lk",
   taxLabel: "VAT",
   taxRate: 0,
   taxInclusive: false,
@@ -30,6 +34,10 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   returnWindowHours: 48,
   lowStockThreshold: 10,
   expiryAlertDays: 90,
+  loyaltyEnabled: true,
+  loyaltyEarnPointsPer100: 1,
+  loyaltyPointValue: 1,
+  loyaltyMinRedeem: 100,
 };
 
 function coerce(key: keyof StoreSettings, raw: string): unknown {
@@ -60,7 +68,7 @@ export const getStoreSettings = cache(async (): Promise<StoreSettings> => {
   return settings;
 });
 
-export async function saveStoreSettings(input: StoreSettings) {
+export async function saveStoreSettings(input: Partial<StoreSettings>) {
   const entries = Object.entries(input) as [keyof StoreSettings, unknown][];
   await prisma.$transaction(
     entries.map(([key, value]) =>

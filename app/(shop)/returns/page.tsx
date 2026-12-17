@@ -57,7 +57,7 @@ export default function ReturnsPage() {
           </h2>
           <p className="mt-2">
             Bring the item and your receipt to the counter, or email
-            support@pharmacare.example with your order number and photos of the
+            support@mediworld.example with your order number and photos of the
             issue. Our team will respond within 24 hours.
           </p>
         </section>

@@ -34,6 +34,7 @@ export function ProductBuyBox({
 
   const daysLeft = daysUntil(product.expiryDate);
   const alertDays = product.expiryAlertDays ?? 90;
+  const expired = daysLeft !== null && daysLeft < 0;
 
   const expiryBadge =
     daysLeft === null ? null : daysLeft < 0 ? (
@@ -63,6 +64,10 @@ export function ProductBuyBox({
           <span className="font-medium text-[color:var(--color-danger)]">
             Out of stock
           </span>
+        ) : expired ? (
+          <span className="font-medium text-[color:var(--color-danger)]">
+            Unavailable
+          </span>
         ) : lowStock ? (
           <span className="font-medium text-[color:var(--color-warning)]">
             Only {product.stock} left in stock
@@ -87,8 +92,8 @@ export function ProductBuyBox({
       <div className="flex flex-col gap-2 sm:flex-row">
         <Button
           size="lg"
-          className="flex-1"
-          disabled={outOfStock}
+          className="flex-1 disabled:bg-none disabled:bg-slate-600 disabled:text-white disabled:opacity-100 disabled:shadow-none"
+          disabled={outOfStock || expired}
           onClick={() => {
             addItem(
               {
@@ -105,7 +110,11 @@ export function ProductBuyBox({
           }}
         >
           <ShoppingCart className="mr-2 h-5 w-5" />
-          {outOfStock ? "Out of stock" : "Add to cart"}
+          {expired
+            ? "Expired — unavailable"
+            : outOfStock
+              ? "Out of stock"
+              : "Add to cart"}
         </Button>
         <WishlistButton
           productId={product.id}

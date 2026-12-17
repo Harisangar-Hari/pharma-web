@@ -4,7 +4,7 @@ export function OrganizationJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "PharmaCare",
+    name: "Medi World Plus",
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
     description:
@@ -12,7 +12,7 @@ export function OrganizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "support@pharmacare.example",
+      email: "support@mediworld.example",
       telephone: "+94-11-234-5678",
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],

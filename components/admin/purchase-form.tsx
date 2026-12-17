@@ -94,6 +94,16 @@ export function PurchaseForm({
       toast.error("Add at least one product line");
       return;
     }
+    if (receive) {
+      if (payload.some((line) => !line.batchNumber)) {
+        toast.error("Enter a batch number for every received item");
+        return;
+      }
+      if (payload.some((line) => !line.expiryDate)) {
+        toast.error("Enter an expiry date for every received item");
+        return;
+      }
+    }
 
     setBusy(true);
     const result = await createPurchaseAction({
@@ -163,8 +173,8 @@ export function PurchaseForm({
               <th className="px-3 py-2">Product</th>
               <th className="px-3 py-2">Qty</th>
               <th className="px-3 py-2">Unit cost</th>
-              <th className="px-3 py-2">Batch no.</th>
-              <th className="px-3 py-2">Expiry</th>
+              <th className="px-3 py-2">Batch no.{receive ? " *" : ""}</th>
+              <th className="px-3 py-2">Expiry{receive ? " *" : ""}</th>
               <th className="px-3 py-2 text-right">Line total</th>
               <th className="px-3 py-2"></th>
             </tr>
@@ -210,7 +220,7 @@ export function PurchaseForm({
                     value={line.batchNumber}
                     onChange={(e) => updateLine(line.key, { batchNumber: e.target.value })}
                     className="w-28"
-                    placeholder="Optional"
+                    placeholder={receive ? "Required" : "Optional"}
                   />
                 </td>
                 <td className="px-3 py-2">
@@ -219,6 +229,7 @@ export function PurchaseForm({
                     value={line.expiryDate}
                     onChange={(e) => updateLine(line.key, { expiryDate: e.target.value })}
                     className="w-36"
+                    required={receive}
                   />
                 </td>
                 <td className="px-3 py-2 text-right font-medium">
@@ -275,7 +286,7 @@ export function PurchaseForm({
           checked={receive}
           onChange={(e) => setReceive(e.target.checked)}
         />
-        Receive into stock now (adds stock and batch quantities immediately)
+        Receive into stock now (adds stock and batch quantities immediately). Batch number and expiry date are required for received stock.
       </label>
 
       <Button type="button" onClick={submit} disabled={busy}>

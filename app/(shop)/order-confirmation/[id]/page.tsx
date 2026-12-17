@@ -53,9 +53,21 @@ export default async function ConfirmationPage({
             </li>
           ))}
         </ul>
+        {Number(order.pointsDiscount) > 0 && (
+          <div className="mt-3 flex justify-between text-sm text-green-700">
+            <span>Loyalty points ({order.pointsRedeemed})</span>
+            <span>-{formatLKR(Number(order.pointsDiscount))}</span>
+          </div>
+        )}
         <div className="mt-3 border-t border-[color:var(--color-border)] pt-3 text-base font-bold">
           Total: {formatLKR(Number(order.total))}
         </div>
+        {order.pointsEarned > 0 && (
+          <p className="mt-2 text-xs text-[color:var(--color-muted)]">
+            You earned {order.pointsEarned} loyalty point
+            {order.pointsEarned === 1 ? "" : "s"} on this order.
+          </p>
+        )}
         {order.address && (
           <div className="mt-2 text-xs text-[color:var(--color-muted)]">
             Delivering to: {order.address.line1}, {order.address.city}{" "}

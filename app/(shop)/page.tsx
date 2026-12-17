@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { Hero } from "@/components/shop/hero";
+import { Medicine3DScroll } from "@/components/shop/medicine-3d-scroll";
 import { CategoryGrid } from "@/components/shop/category-grid";
 import { ProductSection } from "@/components/shop/product-section";
 import { PrescriptionCta } from "@/components/shop/prescription-cta";
+import { Scroll3D } from "@/components/animations/scroll-3d";
 import {
   getBestSelling,
   getCategories,
@@ -33,23 +35,34 @@ function SectionSkeleton() {
 export default async function HomePage() {
   const { dict } = await getLocaleDict();
   return (
-    <>
+    <div className="home-page">
       <OrganizationJsonLd />
       <Hero dict={dict} />
-      <Suspense fallback={<SectionSkeleton />}>
-        <CategoriesSection />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <NewArrivalsSection />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <BestSellingSection />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <TopRatedSection />
-      </Suspense>
-      <PrescriptionCta />
-    </>
+      <Medicine3DScroll />
+      <Scroll3D>
+        <Suspense fallback={<SectionSkeleton />}>
+          <CategoriesSection />
+        </Suspense>
+      </Scroll3D>
+      <Scroll3D>
+        <Suspense fallback={<SectionSkeleton />}>
+          <NewArrivalsSection />
+        </Suspense>
+      </Scroll3D>
+      <Scroll3D>
+        <Suspense fallback={<SectionSkeleton />}>
+          <BestSellingSection />
+        </Suspense>
+      </Scroll3D>
+      <Scroll3D>
+        <Suspense fallback={<SectionSkeleton />}>
+          <TopRatedSection />
+        </Suspense>
+      </Scroll3D>
+      <Scroll3D>
+        <PrescriptionCta />
+      </Scroll3D>
+    </div>
   );
 }
 

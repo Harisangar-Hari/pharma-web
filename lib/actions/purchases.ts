@@ -3,7 +3,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { authorize, PERMISSION_ERROR } from "@/lib/permissions";
-import { moveStock, StockError } from "@/lib/stock";
+import { isExpiredDate, moveStock, StockError } from "@/lib/stock";
 import { round2 } from "@/lib/settings";
 import {
   purchaseSchema,
@@ -101,12 +101,21 @@ async function applyReceivedPurchase(
     });
 
     const expiry = item.expiryDate ? new Date(item.expiryDate) : null;
-    if (expiry && Number.isNaN(expiry.getTime())) {
-      throw new PurchaseError("Invalid expiry date on a purchase line");
+    if (!expiry || Number.isNaN(expiry.getTime())) {
+      throw new PurchaseError(
+        "Enter a valid expiry date for every received item"
+      );
+    }
+    if (isExpiredDate(expiry)) {
+      throw new PurchaseError(
+        `Batch ${item.batchNumber?.trim() || ""} is already expired and cannot be received`
+      );
     }
 
-    const batchNumber =
-      item.batchNumber?.trim() || `PO-${input.purchaseId.slice(-8).toUpperCase()}`;
+    const batchNumber = item.batchNumber?.trim();
+    if (!batchNumber) {
+      throw new PurchaseError("Enter a batch number for every received item");
+    }
     await tx.productBatch.upsert({
       where: {
         productId_locationId_batchNumber: {
@@ -117,7 +126,7 @@ async function applyReceivedPurchase(
       },
       update: {
         quantity: { increment: item.quantity },
-        ...(expiry ? { expiryDate: expiry } : {}),
+        expiryDate: expiry,
         costPrice: round2(item.unitCost),
       },
       create: {

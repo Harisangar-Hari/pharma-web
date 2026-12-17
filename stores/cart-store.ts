@@ -18,7 +18,7 @@ const clampQty = (n: number) => Math.min(MAX_QTY, Math.max(1, n));
 
 type CartStore = {
   items: CartItem[];
-  addItem: (item: CartItemInput, quantity?: number) => void;
+  addItem: (item: CartItemInput, quantity?: number) => void; 
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;

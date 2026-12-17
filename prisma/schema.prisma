@@ -32,8 +32,11 @@ model User {
   vouchers      Voucher[]
   returns       Return[]
   creditBalance Decimal @default(0) @db.Decimal(10, 2)
+  loyaltyPoints Int @default(0)
   creditTransactions CreditTransaction[] @relation("CreditOwner")
   creditAdjustments  CreditTransaction[] @relation("CreditCreatedBy")
+  loyaltyTransactions LoyaltyTransaction[] @relation("LoyaltyOwner")
+  loyaltyAdjustments  LoyaltyTransaction[] @relation("LoyaltyCreatedBy")
   shiftsOpened       Shift[] @relation("ShiftOpenedBy")
   shiftsClosed       Shift[] @relation("ShiftClosedBy")
   stockMovements     StockMovement[]
@@ -250,6 +253,9 @@ model Order {
   notes          String?
   cancelReason   String?
   creditUsed     Decimal  @db.Decimal(10, 2) @default(0)
+  pointsRedeemed Int      @default(0)
+  pointsDiscount Decimal  @db.Decimal(10, 2) @default(0)
+  pointsEarned   Int      @default(0)
   shiftId        String?
   // POS walk-in customer details
   customerName   String?
@@ -284,6 +290,9 @@ model OrderItem {
   costPrice Decimal @db.Decimal(10, 2) @default(0)
   instructions String?
   quantity  Int
+  // Batches dispensed for this line (traceability).
+  batchNumber String?
+  batchExpiry DateTime?
 
   order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product     Product      @relation(fields: [productId], references: [id])
@@ -693,6 +702,35 @@ model CreditTransaction {
 
   user      User  @relation("CreditOwner", fields: [userId], references: [id], onDelete: Cascade)
   createdBy User? @relation("CreditCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+// ─────────────────────────────────────────
+// Loyalty points
+// ─────────────────────────────────────────
+
+enum LoyaltyTransactionType {
+  EARN
+  REDEEM
+  ADJUSTMENT
+  REVERSAL
+}
+
+model LoyaltyTransaction {
+  id           String                 @id @default(cuid())
+  userId       String
+  type         LoyaltyTransactionType
+  // Signed: positive adds points, negative spends them.
+  points       Int
+  balanceAfter Int
+  reference    String?
+  note         String?
+  createdById  String?
+  createdAt    DateTime               @default(now())
+
+  user      User  @relation("LoyaltyOwner", fields: [userId], references: [id], onDelete: Cascade)
+  createdBy User? @relation("LoyaltyCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
 
   @@index([userId, createdAt])
 }

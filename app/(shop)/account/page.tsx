@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Package, FileText, MapPin } from "lucide-react";
+import { Package, FileText, MapPin, Gift } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -17,8 +17,8 @@ export default async function AccountPage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-lg border border-[color:var(--color-border)] p-4">
-        <h2 className="mb-3 text-lg font-semibold">Profile</h2>
+      <section className="premium-card p-4 sm:p-5">
+        <h2 className="mb-3 text-lg font-bold tracking-tight">Profile</h2>
         <dl className="grid gap-2 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-[color:var(--color-muted)]">Name</dt>
@@ -39,10 +39,10 @@ export default async function AccountPage() {
         </dl>
       </section>
 
-      <section className="grid gap-3 sm:grid-cols-3">
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Link
           href="/account/orders"
-          className="rounded-lg border border-[color:var(--color-border)] p-4 hover:border-[color:var(--color-primary)]"
+          className="premium-card premium-card-hover p-4"
         >
           <Package className="mb-2 h-5 w-5 text-[color:var(--color-primary)]" />
           <p className="text-2xl font-bold">{orderCount}</p>
@@ -50,7 +50,7 @@ export default async function AccountPage() {
         </Link>
         <Link
           href="/account/prescriptions"
-          className="rounded-lg border border-[color:var(--color-border)] p-4 hover:border-[color:var(--color-primary)]"
+          className="premium-card premium-card-hover p-4"
         >
           <FileText className="mb-2 h-5 w-5 text-[color:var(--color-primary)]" />
           <p className="text-2xl font-bold">{prescriptionCount}</p>
@@ -58,11 +58,21 @@ export default async function AccountPage() {
         </Link>
         <Link
           href="/account/addresses"
-          className="rounded-lg border border-[color:var(--color-border)] p-4 hover:border-[color:var(--color-primary)]"
+          className="premium-card premium-card-hover p-4"
         >
           <MapPin className="mb-2 h-5 w-5 text-[color:var(--color-primary)]" />
           <p className="text-2xl font-bold">{addressCount}</p>
           <p className="text-sm text-[color:var(--color-muted)]">Addresses</p>
+        </Link>
+        <Link
+          href="/account/loyalty"
+          className="premium-card premium-card-hover p-4"
+        >
+          <Gift className="mb-2 h-5 w-5 text-[color:var(--color-primary)]" />
+          <p className="text-2xl font-bold">
+            {(user.loyaltyPoints ?? 0).toLocaleString()}
+          </p>
+          <p className="text-sm text-[color:var(--color-muted)]">Loyalty points</p>
         </Link>
       </section>
     </div>

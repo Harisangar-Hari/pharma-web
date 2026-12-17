@@ -6,7 +6,13 @@ import { authorize, PERMISSION_ERROR } from "@/lib/permissions";
 import { getOnlineLocation, getStoreLocation } from "@/lib/locations";
 import { returnBlockReason, isWithinReturnWindow, returnWindowEndsAt } from "@/lib/returns";
 import { getStoreSettings, round2 } from "@/lib/settings";
-import { consumeBatches, moveStock, restockBatch, StockError } from "@/lib/stock";
+import {
+  assertSellableStock,
+  consumeBatches,
+  moveStock,
+  restockBatch,
+  StockError,
+} from "@/lib/stock";
 import {
   cancelSaleSchema,
   createReturnSchema,
@@ -16,6 +22,7 @@ import {
   type SaleEditInput,
 } from "@/lib/validators/sales";
 import type { Prisma } from "@/prisma/generated/prisma/client";
+import { reverseOrderLoyalty } from "@/lib/loyalty";
 
 type ActionResult = { success: true } | { success: false; error: string };
 
@@ -70,6 +77,8 @@ function revalidateSale(orderId: string) {
   revalidatePath("/admin/inventory");
   revalidatePath("/admin/reports");
   revalidatePath("/account/orders");
+  revalidatePath("/account/loyalty");
+  revalidatePath("/admin/loyalty");
   revalidateTag("products", "max");
 }
 
@@ -147,6 +156,7 @@ export async function cancelSaleAction(
           cancelReason: parsed.data.reason,
         },
       });
+      await reverseOrderLoyalty(tx, order.id, "Sale cancelled", session.id);
     });
   } catch (e) {
     if (e instanceof StockError) {
@@ -257,6 +267,7 @@ export async function updateSaleAction(
             locationId,
             quantity: delta,
             reference: order.orderNumber,
+            productName: item.name,
           });
         } else if (delta < 0) {
           await moveStock(tx, {
@@ -490,6 +501,17 @@ export async function createReturnAction(
           error: `Not enough stock for ${line.name} to exchange`,
         };
       }
+      try {
+        await assertSellableStock(prisma, {
+          productId: line.productId,
+          locationId,
+          quantity: line.quantity,
+          productName: line.name,
+        });
+      } catch (e) {
+        if (e instanceof StockError) return { success: false, error: e.message };
+        throw e;
+      }
     }
   }
 
@@ -596,6 +618,7 @@ export async function createReturnAction(
             locationId,
             quantity: line.quantity,
             reference: record.returnNumber,
+            productName: line.name,
           });
           await tx.product.update({
             where: { id: line.productId },
@@ -635,6 +658,10 @@ export async function createReturnAction(
               ? { status: "RETURNED", paymentStatus: "REFUNDED" }
               : {},
         });
+
+        if (fullyReturned && exchangeLines.length === 0) {
+          await reverseOrderLoyalty(tx, order.id, "Sale returned", session.id);
+        }
 
         return { id: record.id, returnNumber: record.returnNumber };
       });
