@@ -40,7 +40,6 @@ export function LabelSheet({ products }: { products: LabelProduct[] }) {
               <p className="label-nobarcode">No barcode</p>
             )}
             <div className="label-footer">
-              <span className="label-sku">{product.sku}</span>
               <span className="label-price">{formatLKR(product.price)}</span>
             </div>
           </div>

@@ -1365,8 +1365,8 @@ summary {
   display: -webkit-box;
   width: 100%;
   overflow: hidden;
-  font-size: 7px;
-  font-weight: 600;
+  font-size: 9px;
+  font-weight: 700;
   color: #0b1f3a;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1397,23 +1397,15 @@ summary {
   display: flex;
   width: 100%;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1mm;
+  justify-content: center;
   white-space: nowrap;
 }
 
-.label-sku {
-  overflow: hidden;
-  font-size: 6px;
-  color: #53688a;
-  text-overflow: ellipsis;
-}
-
 .label-price {
-  flex: none;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   color: #0b1f3a;
+  text-align: center;
 }
 
 /* ── Print ─────────────────────────────────────────────────────────── */
