@@ -146,6 +146,39 @@ export const locationSchema = z.object({
 
 export type LocationInput = z.infer<typeof locationSchema>;
 
+export const staffRoleSchema = z.enum([
+  "ADMIN",
+  "PHARMACIST",
+  "DISPENSER",
+  "CASHIER",
+]);
+
+export const staffCreateSchema = z.object({
+  name: z.string().trim().min(2, "Name is required").max(120),
+  email: z.string().trim().email("Enter a valid email").max(160),
+  phone: z.string().trim().max(30).optional(),
+  role: staffRoleSchema,
+  password: z.string().min(8, "Password must be at least 8 characters").max(200),
+});
+
+export type StaffCreateInput = z.infer<typeof staffCreateSchema>;
+
+export const staffUpdateSchema = z.object({
+  userId: z.string().min(1),
+  name: z.string().trim().min(2, "Name is required").max(120),
+  phone: z.string().trim().max(30).optional(),
+  role: staffRoleSchema,
+});
+
+export type StaffUpdateInput = z.infer<typeof staffUpdateSchema>;
+
+export const staffPasswordSchema = z.object({
+  userId: z.string().min(1),
+  password: z.string().min(8, "Password must be at least 8 characters").max(200),
+});
+
+export type StaffPasswordInput = z.infer<typeof staffPasswordSchema>;
+
 export const storeSettingsSchema = z.object({
   pharmacyName: z.string().trim().min(2).max(120),
   address: z.string().trim().max(300),

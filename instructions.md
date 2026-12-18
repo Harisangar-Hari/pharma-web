@@ -144,6 +144,7 @@ Menu items appear only for roles that have permission.
 | **Loyalty points** | Set earn rate (points per LKR 100), point value, minimum redeem, and on/off. Adjustment history. |
 | **Reports** | Sales, returns and stock reports by date. Download CSV. |
 | **Locations** | Add and edit branches, set the default store, enable/disable locations. |
+| **Staff & roles** | Add staff accounts (admin, pharmacist, dispenser, cashier), change roles and reset passwords. Admins cannot change their own role, and the last admin cannot be demoted. |
 | **Settings** | Store name, address, phone, email, tax label/rate/inclusive/number, receipt footer, return window hours, low stock threshold, default expiry alert days. |
 | **System** | View and clear error logs. Download a JSON backup and CSV exports (admin only). |
 
@@ -261,7 +262,7 @@ These are important to explain so expectations are clear:
 7. **Expiry dates:** a product expires at the end of its expiry date. It is treated as expired from the next day.
 8. **Return window and alerts are global defaults** set in Store Settings, with a per-product expiry alert override.
 9. **Prescription files are private** and only served to the owner or staff with permission.
-10. **Roles are fixed in code.** Custom roles or per-user permission changes are not supported in the UI.
+10. **Roles are fixed in code.** Admins can create staff accounts and assign the four built-in roles in Admin → Staff & roles. Custom roles or per-user permission changes are not supported. A role change takes effect after the staff member logs out and logs in again.
 11. **Seeding deletes all data.** Never run `npm run db:seed` on a live database.
 12. **Backup JSON is not a full system backup.** Back up PostgreSQL and the upload folders separately.
 

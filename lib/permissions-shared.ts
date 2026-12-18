@@ -26,11 +26,38 @@ export const CAPABILITIES = [
   "settings.manage",
   "locations.manage",
   "system.view",
+  "staff.manage",
 ] as const;
 
 export type Capability = (typeof CAPABILITIES)[number];
 
 export type StaffRole = "ADMIN" | "PHARMACIST" | "DISPENSER" | "CASHIER" | "CUSTOMER";
+
+export const STAFF_ROLES = [
+  {
+    value: "ADMIN",
+    label: "Admin",
+    description: "Full access to every admin page, POS and all actions.",
+  },
+  {
+    value: "PHARMACIST",
+    label: "Pharmacist",
+    description:
+      "Admin read access, prescription approval, returns and shifts. No product, price or settings edits.",
+  },
+  {
+    value: "DISPENSER",
+    label: "Dispenser",
+    description: "POS dispense screen only. Creates draft vouchers and walk-in prescriptions.",
+  },
+  {
+    value: "CASHIER",
+    label: "Cashier",
+    description: "POS cash screen only. Converts vouchers into paid bills.",
+  },
+] as const;
+
+export type StaffRoleValue = (typeof STAFF_ROLES)[number]["value"];
 
 const PHARMACIST_CAPABILITIES: Capability[] = [
   "dashboard.view",
