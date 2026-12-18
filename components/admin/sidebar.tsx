@@ -70,7 +70,7 @@ export function AdminSidebar({ role }: { role: string }) {
         </span>
         <div>
           <Link href="/admin" className="block text-base font-extrabold tracking-tight text-white">
-            Medi World Plus
+            Medi World Pharmacy
           </Link>
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-200/80">
             Admin Console

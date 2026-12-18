@@ -4,7 +4,7 @@ export function OrganizationJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Medi World Plus",
+    name: "Medi World Pharmacy",
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
     description:

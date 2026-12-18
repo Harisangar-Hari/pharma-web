@@ -49,7 +49,7 @@ export async function Footer() {
                 <HeartPulse className="h-5 w-5 text-sky-200" />
               </span>
               <p className="text-xl font-extrabold tracking-tight text-white">
-                Medi World Plus
+                Medi World Pharmacy
               </p>
             </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-sky-50/70">
@@ -85,7 +85,7 @@ export async function Footer() {
         </div>
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-sky-100/65 md:flex-row">
           <p>
-            © {year} Medi World Plus. {t("footer.rights", "All rights reserved.")}
+            © {year} Medi World Pharmacy. {t("footer.rights", "All rights reserved.")}
           </p>
           <p>
             {t(

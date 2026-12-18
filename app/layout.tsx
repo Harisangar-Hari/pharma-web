@@ -21,8 +21,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Medi World Plus — Your Trusted Online Pharmacy",
-    template: "%s | Medi World Plus",
+    default: "Medi World Pharmacy — Your Trusted Online Pharmacy",
+    template: "%s | Medi World Pharmacy",
   },
   description:
     "Order medicines, vitamins, baby care, and health essentials online. Fast delivery, genuine products, expert pharmacist support.",
@@ -30,15 +30,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Medi World Plus",
-    title: "Medi World Plus — Your Trusted Online Pharmacy",
+    siteName: "Medi World Pharmacy",
+    title: "Medi World Pharmacy — Your Trusted Online Pharmacy",
     description:
       "Genuine medicines and health essentials delivered to your door with pharmacist support.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Medi World Plus" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Medi World Pharmacy" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Medi World Plus — Your Trusted Online Pharmacy",
+    title: "Medi World Pharmacy — Your Trusted Online Pharmacy",
     description:
       "Genuine medicines and health essentials delivered to your door with pharmacist support.",
     images: ["/og-image.png"],

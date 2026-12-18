@@ -8,7 +8,7 @@ import { BranchSelector } from "@/components/pos/branch-selector";
 import { PosNav } from "@/components/pos/pos-nav";
 import { Button } from "@/components/ui/button";
 
-export const metadata = { title: "Counter — Medi World Plus" };
+export const metadata = { title: "Counter — Medi World Pharmacy" };
 export default async function PosLayout({
   children,
 }: {
@@ -69,7 +69,7 @@ export default async function PosLayout({
                 <HeartPulse className="h-5 w-5" />
               </span>
               <span>
-                Medi World Plus
+                Medi World Pharmacy
                 <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[color:var(--color-muted)]">
                   POS Counter
                 </span>

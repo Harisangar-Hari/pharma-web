@@ -73,7 +73,7 @@ export function Medicine3DScroll() {
 
         <div className="med3d-copy">
           <div className="med3d-phase med3d-phase-1">
-            <p className="med3d-kicker">Medi World Plus · The care ritual</p>
+            <p className="med3d-kicker">Medi World Pharmacy · The care ritual</p>
             <h2 className="med3d-heading">Every dose, a small act of care.</h2>
             <p className="med3d-sub">Scroll to open the capsule. Every part tells a story.</p>
           </div>

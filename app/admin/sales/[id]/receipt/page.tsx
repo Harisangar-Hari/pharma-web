@@ -4,6 +4,7 @@ import { requirePage } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { PrintButton } from "@/components/pos/print-button";
 import { Receipt } from "@/components/pos/receipt";
+import { getStoreSettings } from "@/lib/settings";
 
 export default async function AdminSaleReceiptPage({
   params,
@@ -12,6 +13,7 @@ export default async function AdminSaleReceiptPage({
 }) {
   await requirePage("sales.view");
   const { id } = await params;
+  const settings = await getStoreSettings();
 
   const order = await prisma.order.findUnique({
     where: { id },
@@ -43,6 +45,13 @@ export default async function AdminSaleReceiptPage({
       quantity: item.quantity,
     })),
     total: Number(order.total),
+    pharmacy: {
+      name: settings.pharmacyName,
+      address: settings.address,
+      phone: settings.phone,
+      taxNumber: settings.taxNumber,
+      footer: settings.receiptFooter,
+    },
   };
 
   return (

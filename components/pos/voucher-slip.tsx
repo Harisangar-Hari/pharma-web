@@ -18,7 +18,7 @@ export function VoucherSlip({ voucher }: { voucher: VoucherSlipData }) {
     <div className="receipt-print mx-auto w-full max-w-sm rounded-lg border border-[color:var(--color-border)] bg-white p-5 text-sm print:max-w-none print:rounded-none print:border-0 print:p-0">
       <div className="text-center">
         <p className="text-base font-bold text-[color:var(--color-primary)]">
-          Medi World Plus
+          Medi World Pharmacy
         </p>
         <p className="text-xs uppercase tracking-wide text-[color:var(--color-muted)]">
           Dispensing voucher

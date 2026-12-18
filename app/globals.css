@@ -1410,6 +1410,13 @@ summary {
   text-align: center;
 }
 
+/* Receipt / bill: all text black and bold, on screen and on paper. */
+.receipt-print,
+.receipt-print * {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
 /* ── Print ─────────────────────────────────────────────────────────── */
 
 @media print {
@@ -1417,17 +1424,38 @@ summary {
   body {
     margin: 0 !important;
     padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
     background: #ffffff !important;
   }
 
-  .admin-shell {
+  .admin-shell,
+  .admin-shell > div,
+  .admin-shell main {
     min-height: 0 !important;
+    height: auto !important;
+  }
+
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  /* Put the whole page on the 38 × 25 mm page, not only the grid.
+     This stops the browser from adding a blank page after the labels. */
+  html:has(.label-sheet),
+  body:has(.label-sheet) {
+    page: label38x25;
+    overflow: hidden !important;
   }
 
   .label-sheet {
     page: label38x25;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .label-sheet > * {
+    margin: 0 !important;
   }
 
   .label-grid {
@@ -1437,7 +1465,9 @@ summary {
   }
 
   .label-card {
-    height: 24.5mm !important;
+    width: 38mm !important;
+    height: 24mm !important;
+    padding: 0.8mm !important;
     margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -1455,7 +1485,8 @@ summary {
   /* Bold all receipt text so thermal printers print it clearly. */
   .receipt-print,
   .receipt-print * {
-    font-weight: 700 !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.15px #000000;
   }
 
   .page-transition,

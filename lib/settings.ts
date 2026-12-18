@@ -21,9 +21,9 @@ export type StoreSettings = {
 };
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  pharmacyName: "Medi World Plus",
-  address: "123 Galle Road, Colombo 03, Sri Lanka",
-  phone: "+94 11 234 5678",
+  pharmacyName: "Medi World Pharmacy",
+  address: "193, Navalar Road, Jaffna",
+  phone: "763494435 / 0762760962",
   email: "hello@mediworld.lk",
   taxLabel: "VAT",
   taxRate: 0,

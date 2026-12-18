@@ -6,7 +6,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <header className="border-b border-[color:var(--color-border)] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
           <Link href="/" className="text-xl font-bold text-[color:var(--color-primary)]">
-            Medi World Plus
+            Medi World Pharmacy
           </Link>
           <Link href="/shop" className="text-sm text-[color:var(--color-muted)] hover:text-[color:var(--color-primary)]">
             Continue shopping

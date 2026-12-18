@@ -40,10 +40,10 @@ export default async function ShiftReceiptPage({
           <p className="text-base font-bold text-[color:var(--color-primary)]">
             {settings.pharmacyName}
           </p>
+          <p className="text-[11px]">{settings.address}</p>
+          <p className="text-[11px]">{settings.phone}</p>
+          <div className="my-2 border-t-2 border-black" />
           <p className="text-xs">{shift.location.name}</p>
-          <p className="text-[10px] text-[color:var(--color-muted)]">
-            {shift.location.address ?? settings.address}
-          </p>
           <p className="mt-2 text-xs font-semibold uppercase tracking-wide">
             Z-Report · {shift.shiftNumber}
           </p>

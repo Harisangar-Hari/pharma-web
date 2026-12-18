@@ -190,8 +190,8 @@ function createLabelTexture() {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#0b2b5c";
-  ctx.font = "700 78px Georgia, 'Times New Roman', serif";
-  ctx.fillText("MEDI WORLD PLUS", 512, 386);
+  ctx.font = "700 60px Georgia, 'Times New Roman', serif";
+  ctx.fillText("MEDI WORLD PHARMACY", 512, 386);
 
   ctx.font = "700 34px Arial, Helvetica, sans-serif";
   ctx.fillStyle = "#47658f";

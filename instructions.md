@@ -1,15 +1,15 @@
-# Medi World Plus — Client Guide and Instructions
+# Medi World Pharmacy — Client Guide and Instructions
 
 This file explains the pharmacy app to the client. It covers what the app does, who can use each part, what rules the app enforces, and how to set it up and run it.
 
-Brand name: **Medi World Plus**
+Brand name: **Medi World Pharmacy**
 Currency: **Sri Lankan Rupees (LKR) only**
 
 ---
 
 ## 1. What this app is
 
-Medi World Plus is an online pharmacy with three connected parts:
+Medi World Pharmacy is an online pharmacy with three connected parts:
 
 1. **Online shop** — customers browse products, upload prescriptions, place orders, and track them.
 2. **Admin panel** (`/admin`) — staff manage products, stock, batches, expiry, purchases, orders, prescriptions, returns, coupons, loyalty, customers, reports and settings.
@@ -245,7 +245,7 @@ These rules are enforced by the server, not just shown on screen.
   - Scrolling up reverses the animation.
   - Moving the mouse tilts the scene a little.
   - If the user has "reduce motion" turned on, or WebGL is not available, the app shows a static capsule instead.
-- **Brand name:** Medi World Plus appears in the navbar, footer, metadata, receipts, vouchers, admin/POS shells and the 3D bottle label.
+- **Brand name:** Medi World Pharmacy appears in the navbar, footer, metadata, receipts, vouchers, admin/POS shells and the 3D bottle label.
 
 ---
 
@@ -271,13 +271,13 @@ These are important to explain so expectations are clear:
 ## 12. How to explain the app to the client (short demo script)
 
 **Opening (30 seconds)**
-> "This is Medi World Plus — one system for your online shop, your admin team and your counter. Everything shares one database, so every sale, stock change and return is recorded once and visible everywhere."
+> "This is Medi World Pharmacy — one system for your online shop, your admin team and your counter. Everything shares one database, so every sale, stock change and return is recorded once and visible everywhere."
 
 **1. Show the shop**
 > "Customers see genuine products in LKR, search and filter, add to wishlist, and upload a prescription. If a cart has a prescription-only medicine, the order waits for your pharmacist's approval."
 
 **2. Show the home 3D scene**
-> "Scroll here. The capsule opens into two hollow shells, tablets spill out, and it reassembles into your bottle with the Medi World Plus label. Scroll up and it reverses. It is real 3D, powered by WebGL, and it falls back to a static image for users who turn off animations."
+> "Scroll here. The capsule opens into two hollow shells, tablets spill out, and it reassembles into your bottle with the Medi World Pharmacy label. Scroll up and it reverses. It is real 3D, powered by WebGL, and it falls back to a static image for users who turn off animations."
 
 **3. Show checkout rules**
 > "Delivery is free over LKR 499, otherwise LKR 49. Coupons, loyalty points and store credit all work here. Payment is cash on delivery for now. The safety screen warns about common medicine interactions before the order is placed."

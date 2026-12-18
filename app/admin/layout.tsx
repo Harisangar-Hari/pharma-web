@@ -6,7 +6,7 @@ import { logoutAction } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
 import { LogOut, Store, MonitorSmartphone } from "lucide-react";
 
-export const metadata = { title: "Admin — Medi World Plus" };
+export const metadata = { title: "Admin — Medi World Pharmacy" };
 export default async function AdminLayout({
   children,
 }: {

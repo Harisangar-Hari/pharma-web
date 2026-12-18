@@ -21,7 +21,7 @@ export async function generateMetadata({
     title: category.name,
     description:
       category.description ??
-      `Shop ${category.name} products at Medi World Plus.`,
+      `Shop ${category.name} products at Medi World Pharmacy.`,
     alternates: { canonical: `/shop/${slug}` },
   };
 }

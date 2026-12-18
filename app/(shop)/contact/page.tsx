@@ -33,7 +33,7 @@ export default async function ContactPage() {
             <div>
               <p className="text-sm font-medium">{t("contact.phone", "Phone")}</p>
               <p className="text-sm text-[color:var(--color-muted)]">
-                +94 11 234 5678
+                763494435 / 0762760962
               </p>
             </div>
           </div>
@@ -44,7 +44,7 @@ export default async function ContactPage() {
                 {t("contact.address", "Address")}
               </p>
               <p className="text-sm text-[color:var(--color-muted)]">
-                No. 123 Galle Road, Colombo 00300, Sri Lanka
+                193, Navalar Road, Jaffna
               </p>
             </div>
           </div>

@@ -40,7 +40,7 @@ function LoginForm() {
     <>
       <h1 className="mb-1 text-2xl font-bold">Welcome back</h1>
       <p className="mb-6 text-sm text-[color:var(--color-muted)]">
-        Log in to your Medi World Plus account.
+        Log in to your Medi World Pharmacy account.
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -72,7 +72,7 @@ function LoginForm() {
       </form>
 
       <p className="mt-6 text-center text-sm text-[color:var(--color-muted)]">
-        New to Medi World Plus?{" "}
+        New to Medi World Pharmacy?{" "}
         <Link href="/signup" className="font-medium text-[color:var(--color-primary)] hover:underline">
           Create an account
         </Link>

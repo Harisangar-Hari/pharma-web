@@ -85,7 +85,7 @@ export default async function ProductPage({
         product.stock > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: "Medi World Plus" },
+      seller: { "@type": "Organization", name: "Medi World Pharmacy" },
     },
     ...(product.reviewCount > 0 && {
       aggregateRating: {

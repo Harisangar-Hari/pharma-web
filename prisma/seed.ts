@@ -121,8 +121,8 @@ async function main() {
       type: "STORE",
       code: "MAIN",
       isDefault: true,
-      address: "123 Galle Road, Colombo 03, Sri Lanka",
-      phone: "+94 11 234 5678",
+      address: "193, Navalar Road, Jaffna",
+      phone: "763494435 / 0762760962",
     },
   });
 

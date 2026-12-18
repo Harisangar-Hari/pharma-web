@@ -75,7 +75,7 @@ export function Navbar({
             <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#1d4e9e,#2d6ac9_45%,#153c7c)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_20px_-12px_rgba(21,60,124,0.8)]">
               <HeartPulse className="h-4.5 w-4.5" />
             </span>
-            <span>Medi World Plus</span>
+            <span>Medi World Pharmacy</span>
           </Link>
           <nav className="hidden items-center gap-4 text-sm font-medium md:flex">
             <Link
