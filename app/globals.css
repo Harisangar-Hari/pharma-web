@@ -1338,10 +1338,11 @@ summary {
   margin: 0;
 }
 
-/* Bills and receipts use an 80 mm roll. PrintButton sets the height to the
-   bill height in mm before print, so the preview and the cut match the bill. */
+/* Bills and receipts use an 80 mm roll. The printable width is 72 mm.
+   PrintButton sets the height to the bill height in mm before print,
+   so the preview and the cut match the bill. */
 @page receipt {
-  size: 80mm 200mm;
+  size: 72mm 200mm;
   margin: 0;
 }
 
@@ -1489,7 +1490,7 @@ summary {
     page-break-before: always;
   }
 
-  /* Bills and receipts: 80 mm wide, one page as tall as the bill. */
+  /* Bills and receipts: 72 mm printable width, one page as tall as the bill. */
   html:has(.receipt-print),
   body:has(.receipt-print) {
     page: receipt;
@@ -1497,9 +1498,12 @@ summary {
 
   .receipt-print {
     page: receipt;
-    width: 80mm !important;
+    width: 72mm !important;
     max-width: none !important;
     margin: 0 !important;
+    padding: 0 1mm !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere;
     break-inside: avoid;
     page-break-inside: avoid;
   }

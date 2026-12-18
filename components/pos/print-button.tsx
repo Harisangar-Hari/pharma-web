@@ -4,8 +4,15 @@ import { useEffect } from "react";
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const RECEIPT_WIDTH_MM = 80;
+// Printable width of an 80 mm thermal roll (the paper is 80 mm, the print
+// area is 72 mm). A wider page clips the right side of the bill.
+const RECEIPT_WIDTH_MM = 72;
 const PX_PER_MM = 96 / 25.4;
+const STYLE_ID = "receipt-page-size";
+
+function removeReceiptPageStyle() {
+  document.getElementById(STYLE_ID)?.remove();
+}
 
 /**
  * Set the receipt page height to the bill height. This makes the print
@@ -14,7 +21,10 @@ const PX_PER_MM = 96 / 25.4;
 function fitReceiptPageToBill() {
   if (typeof document === "undefined") return;
   const receipt = document.querySelector<HTMLElement>(".receipt-print");
-  if (!receipt) return;
+  if (!receipt) {
+    removeReceiptPageStyle();
+    return;
+  }
 
   const clone = receipt.cloneNode(true) as HTMLElement;
   clone.style.setProperty("position", "fixed", "important");
@@ -24,7 +34,7 @@ function fitReceiptPageToBill() {
   clone.style.setProperty("width", `${RECEIPT_WIDTH_MM}mm`, "important");
   clone.style.setProperty("max-width", "none", "important");
   clone.style.setProperty("margin", "0", "important");
-  clone.style.setProperty("padding", "0", "important");
+  clone.style.setProperty("padding", "0 1mm", "important");
   clone.style.setProperty("border", "0", "important");
   clone.style.setProperty("border-radius", "0", "important");
   clone.style.setProperty("box-shadow", "none", "important");
@@ -40,25 +50,42 @@ function fitReceiptPageToBill() {
   clone.remove();
 
   // Add 4 mm so a line cannot fall to a second page.
-  const heightMm = Math.max(
-    60,
-    Math.ceil(heightPx / PX_PER_MM) + 4,
-  );
+  const heightMm = Math.max(60, Math.ceil(heightPx / PX_PER_MM) + 4);
 
-  let style = document.getElementById("receipt-page-size");
+  let style = document.getElementById(STYLE_ID);
   if (!style) {
     style = document.createElement("style");
-    style.id = "receipt-page-size";
+    style.id = STYLE_ID;
     document.head.appendChild(style);
   }
-  style.textContent = `@page receipt { size: ${RECEIPT_WIDTH_MM}mm ${heightMm}mm; margin: 0; }`;
+  style.textContent = `@page { size: ${RECEIPT_WIDTH_MM}mm ${heightMm}mm; margin: 0; } @page receipt { size: ${RECEIPT_WIDTH_MM}mm ${heightMm}mm; margin: 0; }`;
 }
 
 export function PrintButton({ label = "Print" }: { label?: string }) {
   useEffect(() => {
     const onBeforePrint = () => fitReceiptPageToBill();
     window.addEventListener("beforeprint", onBeforePrint);
-    return () => window.removeEventListener("beforeprint", onBeforePrint);
+
+    // Set the page size early so the preview never uses the 500 mm roll.
+    const receipt = document.querySelector<HTMLElement>(".receipt-print");
+    if (receipt) {
+      fitReceiptPageToBill();
+      const raf = requestAnimationFrame(fitReceiptPageToBill);
+      void document.fonts?.ready.then(() => fitReceiptPageToBill());
+      const observer = new ResizeObserver(() => fitReceiptPageToBill());
+      observer.observe(receipt);
+      return () => {
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+        window.removeEventListener("beforeprint", onBeforePrint);
+        removeReceiptPageStyle();
+      };
+    }
+
+    return () => {
+      window.removeEventListener("beforeprint", onBeforePrint);
+      removeReceiptPageStyle();
+    };
   }, []);
 
   return (
