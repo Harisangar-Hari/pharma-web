@@ -35,7 +35,7 @@ export default async function ShiftReceiptPage({
         <PrintButton label="Print Z-report" />
       </div>
 
-      <div className="rounded-lg border border-[color:var(--color-border)] bg-white p-5 text-sm print:border-0 print:p-0">
+      <div className="receipt-print rounded-lg border border-[color:var(--color-border)] bg-white p-5 text-sm print:border-0 print:p-0">
         <div className="text-center">
           <p className="text-base font-bold text-[color:var(--color-primary)]">
             {settings.pharmacyName}
