@@ -42,7 +42,7 @@ export default async function ReturnReceiptPage({
   );
 
   return (
-    <div className="mx-auto max-w-sm space-y-4 p-4">
+    <div className="mx-auto max-w-sm space-y-4 p-4 print:p-0">
       <div className="print:hidden">
         <PrintButton label="Print return receipt" />
       </div>
