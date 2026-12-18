@@ -1331,9 +1331,120 @@ summary {
   background: rgba(29, 78, 158, 0.25);
 }
 
+/* ── Barcode labels (38 × 25 mm) ───────────────────────────────────── */
+
+@page label38x25 {
+  size: 38mm 25mm;
+  margin: 0;
+}
+
+.label-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.label-card {
+  display: flex;
+  width: 38mm;
+  height: 25mm;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5mm;
+  overflow: hidden;
+  padding: 1mm;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background: #ffffff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.label-name {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  font-size: 7px;
+  font-weight: 600;
+  color: #0b1f3a;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.label-barcode {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label-barcode svg {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+
+.label-nobarcode {
+  font-size: 6px;
+  color: #dc2626;
+}
+
+.label-footer {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1mm;
+  white-space: nowrap;
+}
+
+.label-sku {
+  overflow: hidden;
+  font-size: 6px;
+  color: #53688a;
+  text-overflow: ellipsis;
+}
+
+.label-price {
+  flex: none;
+  font-size: 8px;
+  font-weight: 700;
+  color: #0b1f3a;
+}
+
 /* ── Print ─────────────────────────────────────────────────────────── */
 
 @media print {
+  .label-sheet {
+    page: label38x25;
+    margin: 0 !important;
+  }
+
+  .label-grid {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+
+  .label-card {
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .label-card:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
   .page-transition,
   .skeleton-shimmer,
   .animate-float-soft {

@@ -14,28 +14,35 @@ type LabelProduct = {
 
 export function LabelSheet({ products }: { products: LabelProduct[] }) {
   return (
-    <div className="space-y-4">
+    <div className="label-sheet space-y-4">
       <div className="print:hidden">
         <PrintButton label="Print labels" />
+        <p className="mt-2 text-xs text-[color:var(--color-muted)]">
+          Label size 38 × 25 mm. In the print dialog, pick the 38 × 25 mm paper
+          size, set margins to none, and set scale to 100%.
+        </p>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 print:grid-cols-4">
+      <div className="label-grid">
         {products.map((product) => (
-          <div
-            key={product.id}
-            className="rounded border border-[color:var(--color-border)] bg-white p-2 text-center"
-          >
-            <p className="line-clamp-2 text-[11px] font-semibold leading-tight">
-              {product.name}
-            </p>
-            <p className="text-[10px] text-[color:var(--color-muted)]">{product.sku}</p>
+          <div key={product.id} className="label-card">
+            <p className="label-name">{product.name}</p>
             {product.barcode ? (
-              <div className="mt-1">
-                <Barcode value={product.barcode} height={32} />
+              <div className="label-barcode">
+                <Barcode
+                  value={product.barcode}
+                  height={28}
+                  width={1}
+                  fontSize={8}
+                  margin={0}
+                />
               </div>
             ) : (
-              <p className="mt-2 text-[10px] text-red-600">No barcode</p>
+              <p className="label-nobarcode">No barcode</p>
             )}
-            <p className="mt-1 text-xs font-bold">{formatLKR(product.price)}</p>
+            <div className="label-footer">
+              <span className="label-sku">{product.sku}</span>
+              <span className="label-price">{formatLKR(product.price)}</span>
+            </div>
           </div>
         ))}
       </div>

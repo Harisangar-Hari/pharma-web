@@ -11,10 +11,14 @@ export function Barcode({
   value,
   height = 48,
   width = 1.6,
+  fontSize = 14,
+  margin = 6,
 }: {
   value: string;
   height?: number;
   width?: number;
+  fontSize?: number;
+  margin?: number;
 }) {
   const ref = useRef<SVGSVGElement | null>(null);
 
@@ -28,14 +32,14 @@ export function Barcode({
         height,
         width,
         displayValue: true,
-        fontSize: 14,
-        margin: 6,
+        fontSize,
+        margin,
       });
     } catch {
       // A value the encoder rejects should never take the screen down.
       el.innerHTML = "";
     }
-  }, [value, height, width]);
+  }, [value, height, width, fontSize, margin]);
 
   return <svg ref={ref} className="mx-auto block max-w-full" />;
 }
