@@ -1361,7 +1361,7 @@ summary {
   justify-content: space-between;
   gap: 0.5mm;
   overflow: hidden;
-  padding: 1mm;
+  padding: 1mm 2mm;
   border: 1px solid var(--color-border);
   border-radius: 0.25rem;
   background: #ffffff;
@@ -1486,7 +1486,7 @@ summary {
   .label-card {
     width: 36mm !important;
     height: 23mm !important;
-    padding: 1mm !important;
+    padding: 1mm 2mm !important;
     margin: 1mm auto 0 !important;
     border: 0 !important;
     border-radius: 0 !important;

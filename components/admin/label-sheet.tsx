@@ -34,6 +34,7 @@ export function LabelSheet({ products }: { products: LabelProduct[] }) {
                   width={1}
                   fontSize={8}
                   margin={0}
+                  fit
                 />
               </div>
             ) : (
