@@ -1457,6 +1457,26 @@ summary {
     display: none !important;
   }
 
+  /* Narrow paper (38 mm label, 72 mm receipt) also matches the mobile media
+     query, which forces side padding on <main> with !important. Clear the
+     padding, or the page content moves right and gets cut off on the right. */
+  html:has(.label-sheet) .admin-shell,
+  html:has(.label-sheet) .admin-shell > div,
+  html:has(.label-sheet) .admin-shell main,
+  html:has(.receipt-print) .admin-shell,
+  html:has(.receipt-print) .admin-shell > div,
+  html:has(.receipt-print) .admin-shell main,
+  html:has(.receipt-print) .pos-shell,
+  html:has(.receipt-print) .pos-shell > div,
+  html:has(.receipt-print) .pos-shell main {
+    width: auto !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
   /* Put the whole page on the 38 × 25 mm page, not only the grid.
      This stops the browser from adding a blank page after the labels. */
   html:has(.label-sheet),
