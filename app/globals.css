@@ -1369,21 +1369,23 @@ summary {
   line-height: 1.1;
 }
 
-.label-name {
-  display: -webkit-box;
+.label-brand {
   width: 100%;
-  overflow: hidden;
-  font-size: 10px;
+  flex: 0 0 auto;
+  font-size: 8px;
   font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: #000000;
-  -webkit-text-stroke: 0.25px #000000;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-text-stroke: 0.2px #000000;
 }
 
 .label-barcode {
   width: 100%;
+  min-width: 0;
   min-height: 0;
   flex: 1 1 auto;
   display: flex;
@@ -1392,27 +1394,34 @@ summary {
 }
 
 .label-barcode svg {
-  max-width: 100%;
-  max-height: 100%;
-  height: auto;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
 }
 
 .label-nobarcode {
   font-size: 6px;
-  color: #dc2626;
+  font-weight: 700;
+  color: #000000;
 }
 
 .label-footer {
   display: flex;
   width: 100%;
-  align-items: baseline;
+  flex: 0 0 auto;
+  align-items: center;
   justify-content: center;
   white-space: nowrap;
+  line-height: 1;
 }
 
 .label-price {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
+  line-height: 1;
   color: #000000;
   -webkit-text-stroke: 0.3px #000000;
   text-align: center;
@@ -1472,14 +1481,17 @@ summary {
     padding: 0 !important;
   }
 
+  /* Keep a 1 mm safe margin inside the 38 × 25 mm label so nothing is
+     cut off at the printer edge. The card is centered on the label. */
   .label-card {
-    width: 38mm !important;
-    height: 24mm !important;
-    padding: 0.8mm !important;
-    margin: 0 !important;
+    width: 36mm !important;
+    height: 23mm !important;
+    padding: 1mm !important;
+    margin: 1mm auto 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    box-sizing: border-box !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }

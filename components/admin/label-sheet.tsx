@@ -25,12 +25,12 @@ export function LabelSheet({ products }: { products: LabelProduct[] }) {
       <div className="label-grid">
         {products.map((product) => (
           <div key={product.id} className="label-card">
-            <p className="label-name">{product.name}</p>
+            <p className="label-brand">MEDI WORLD</p>
             {product.barcode ? (
               <div className="label-barcode">
                 <Barcode
                   value={product.barcode}
-                  height={28}
+                  height={36}
                   width={1}
                   fontSize={8}
                   margin={0}
