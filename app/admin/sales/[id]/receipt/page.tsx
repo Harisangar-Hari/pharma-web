@@ -21,7 +21,12 @@ export default async function AdminSaleReceiptPage({
       items: { orderBy: { name: "asc" } },
       location: { select: { name: true, type: true } },
       user: { select: { name: true, phone: true } },
-      voucher: { select: { createdBy: { select: { name: true } } } },
+      voucher: {
+        select: {
+          voucherNumber: true,
+          createdBy: { select: { name: true } },
+        },
+      },
     },
   });
 
@@ -29,6 +34,7 @@ export default async function AdminSaleReceiptPage({
 
   const receipt = {
     orderNumber: order.orderNumber,
+    voucherNumber: order.voucher?.voucherNumber ?? null,
     createdAt: order.createdAt.toLocaleString(),
     cashierName: order.voucher?.createdBy.name ?? "Counter staff",
     locationName:
@@ -36,6 +42,7 @@ export default async function AdminSaleReceiptPage({
         ? order.location.name
         : "Online order",
     paymentMethod: order.paymentMethod ?? "—",
+    paymentStatus: order.paymentStatus,
     customerName: order.user?.name ?? order.customerName,
     customerPhone: order.user?.phone ?? order.customerPhone,
     items: order.items.map((item) => ({
@@ -44,6 +51,11 @@ export default async function AdminSaleReceiptPage({
       price: Number(item.price),
       quantity: item.quantity,
     })),
+    subtotal: Number(order.subtotal),
+    discount: Number(order.discount),
+    tax: Number(order.tax),
+    taxLabel: settings.taxLabel,
+    creditUsed: Number(order.creditUsed),
     total: Number(order.total),
     pharmacy: {
       name: settings.pharmacyName,

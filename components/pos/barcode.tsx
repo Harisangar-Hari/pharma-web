@@ -14,6 +14,7 @@ export function Barcode({
   fontSize = 14,
   margin = 6,
   fit = false,
+  displayValue = true,
 }: {
   value: string;
   height?: number;
@@ -22,6 +23,8 @@ export function Barcode({
   margin?: number;
   /** Scale the SVG to its box and center it. Use inside a fixed box. */
   fit?: boolean;
+  /** Show the encoded number under the bars. */
+  displayValue?: boolean;
 }) {
   const ref = useRef<SVGSVGElement | null>(null);
 
@@ -34,7 +37,7 @@ export function Barcode({
         format: "CODE128",
         height,
         width,
-        displayValue: true,
+        displayValue,
         fontSize,
         margin,
       });
@@ -49,7 +52,7 @@ export function Barcode({
       // A value the encoder rejects should never take the screen down.
       el.innerHTML = "";
     }
-  }, [value, height, width, fontSize, margin, fit]);
+  }, [value, height, width, fontSize, margin, fit, displayValue]);
 
   return <svg ref={ref} className="mx-auto block max-w-full" />;
 }

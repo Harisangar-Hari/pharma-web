@@ -39,13 +39,19 @@ function fitReceiptPageToBill() {
   clone.style.setProperty("border-radius", "0", "important");
   clone.style.setProperty("box-shadow", "none", "important");
   clone.style.setProperty("box-sizing", "border-box", "important");
-  // Print text is weight 800. Measure with the same weight so the height matches.
+  clone.style.setProperty("overflow-wrap", "anywhere", "important");
+  // Print text is weight 800 with a light stroke. Measure with the same
+  // weight and stroke so the page height matches the printed bill.
   clone.style.setProperty("font-weight", "800", "important");
-  clone
-    .querySelectorAll<HTMLElement>("*")
-    .forEach((el) => el.style.setProperty("font-weight", "800", "important"));
+  clone.style.setProperty("-webkit-text-stroke", "0.15px #000000", "important");
+  clone.querySelectorAll<HTMLElement>("*").forEach((el) => {
+    el.style.setProperty("font-weight", "800", "important");
+    el.style.setProperty("-webkit-text-stroke", "0.15px #000000", "important");
+  });
 
-  document.body.appendChild(clone);
+  // Keep the clone in the same shell as the bill so shell table rules apply
+  // exactly as they do when printed.
+  (receipt.parentElement ?? document.body).appendChild(clone);
   const heightPx = clone.getBoundingClientRect().height;
   clone.remove();
 

@@ -18,7 +18,12 @@ import {
 } from "@/lib/stock";
 import { awardOrderPoints } from "@/lib/loyalty";
 import { savePrescriptionUpload } from "@/lib/prescription-files";
-import type { CreatedVoucher, PosProduct, PosVoucher } from "@/lib/pos-types";
+import type {
+  CreatedVoucher,
+  PosCustomer,
+  PosProduct,
+  PosVoucher,
+} from "@/lib/pos-types";
 import {
   convertVoucherSchema,
   createVoucherSchema,
@@ -121,6 +126,50 @@ export async function searchProductsForPosAction(
       requiresPrescription: p.requiresPrescription,
       storeQuantity: p.inventoryItems[0]?.quantity ?? 0,
       expired: isProductStockExpired(p, p.batches),
+    })),
+  };
+}
+
+/** Customer search for the cash counter (name, phone or email). */
+export async function searchCustomersForPosAction(
+  query: string
+): Promise<{ success: true; customers: PosCustomer[] } | { success: false; error: string }> {
+  const session = await getPosStaff(["CASHIER", "ADMIN"]);
+  if (!session) return { success: false, error: "Not authorized" };
+
+  const q = typeof query === "string" ? query.trim() : "";
+  const customers = await prisma.user.findMany({
+    where: {
+      role: "CUSTOMER",
+      ...(q
+        ? {
+            OR: [
+              { name: { contains: q, mode: "insensitive" as const } },
+              { phone: { contains: q, mode: "insensitive" as const } },
+              { email: { contains: q, mode: "insensitive" as const } },
+            ],
+          }
+        : {}),
+    },
+    orderBy: { name: "asc" },
+    take: 10,
+    select: {
+      id: true,
+      name: true,
+      phone: true,
+      email: true,
+      creditBalance: true,
+    },
+  });
+
+  return {
+    success: true,
+    customers: customers.map((customer) => ({
+      id: customer.id,
+      name: customer.name,
+      phone: customer.phone,
+      email: customer.email,
+      creditBalance: Number(customer.creditBalance),
     })),
   };
 }
@@ -377,8 +426,28 @@ export async function convertVoucherToBillAction(
     };
   }
 
-  const customerName = parsed.data.customerName?.trim() || null;
-  const customerPhone = parsed.data.customerPhone?.trim() || null;
+  const selectedCustomer = parsed.data.customerId
+    ? await prisma.user.findFirst({
+        where: { id: parsed.data.customerId, role: "CUSTOMER" },
+        select: { id: true, name: true, phone: true, creditBalance: true },
+      })
+    : null;
+  if (parsed.data.customerId && !selectedCustomer) {
+    return { success: false, error: "The selected customer was not found" };
+  }
+
+  const customerName =
+    selectedCustomer?.name ?? (parsed.data.customerName?.trim() || null);
+  const customerPhone =
+    selectedCustomer?.phone ?? (parsed.data.customerPhone?.trim() || null);
+  let orderUserId: string | null = selectedCustomer?.id ?? null;
+  if (!orderUserId && customerPhone) {
+    const byPhone = await prisma.user.findFirst({
+      where: { phone: customerPhone, role: "CUSTOMER" },
+      select: { id: true },
+    });
+    orderUserId = byPhone?.id ?? null;
+  }
 
   const priced = await prisma.voucher.findUnique({
     where: { id: voucherId },
@@ -402,36 +471,32 @@ export async function convertVoucherToBillAction(
 
   let creditUserId: string | null = null;
   if (paymentMethod === "STORE_CREDIT") {
-    if (!customerPhone) {
+    if (!orderUserId) {
       return {
         success: false,
-        error: "Enter the customer's phone number to use store credit",
+        error: "Select a customer to use store credit",
       };
     }
-    const customer = await prisma.user.findFirst({
-      where: { phone: customerPhone, role: "CUSTOMER" },
-      select: { id: true, creditBalance: true },
-    });
-    if (!customer) {
-      return { success: false, error: "No customer account matches that phone" };
-    }
-    if (Number(customer.creditBalance) < total) {
+    const creditBalance = selectedCustomer
+      ? Number(selectedCustomer.creditBalance)
+      : Number(
+          (
+            await prisma.user.findUnique({
+              where: { id: orderUserId },
+              select: { creditBalance: true },
+            })
+          )?.creditBalance ?? 0
+        );
+    if (creditBalance < total) {
       return {
         success: false,
-        error: `Customer credit is ${Number(customer.creditBalance).toFixed(2)}, bill is ${total.toFixed(2)}`,
+        error: `Customer credit is ${creditBalance.toFixed(2)}, bill is ${total.toFixed(2)}`,
       };
     }
-    creditUserId = customer.id;
+    creditUserId = orderUserId;
   }
 
-  let loyaltyUserId = creditUserId;
-  if (!loyaltyUserId && customerPhone) {
-    const customer = await prisma.user.findFirst({
-      where: { phone: customerPhone, role: "CUSTOMER" },
-      select: { id: true },
-    });
-    loyaltyUserId = customer?.id ?? null;
-  }
+  const loyaltyUserId = orderUserId;
 
   const cashReceived = parsed.data.cashReceived;
   if (paymentMethod === "CASH") {

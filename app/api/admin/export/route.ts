@@ -176,6 +176,63 @@ export async function GET(request: NextRequest) {
       ])
     );
     filename = "customers.csv";
+  } else if (type === "expenses") {
+    const expenses = await prisma.expense.findMany({
+      where: { expenseDate: { gte: from, lte: to } },
+      orderBy: { expenseDate: "desc" },
+    });
+    csv = toCsv(
+      [
+        "date",
+        "category",
+        "description",
+        "paidTo",
+        "paymentMethod",
+        "reference",
+        "amount",
+      ],
+      expenses.map((row) => [
+        row.expenseDate.toISOString(),
+        row.category,
+        row.description,
+        row.paidTo ?? "",
+        row.paymentMethod ?? "",
+        row.reference ?? "",
+        Number(row.amount),
+      ])
+    );
+    filename = `expenses-${from.toISOString().slice(0, 10)}.csv`;
+  } else if (type === "purchases") {
+    const purchases = await prisma.purchase.findMany({
+      where: { createdAt: { gte: from, lte: to } },
+      orderBy: { createdAt: "desc" },
+      include: {
+        supplier: { select: { name: true } },
+        location: { select: { name: true } },
+        items: { select: { quantity: true, unitCost: true } },
+      },
+    });
+    csv = toCsv(
+      [
+        "date",
+        "supplier",
+        "invoiceNo",
+        "location",
+        "status",
+        "total",
+        "units",
+      ],
+      purchases.map((row) => [
+        row.createdAt.toISOString(),
+        row.supplier.name,
+        row.invoiceNo ?? "",
+        row.location.name,
+        row.status,
+        Number(row.total),
+        row.items.reduce((sum, item) => sum + item.quantity, 0),
+      ])
+    );
+    filename = `purchases-${from.toISOString().slice(0, 10)}.csv`;
   } else {
     return NextResponse.json({ error: "Unknown export type" }, { status: 400 });
   }

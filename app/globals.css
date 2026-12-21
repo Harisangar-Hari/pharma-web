@@ -1434,6 +1434,37 @@ summary {
   font-weight: 700 !important;
 }
 
+/* Keep the receipt table compact so the bill fits one 72 mm page and the
+   PrintButton height measurement matches the printed layout. */
+.receipt-print table {
+  font-size: 10.5px !important;
+  line-height: 1.35;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.receipt-print table thead {
+  background: transparent !important;
+}
+
+.receipt-print table th,
+.receipt-print table td {
+  padding: 0.3rem 0.15rem !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.receipt-print table th {
+  white-space: nowrap !important;
+}
+
+.receipt-print table td:nth-child(n + 2),
+.receipt-print table th:nth-child(n + 2) {
+  white-space: nowrap !important;
+  text-align: right;
+}
+
 /* ── Print ─────────────────────────────────────────────────────────── */
 
 @media print {
@@ -1448,12 +1479,22 @@ summary {
 
   .admin-shell,
   .admin-shell > div,
-  .admin-shell main {
+  .admin-shell main,
+  .pos-shell,
+  .pos-shell > div,
+  .pos-shell main {
     min-height: 0 !important;
     height: auto !important;
   }
 
   [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  /* On a receipt or bill page, print only the receipt. Page titles, links,
+     notices and other siblings of the receipt are hidden so they cannot push
+     the bill onto extra pages. */
+  html:has(.receipt-print) main *:not(:has(.receipt-print)):not(.receipt-print):not(.receipt-print *) {
     display: none !important;
   }
 
@@ -1475,6 +1516,9 @@ summary {
     margin-right: 0 !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: #ffffff !important;
   }
 
   /* Put the whole page on the 38 × 25 mm page, not only the grid.

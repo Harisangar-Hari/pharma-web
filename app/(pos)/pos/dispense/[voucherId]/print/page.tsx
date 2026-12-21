@@ -16,10 +16,7 @@ export default async function VoucherPrintPage({
   const voucher = await prisma.voucher.findUnique({
     where: { id: voucherId },
     include: {
-      items: { orderBy: { name: "asc" } },
       createdBy: { select: { name: true } },
-      location: { select: { name: true } },
-      prescription: { select: { status: true } },
     },
   });
 
@@ -49,17 +46,6 @@ export default async function VoucherPrintPage({
           barcode: voucher.barcode,
           createdAt: voucher.createdAt.toLocaleString(),
           dispenserName: voucher.createdBy.name,
-          locationName: voucher.location.name,
-          expiresAt: voucher.expiresAt
-            ? voucher.expiresAt.toLocaleString()
-            : null,
-          prescriptionStatus: voucher.prescription?.status ?? null,
-          notes: voucher.notes,
-          items: voucher.items.map((item) => ({
-            id: item.id,
-            name: item.name,
-            quantity: item.quantity,
-          })),
         }}
       />
     </div>

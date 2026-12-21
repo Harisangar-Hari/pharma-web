@@ -20,6 +20,7 @@ export const convertVoucherSchema = z.object({
   voucherId: z.string().min(1),
   paymentMethod: z.enum(["CASH", "CARD", "STORE_CREDIT"]),
   cashReceived: z.number().nonnegative().optional(),
+  customerId: z.string().min(1).optional(),
   customerName: z.string().max(120).optional(),
   customerPhone: z.string().max(20).optional(),
   couponCode: z.string().trim().max(40).optional(),

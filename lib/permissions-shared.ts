@@ -23,6 +23,8 @@ export const CAPABILITIES = [
   "shifts.view",
   "shifts.manage",
   "reports.view",
+  "expenses.view",
+  "expenses.manage",
   "settings.manage",
   "locations.manage",
   "system.view",

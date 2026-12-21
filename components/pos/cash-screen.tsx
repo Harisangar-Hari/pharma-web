@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PrintButton } from "@/components/pos/print-button";
 import { Receipt } from "@/components/pos/receipt";
+import { CustomerSelect } from "@/components/pos/customer-select";
 import { VoucherLookup } from "@/components/pos/voucher-lookup";
 import {
   convertVoucherToBillAction,
@@ -14,12 +15,13 @@ import {
 } from "@/lib/actions/pos";
 import { validateCouponAction } from "@/lib/actions/coupons";
 import { formatLKR } from "@/lib/currency";
-import type { PosVoucher } from "@/lib/pos-types";
+import type { PosCustomer, PosVoucher } from "@/lib/pos-types";
 
 type PaymentMethod = "CASH" | "CARD" | "STORE_CREDIT";
 
 type BillState = {
   orderNumber: string;
+  voucherNumber: string | null;
   createdAt: string;
   paymentMethod: string;
   customerName: string | null;
@@ -71,8 +73,7 @@ export function CashScreen({
 
   const [method, setMethod] = useState<PaymentMethod>("CASH");
   const [cashReceived, setCashReceived] = useState("");
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
+  const [customer, setCustomer] = useState<PosCustomer | null>(null);
   const [couponCode, setCouponCode] = useState("");
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
   const [applyingCoupon, setApplyingCoupon] = useState(false);
@@ -114,8 +115,7 @@ export function CashScreen({
     setCode(result.voucher.voucherNumber);
     setMethod("CASH");
     setCashReceived("");
-    setCustomerName("");
-    setCustomerPhone("");
+    setCustomer(null);
     setCoupon(null);
     setCouponCode("");
   };
@@ -154,9 +154,17 @@ export function CashScreen({
         return;
       }
     }
-    if (method === "STORE_CREDIT" && !customerPhone.trim()) {
-      setError("Enter the customer's phone number for store credit");
-      return;
+    if (method === "STORE_CREDIT") {
+      if (!customer) {
+        setError("Select a customer to use store credit");
+        return;
+      }
+      if (customer.creditBalance < total) {
+        setError(
+          `Customer credit is ${formatLKR(customer.creditBalance)}, bill is ${formatLKR(total)}`
+        );
+        return;
+      }
     }
 
     setConverting(true);
@@ -165,8 +173,7 @@ export function CashScreen({
       voucherId: voucher.id,
       paymentMethod: method,
       cashReceived: method === "CASH" ? received : undefined,
-      customerName: customerName.trim() || undefined,
-      customerPhone: customerPhone.trim() || undefined,
+      customerId: customer?.id,
       couponCode: coupon?.code,
     });
     setConverting(false);
@@ -178,10 +185,11 @@ export function CashScreen({
 
     setBill({
       orderNumber: result.orderNumber,
+      voucherNumber: voucher.voucherNumber,
       createdAt: new Date().toLocaleString(),
       paymentMethod: result.paymentMethod,
-      customerName: customerName.trim() || null,
-      customerPhone: customerPhone.trim() || null,
+      customerName: customer?.name ?? null,
+      customerPhone: customer?.phone ?? null,
       items: voucher.items,
       subtotal: result.subtotal,
       discount: result.discount,
@@ -194,6 +202,7 @@ export function CashScreen({
     setVoucher(null);
     setCode("");
     setCashReceived("");
+    setCustomer(null);
     setCoupon(null);
     setCouponCode("");
     toast.success(`Bill ${result.orderNumber} created`);
@@ -206,8 +215,7 @@ export function CashScreen({
     setError(null);
     setMethod("CASH");
     setCashReceived("");
-    setCustomerName("");
-    setCustomerPhone("");
+    setCustomer(null);
     setCoupon(null);
     setCouponCode("");
   };
@@ -231,10 +239,12 @@ export function CashScreen({
         <Receipt
           receipt={{
             orderNumber: bill.orderNumber,
+            voucherNumber: bill.voucherNumber,
             createdAt: bill.createdAt,
             cashierName,
             locationName,
             paymentMethod: bill.paymentMethod,
+            paymentStatus: "PAID",
             customerName: bill.customerName,
             customerPhone: bill.customerPhone,
             items: bill.items,
@@ -344,6 +354,15 @@ export function CashScreen({
 
       {voucher && (
         <aside className="h-fit space-y-4 rounded-lg border border-[color:var(--color-border)] bg-white p-4">
+          <div>
+            <h2 className="mb-2 text-sm font-semibold">Customer</h2>
+            <CustomerSelect
+              selected={customer}
+              onSelect={setCustomer}
+              required={method === "STORE_CREDIT"}
+            />
+          </div>
+
           <div className="space-y-2">
             <h2 className="text-sm font-semibold">Coupon</h2>
             <div className="flex gap-2">
@@ -406,31 +425,10 @@ export function CashScreen({
 
           {method === "STORE_CREDIT" && (
             <p className="rounded-md bg-[color:var(--color-surface)] px-3 py-2 text-xs text-[color:var(--color-muted)]">
-              Enter the customer&apos;s phone below. The bill is paid from their
-              store-credit balance.
+              Pick the customer above. The bill is paid from their store-credit
+              balance.
             </p>
           )}
-
-          <div className="space-y-2">
-            <label htmlFor="customer-name" className="block text-xs font-medium">
-              Customer name (optional)
-            </label>
-            <Input
-              id="customer-name"
-              value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
-              maxLength={120}
-            />
-            <label htmlFor="customer-phone" className="block text-xs font-medium">
-              Phone {method === "STORE_CREDIT" ? "(required)" : "(optional)"}
-            </label>
-            <Input
-              id="customer-phone"
-              value={customerPhone}
-              onChange={(e) => setCustomerPhone(e.target.value)}
-              maxLength={20}
-            />
-          </div>
 
           {error && (
             <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-[color:var(--color-danger)]">

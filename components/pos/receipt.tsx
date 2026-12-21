@@ -2,10 +2,12 @@ import { formatLKR } from "@/lib/currency";
 
 export type ReceiptData = {
   orderNumber: string;
+  voucherNumber?: string | null;
   createdAt: string;
   cashierName: string;
   locationName: string;
   paymentMethod: string;
+  paymentStatus?: string | null;
   customerName: string | null;
   customerPhone: string | null;
   items: { id: string; name: string; price: number; quantity: number }[];
@@ -32,11 +34,31 @@ function money(value: number) {
   return formatLKR(value);
 }
 
+function paymentLabel(method: string) {
+  switch (method.toUpperCase()) {
+    case "CASH":
+      return "Cash";
+    case "CARD":
+      return "Card";
+    case "STORE_CREDIT":
+      return "Store credit";
+    case "COD":
+      return "Cash on delivery";
+    case "NET_BANKING":
+      return "Net banking";
+    case "WALLET":
+      return "Wallet";
+    default:
+      return method.replaceAll("_", " ");
+  }
+}
+
 /** Counter bill printed after a voucher is converted. */
 export function Receipt({ receipt }: { receipt: ReceiptData }) {
   const subtotal = receipt.subtotal ?? receipt.total;
   const discount = receipt.discount ?? 0;
   const tax = receipt.tax ?? 0;
+  const totalQty = receipt.items.reduce((sum, item) => sum + item.quantity, 0);
   const pharmacy = receipt.pharmacy ?? {
     name: "Medi World Pharmacy",
     address: "193, Navalar Road, Jaffna",
@@ -65,7 +87,6 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
         <p className="text-xs uppercase tracking-wide">
           {receipt.locationName}
         </p>
-        <p className="text-[10px]">{receipt.createdAt}</p>
       </div>
 
       <dl className="mt-3 space-y-1 border-y border-dashed border-black py-2 text-xs">
@@ -73,16 +94,30 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
           <dt>Bill no.</dt>
           <dd className="font-mono">{receipt.orderNumber}</dd>
         </div>
+        {receipt.voucherNumber && (
+          <div className="flex justify-between gap-2">
+            <dt>Voucher no.</dt>
+            <dd className="font-mono">{receipt.voucherNumber}</dd>
+          </div>
+        )}
         <div className="flex justify-between gap-2">
           <dt>Cashier</dt>
           <dd>{CASHIER_NAME}</dd>
         </div>
-        {receipt.customerName && (
+        <div className="flex justify-between gap-2">
+          <dt>Date &amp; time</dt>
+          <dd>{receipt.createdAt}</dd>
+        </div>
+        {receipt.paymentStatus && (
           <div className="flex justify-between gap-2">
-            <dt>Customer</dt>
-            <dd>{receipt.customerName}</dd>
+            <dt>Payment status</dt>
+            <dd>{receipt.paymentStatus}</dd>
           </div>
         )}
+        <div className="flex justify-between gap-2">
+          <dt>Customer</dt>
+          <dd className="text-right">{receipt.customerName ?? "Walk-in"}</dd>
+        </div>
         {receipt.customerPhone && (
           <div className="flex justify-between gap-2">
             <dt>Phone</dt>
@@ -96,19 +131,18 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
           <tr className="border-b border-black text-left text-[10px] uppercase">
             <th className="pb-1">Item</th>
             <th className="pb-1 text-right">Qty</th>
+            <th className="pb-1 text-right">Rate</th>
             <th className="pb-1 text-right">Amount</th>
           </tr>
         </thead>
         <tbody>
           {receipt.items.map((item) => (
             <tr key={item.id} className="border-t border-black">
-              <td className="py-1.5 pr-2">
-                {item.name}
-                <span className="block text-[10px]">
-                  {money(item.price)} each
-                </span>
-              </td>
+              <td className="py-1.5 pr-2">{item.name}</td>
               <td className="py-1.5 text-right align-top">{item.quantity}</td>
+              <td className="py-1.5 text-right align-top">
+                {money(item.price)}
+              </td>
               <td className="py-1.5 text-right align-top">
                 {money(item.price * item.quantity)}
               </td>
@@ -118,6 +152,13 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
       </table>
 
       <dl className="mt-3 space-y-1 border-t-2 border-black pt-2 text-xs">
+        <div className="flex justify-between">
+          <dt>Items</dt>
+          <dd>
+            {receipt.items.length} line{receipt.items.length === 1 ? "" : "s"} ·{" "}
+            {totalQty} qty
+          </dd>
+        </div>
         <div className="flex justify-between">
           <dt>Subtotal</dt>
           <dd>{money(subtotal)}</dd>
@@ -146,7 +187,7 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
         )}
         <div className="flex justify-between">
           <dt>Paid by</dt>
-          <dd>{receipt.paymentMethod.replace("_", " ")}</dd>
+          <dd>{paymentLabel(receipt.paymentMethod)}</dd>
         </div>
         {receipt.cashReceived !== undefined && (
           <>
@@ -160,10 +201,20 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
             </div>
           </>
         )}
+        <div className="flex justify-between">
+          <dt>Amount paid</dt>
+          <dd>{money(receipt.total)}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt>Balance due</dt>
+          <dd>{money(0)}</dd>
+        </div>
       </dl>
 
       <p className="mt-4 border-t border-dashed border-black pt-3 text-center text-[10px] leading-relaxed">
         {pharmacy.footer}
+        <br />
+        This is a computer-generated bill.
       </p>
     </div>
   );

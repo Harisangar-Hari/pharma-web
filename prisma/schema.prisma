@@ -42,6 +42,7 @@ model User {
   stockMovements     StockMovement[]
   uploadedPrescriptions Prescription[] @relation("PrescriptionUploader")
   couponRedemptions  CouponRedemption[]
+  expenses           Expense[] @relation("ExpenseCreatedBy")
 }
 
 enum Role {
@@ -752,6 +753,40 @@ model ExchangeItem {
 
   @@index([returnId])
   @@index([productId])
+}
+
+// ─────────────────────────────────────────
+// Operating expenses (rent, salaries, bills, etc.)
+// ─────────────────────────────────────────
+
+enum ExpenseCategory {
+  RENT
+  SALARY
+  UTILITIES
+  TRANSPORT
+  SUPPLIES
+  MAINTENANCE
+  MARKETING
+  OTHER
+}
+
+model Expense {
+  id            String          @id @default(cuid())
+  expenseDate   DateTime        @default(now())
+  category      ExpenseCategory @default(OTHER)
+  description   String
+  amount        Decimal         @db.Decimal(10, 2)
+  paidTo        String?
+  paymentMethod String?
+  reference     String?
+  createdById   String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  createdBy User? @relation("ExpenseCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([expenseDate])
+  @@index([category])
 }
 
 // ─────────────────────────────────────────

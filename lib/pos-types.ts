@@ -44,6 +44,14 @@ export type CreatedVoucher = {
   locationName: string;
 };
 
+export type PosCustomer = {
+  id: string;
+  name: string;
+  phone: string | null;
+  email: string;
+  creditBalance: number;
+};
+
 export type PosPrescriptionOption = {
   id: string;
   status: string;

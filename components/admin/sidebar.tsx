@@ -23,6 +23,7 @@ import {
   Building2,
   HeartPulse,
   UserCog,
+  Wallet,
 } from "lucide-react";
 import { can, type Capability } from "@/lib/permissions-shared";
 
@@ -51,6 +52,7 @@ export const ADMIN_LINKS: LinkItem[] = [
   { href: "/admin/coupons", label: "Coupons", icon: TicketPercent, capability: "coupons.manage", group: "People" },
   { href: "/admin/loyalty", label: "Loyalty points", icon: Gift, capability: "loyalty.manage", group: "People" },
   { href: "/admin/reports", label: "Reports", icon: BarChart3, capability: "reports.view", group: "Insights" },
+  { href: "/admin/expenses", label: "Expenses", icon: Wallet, capability: "expenses.view", group: "Insights" },
   { href: "/admin/staff", label: "Staff & roles", icon: UserCog, capability: "staff.manage", group: "Admin" },
   { href: "/admin/settings", label: "Settings", icon: Settings, capability: "settings.manage", group: "Admin" },
   { href: "/admin/locations", label: "Branches", icon: Store, capability: "locations.manage", group: "Admin" },

@@ -488,6 +488,20 @@ exports.Prisma.ExchangeItemScalarFieldEnum = {
   quantity: 'quantity'
 };
 
+exports.Prisma.ExpenseScalarFieldEnum = {
+  id: 'id',
+  expenseDate: 'expenseDate',
+  category: 'category',
+  description: 'description',
+  amount: 'amount',
+  paidTo: 'paidTo',
+  paymentMethod: 'paymentMethod',
+  reference: 'reference',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.ErrorLogScalarFieldEnum = {
   id: 'id',
   level: 'level',
@@ -607,6 +621,17 @@ exports.LoyaltyTransactionType = exports.$Enums.LoyaltyTransactionType = {
   REVERSAL: 'REVERSAL'
 };
 
+exports.ExpenseCategory = exports.$Enums.ExpenseCategory = {
+  RENT: 'RENT',
+  SALARY: 'SALARY',
+  UTILITIES: 'UTILITIES',
+  TRANSPORT: 'TRANSPORT',
+  SUPPLIES: 'SUPPLIES',
+  MAINTENANCE: 'MAINTENANCE',
+  MARKETING: 'MARKETING',
+  OTHER: 'OTHER'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Address: 'Address',
@@ -638,6 +663,7 @@ exports.Prisma.ModelName = {
   CreditTransaction: 'CreditTransaction',
   LoyaltyTransaction: 'LoyaltyTransaction',
   ExchangeItem: 'ExchangeItem',
+  Expense: 'Expense',
   ErrorLog: 'ErrorLog'
 };
 
