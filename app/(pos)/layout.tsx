@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { LogOut, HeartPulse, MapPin } from "lucide-react";
+import { LogOut, MapPin } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { requirePosStaff } from "@/lib/auth-pos";
 import { logoutAction } from "@/lib/actions/auth";
 import { getStoreLocations } from "@/lib/locations";
@@ -65,8 +66,8 @@ export default async function PosLayout({
               href="/pos"
               className="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-[color:var(--color-primary)]"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#1d4e9e,#153c7c)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_22px_-12px_rgba(21,60,124,0.8)]">
-                <HeartPulse className="h-5 w-5" />
+              <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-sm ring-1 ring-[#0b1f3a]/10">
+                <BrandLogo size={36} className="h-9 w-9" />
               </span>
               <span>
                 Medi World Pharmacy

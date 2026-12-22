@@ -1,4 +1,5 @@
 import { formatLKR } from "@/lib/currency";
+import { BrandLogo } from "@/components/brand-logo";
 
 export type ReceiptData = {
   orderNumber: string;
@@ -62,7 +63,7 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
   const pharmacy = receipt.pharmacy ?? {
     name: "Medi World Pharmacy",
     address: "193, Navalar Road, Jaffna",
-    phone: "763494435 / 0762760962",
+    phone: "0762760962 / 763494435",
     taxNumber: "",
     footer:
       "Thank you. Keep this receipt for returns and exchanges. Medicines and supplements are final sale.",
@@ -71,6 +72,7 @@ export function Receipt({ receipt }: { receipt: ReceiptData }) {
   return (
     <div className="receipt-print mx-auto w-full max-w-sm rounded-lg border border-[color:var(--color-border)] bg-white p-5 text-sm print:max-w-none print:rounded-none print:border-0 print:p-0">
       <div className="text-center">
+        <BrandLogo size={64} priority className="mx-auto mb-1 h-16 w-16" />
         <p className="text-lg font-extrabold uppercase leading-tight tracking-[0.06em]">
           {pharmacy.name}
         </p>

@@ -120,27 +120,6 @@ function createCapGeometry() {
   return geo;
 }
 
-function roundedRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-}
-
 function createLabelTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
@@ -168,25 +147,6 @@ function createLabelTexture() {
   ctx.fillStyle = band;
   ctx.fillRect(28, 28, 968, 56);
 
-  const cx = 512;
-  const cy = 205;
-  const arm = 98;
-  const th = 46;
-  const cross = ctx.createLinearGradient(cx - 60, cy - 100, cx + 60, cy + 100);
-  cross.addColorStop(0, "#2f6cc4");
-  cross.addColorStop(1, "#0b2b5c");
-  ctx.fillStyle = cross;
-  ctx.shadowColor = "rgba(5,22,50,0.35)";
-  ctx.shadowBlur = 18;
-  ctx.shadowOffsetY = 8;
-  roundedRect(ctx, cx - th / 2, cy - arm, th, arm * 2, 12);
-  ctx.fill();
-  roundedRect(ctx, cx - arm, cy - th / 2, arm * 2, th, 12);
-  ctx.fill();
-  ctx.shadowColor = "transparent";
-  ctx.shadowBlur = 0;
-  ctx.shadowOffsetY = 0;
-
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#0b2b5c";
@@ -207,6 +167,21 @@ function createLabelTexture() {
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
+
+  // Draw the brand logo from public/logo.png above the brand name.
+  const logo = new window.Image();
+  logo.decoding = "async";
+  logo.onload = () => {
+    ctx.save();
+    ctx.shadowColor = "rgba(5,22,50,0.28)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 8;
+    ctx.drawImage(logo, 512 - 112, 112, 224, 224);
+    ctx.restore();
+    texture.needsUpdate = true;
+  };
+  logo.src = "/logo.png";
+
   return texture;
 }
 

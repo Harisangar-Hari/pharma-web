@@ -5,6 +5,7 @@ import { computeShiftTotals } from "@/lib/shifts";
 import { getStoreSettings } from "@/lib/settings";
 import { PrintButton } from "@/components/pos/print-button";
 import { formatLKR } from "@/lib/currency";
+import { BrandLogo } from "@/components/brand-logo";
 
 export default async function ShiftReceiptPage({
   params,
@@ -37,6 +38,7 @@ export default async function ShiftReceiptPage({
 
       <div className="receipt-print rounded-lg border border-[color:var(--color-border)] bg-white p-5 text-sm print:border-0 print:p-0">
         <div className="text-center">
+          <BrandLogo size={56} priority className="mx-auto mb-1 h-14 w-14" />
           <p className="text-base font-bold text-[color:var(--color-primary)]">
             {settings.pharmacyName}
           </p>

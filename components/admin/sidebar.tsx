@@ -21,10 +21,10 @@ import {
   Store,
   Activity,
   Building2,
-  HeartPulse,
   UserCog,
   Wallet,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { can, type Capability } from "@/lib/permissions-shared";
 
 type LinkItem = {
@@ -67,8 +67,8 @@ export function AdminSidebar({ role }: { role: string }) {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 flex-shrink-0 overflow-y-auto bg-[linear-gradient(180deg,#0b2b5c_0%,#071e40_55%,#04152e_100%)] text-white shadow-[10px_0_40px_-24px_rgba(4,21,46,0.75)] md:block print:hidden">
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-4">
-        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/20">
-          <HeartPulse className="h-5 w-5 text-sky-200" />
+        <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 ring-1 ring-white/20">
+          <BrandLogo size={36} className="h-9 w-9" />
         </span>
         <div>
           <Link href="/admin" className="block text-base font-extrabold tracking-tight text-white">

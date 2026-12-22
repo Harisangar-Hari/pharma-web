@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   },
   description:
     "Order medicines, vitamins, baby care, and health essentials online. Fast delivery, genuine products, expert pharmacist support.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",

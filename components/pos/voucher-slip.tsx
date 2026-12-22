@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/brand-logo";
 import { Barcode } from "./barcode";
 
 export type VoucherSlipData = {
@@ -11,6 +12,7 @@ export type VoucherSlipData = {
 export function VoucherSlip({ voucher }: { voucher: VoucherSlipData }) {
   return (
     <div className="receipt-print mx-auto w-full max-w-sm rounded-lg border border-[color:var(--color-border)] bg-white p-5 text-sm print:max-w-none print:rounded-none print:border-0 print:p-0">
+      <BrandLogo size={52} priority className="mx-auto mb-1 h-13 w-13" />
       <p className="text-center text-xl uppercase leading-tight tracking-[0.08em]">
         Medi World Pharmacy
       </p>

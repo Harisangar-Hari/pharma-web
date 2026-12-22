@@ -12,8 +12,8 @@ import {
   Package,
   FileText,
   Heart,
-  HeartPulse,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -72,9 +72,7 @@ export function Navbar({
             href="/"
             className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[color:var(--color-primary)]"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#1d4e9e,#2d6ac9_45%,#153c7c)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_20px_-12px_rgba(21,60,124,0.8)]">
-              <HeartPulse className="h-4.5 w-4.5" />
-            </span>
+            <BrandLogo size={44} priority className="h-11 w-11" />
             <span>Medi World Pharmacy</span>
           </Link>
           <nav className="hidden items-center gap-4 text-sm font-medium md:flex">

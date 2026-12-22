@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { HeartPulse, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { getLocaleDict } from "@/lib/i18n-server";
 
 const COLUMNS = [
@@ -45,8 +46,8 @@ export async function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/20">
-                <HeartPulse className="h-5 w-5 text-sky-200" />
+              <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 ring-1 ring-white/20">
+                <BrandLogo size={36} className="h-9 w-9" />
               </span>
               <p className="text-xl font-extrabold tracking-tight text-white">
                 Medi World Pharmacy

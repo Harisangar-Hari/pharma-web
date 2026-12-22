@@ -1,4 +1,5 @@
 import { formatLKR } from "@/lib/currency";
+import { BrandLogo } from "@/components/brand-logo";
 import type { StoreSettings } from "@/lib/settings";
 
 type ReturnReceiptData = {
@@ -28,6 +29,7 @@ export function ReturnReceipt({
   return (
     <div className="receipt-print mx-auto w-full max-w-sm rounded-lg border border-[color:var(--color-border)] bg-white p-5 text-sm print:max-w-none print:rounded-none print:border-0 print:p-0">
       <div className="text-center">
+        <BrandLogo size={64} priority className="mx-auto mb-1 h-16 w-16" />
         <p className="text-lg font-extrabold uppercase leading-tight tracking-[0.06em]">
           {settings.pharmacyName}
         </p>

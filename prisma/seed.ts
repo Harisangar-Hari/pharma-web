@@ -122,7 +122,7 @@ async function main() {
       code: "MAIN",
       isDefault: true,
       address: "193, Navalar Road, Jaffna",
-      phone: "763494435 / 0762760962",
+      phone: "0762760962 / 763494435",
     },
   });
 

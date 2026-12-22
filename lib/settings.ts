@@ -23,7 +23,7 @@ export type StoreSettings = {
 export const DEFAULT_SETTINGS: StoreSettings = {
   pharmacyName: "Medi World Pharmacy",
   address: "193, Navalar Road, Jaffna",
-  phone: "763494435 / 0762760962",
+  phone: "0762760962 / 763494435",
   email: "hello@mediworld.lk",
   taxLabel: "VAT",
   taxRate: 0,
