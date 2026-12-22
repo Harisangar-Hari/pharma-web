@@ -452,7 +452,14 @@ export async function placeOrderAction(
       total,
       paymentMethod,
       needsPrescription: hasRx,
-      city: address.city,
+      address: [
+        address.line1,
+        address.line2,
+        address.city,
+        `${address.state} ${address.pincode}`,
+      ]
+        .filter(Boolean)
+        .join(", "),
       notes: input.notes,
     })
   );

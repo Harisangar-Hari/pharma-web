@@ -8,7 +8,7 @@ type NewOrderAlert = {
   total: number;
   paymentMethod: string;
   needsPrescription: boolean;
-  city: string;
+  address: string;
   notes?: string | null;
 };
 
@@ -45,7 +45,7 @@ export async function sendNewOrderTelegramAlert(
   if (alert.needsPrescription) {
     lines.push("Status: Pending approval (prescription)");
   }
-  lines.push(`City: ${alert.city}`);
+  lines.push(`Address: ${alert.address}`);
   const note = alert.notes?.trim();
   if (note) lines.push(`Note: ${note.slice(0, 200)}`);
 
