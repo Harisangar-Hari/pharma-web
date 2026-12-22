@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath, revalidateTag } from "next/cache";
+import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { sendNewOrderTelegramAlert } from "@/lib/notify/telegram";
 import { getSession } from "@/lib/auth";
 import { addressSchema, type AddressInput } from "@/lib/validators/checkout";
 import { generateOrderNumber } from "@/lib/order-number";
@@ -270,9 +272,9 @@ export async function placeOrderAction(
     : 0;
   const amountDue = round2(total - creditApplied);
 
-  let orderId: string | null = null;
+  let createdOrder: { id: string; orderNumber: string } | null = null;
 
-  for (let attempt = 0; attempt < 3 && !orderId; attempt++) {
+  for (let attempt = 0; attempt < 3 && !createdOrder; attempt++) {
     try {
       const created = await prisma.$transaction(async (tx) => {
         for (let index = 0; index < input.items.length; index++) {
@@ -409,7 +411,7 @@ export async function placeOrderAction(
         return order;
       });
 
-      orderId = created.id;
+      createdOrder = { id: created.id, orderNumber: created.orderNumber };
     } catch (e) {
       if (e instanceof OutOfStockError || e instanceof StockError) {
         return { success: false, error: e.message };
@@ -419,12 +421,41 @@ export async function placeOrderAction(
     }
   }
 
-  if (!orderId) {
+  if (!createdOrder) {
     return {
       success: false,
       error: "Could not place the order right now. Please try again.",
     };
   }
+
+  const orderId = createdOrder.id;
+  const orderNumber = createdOrder.orderNumber;
+  const totalQty = input.items.reduce((sum, i) => sum + i.quantity, 0);
+  const itemsSummary =
+    orderItemsData
+      .slice(0, 5)
+      .map((i) => `${i.name} x${i.quantity}`)
+      .join(", ") + (orderItemsData.length > 5 ? ` +${orderItemsData.length - 5} more` : "");
+  const paymentMethod =
+    amountDue <= 0
+      ? creditApplied > 0
+        ? "STORE_CREDIT"
+        : "WALLET"
+      : "COD";
+
+  after(() =>
+    sendNewOrderTelegramAlert({
+      orderNumber,
+      customerName: session.name || "Customer",
+      customerPhone: address.phone,
+      items: `${totalQty} pcs: ${itemsSummary}`,
+      total,
+      paymentMethod,
+      needsPrescription: hasRx,
+      city: address.city,
+      notes: input.notes,
+    })
+  );
 
   revalidatePath("/account/orders");
   revalidatePath("/account/loyalty");
